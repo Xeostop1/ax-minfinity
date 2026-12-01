@@ -1,4 +1,4 @@
-// 운영방안 덱 (표지 포함 10장)
+// 운영방안 덱
 const path = require("path");
 const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js");
 const { THEME, HEX, makePres, gate, codeBox, numDot, card, bullets, table } = require("./lib");
@@ -141,9 +141,104 @@ const ico = (s, name, color, x, y, size) => s.addImage({ path: path.join(__dirna
   s.addText("AWS는 큰 흐름을 Inception(무엇을) · Construction(어떻게) · Operations로 설명함. 실행 도구는 버전마다 세부 단계가 다르며, 특정 도구 설치는 필수가 아님.", { x: 0.6, y: 6.45, w: 8.1, h: 0.4, fontSize: 11, color: C.accent3, margin: 0, isTextBox: true });
 }
 
+// 5. 무엇이 달라지나 ──────────────────────────────────
+{
+  const s = content("04  무엇이 달라지나", "AI에게 묻는 방식에서, AI와 함께 일하는 순서로");
+  const hl = (t) => ({ text: t, fill: HEX.lt2, bold: true, color: HEX.dk2 });
+  table(pres, s, [
+    ["", "개인별 AI 사용", "AI-DLC"],
+    ["누가 먼저", "사람이 묻고, AI가 답함", hl("AI가 계획과 질문을 먼저 내고, 사람이 결정함")],
+    ["작업 크기", "큰 변경을 한 번에 요청", hl("몇 시간~며칠 안에 끝나는 작은 단위로 나눔")],
+    ["요구 정리", "각자 요청을 해석", hl("팀이 함께 AI의 질문에 답하며 정리함")],
+    ["맥락", "개인 대화창에 남음", hl("저장소의 규칙 파일 · 단계별 문서에 남음")],
+    ["검증", "AI 답변을 그대로 믿음", hl("시험 · 실행 결과 · 근거 위치로 확인함")],
+    ["책임", "누가 확인했는지 불분명", hl("단계마다 사람이 승인하고 기록함")],
+  ], { x: 0.6, y: 1.8, w: 12.1, colW: [2.0, 4.2, 5.9], fontSize: 15, rowH: 0.58 });
+  card(pres, s, 0.6, 6.0, 12.1, 0.8, { fill: C.background2 });
+  s.addText([T("AWS 용어로는  ", { bold: true, color: C.text2 }), T("작은 작업 단위를 Bolt, 팀이 함께 AI와 요구를 정리하는 방식을 Mob Elaboration이라 부름. 이름보다 순서와 확인 지점이 핵심임.", { color: C.text1 })], { x: 0.85, y: 6.0, w: 11.6, h: 0.8, fontSize: 13, valign: "middle", margin: 0, isTextBox: true });
+}
+
+// 6. 3단계 상세 ──────────────────────────────────────
+{
+  const s = content("05  큰 흐름", "AI-DLC는 정하기 → 만들기 → 운영하기, 세 단계로 움직임");
+  const cols = [
+    ["Inception", "무엇을 바꿀지 정함", "FaLightbulb", ["요청을 요구 · 가정 · 질문으로 분리", "기존 코드의 영향 범위 분석", "작은 작업 단위로 나누고 계획"], "AI 질문에 답하고 범위 · 계획 승인", "requirements · impact · plan", "교육 범위"],
+    ["Construction", "만들고 증명함", "FaCode", ["요구에서 시험을 먼저 작성", "계획 범위 안에서 구현", "오류 로그 분석 · 코드 리뷰"], "기대값 · 실행 결과 · 변경 내용 확인", "시험 · 코드 · verification", "교육 범위"],
+    ["Operations", "반영하고 운영함", "FaRocket", ["배포 · 반영", "운영 중 오류 대응", "운영 기록을 다음 요구로 연결"], "반영 승인 (고객 기존 절차)", "배포 기록 · 운영 로그", "기존 절차와 연결"],
+  ];
+  const cw = 3.75, gx = 0.425, y = 1.8, h = 4.3;
+  cols.forEach(([en, ko, ic, items, human, out, badge], i) => {
+    const x = 0.6 + i * (cw + gx), dark = i < 2;
+    card(pres, s, x, y, cw, h, { fill: dark ? C.text2 : C.background2 });
+    s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: y + 0.25, w: 0.75, h: 0.75, fill: { color: dark ? C.accent1 : C.background1 }, line: { color: dark ? C.accent1 : C.accent4 } });
+    ico(s, ic, dark ? "white" : "slate", x + 0.43, y + 0.43, 0.39);
+    s.addText([T(en, { bold: true, color: dark ? C.accent2 : C.accent3, breakLine: true }), T(ko, { bold: true, color: dark ? C.background1 : C.text1 })], { x: x + 1.15, y: y + 0.22, w: cw - 1.3, h: 0.8, fontSize: 16, valign: "middle", margin: 0, isTextBox: true });
+    s.addText(bullets(items, { gap: 6 }), { x: x + 0.25, y: y + 1.2, w: cw - 0.45, h: 1.35, fontSize: 14, color: dark ? C.background1 : C.text1, valign: "top", margin: 0, isTextBox: true });
+    gate(pres, s, x + 0.25, y + 2.72, 0.34);
+    s.addText(human, { x: x + 0.7, y: y + 2.62, w: cw - 0.9, h: 0.55, fontSize: 13, bold: true, color: dark ? C.accent2 : C.text1, valign: "middle", margin: 0, isTextBox: true });
+    s.addText([T("산출물  ", { bold: true, color: dark ? C.accent4 : C.accent3 }), T(out, { color: dark ? C.background1 : C.text1 })], { x: x + 0.25, y: y + 3.3, w: cw - 0.45, h: 0.4, fontSize: 13, margin: 0, isTextBox: true });
+    s.addText(badge, { x: x + 0.25, y: y + 3.78, w: 1.9, h: 0.34, fontSize: 12, bold: true, color: dark ? C.text1 : C.background1, fill: { color: dark ? C.accent2 : C.accent3 }, align: "center", valign: "middle", margin: 0, isTextBox: true });
+    if (i < 2) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + cw + 0.07, y: y + 1.9, w: 0.28, h: 0.4, fill: { color: C.accent1 }, line: { color: C.accent1 } });
+  });
+  s.addText("AWS가 설명하는 큰 흐름 기준. AWS Labs의 실행 도구(aidlc-workflows)는 버전에 따라 앞에 준비 단계를 더해 세분화하지만 원리는 같음.", { x: 0.6, y: 6.3, w: 12.1, h: 0.45, fontSize: 12, color: C.accent3, margin: 0, isTextBox: true });
+}
+
+// 7. 한 사이클 (대화 그림) ───────────────────────────
+{
+  const s = content("06  한 사이클", "AI가 계획하고 묻고, 사람이 정하고, AI가 실행해 증거를 남김");
+  const msgs = [
+    ["h", "요청", "잘못된 한 줄 때문에 분석기가 종료돼요. 계속 처리하게 해 주세요."],
+    ["a", "계획 · 질문", "요구 R1~R4로 정리했습니다. 확인할 것: 빈 줄도 오류로 셀까요? 잘못된 줄 내용도 저장할까요?"],
+    ["h", "결정 · 승인", "빈 줄은 오류로 셈. 내용 저장은 이번 범위에서 제외. 계획 승인."],
+    ["a", "실행 · 증거", "시험 7개 작성 → 실패 확인 → 구현 → Ran 7 tests OK. 기록은 verification.md에 남김."],
+  ];
+  msgs.forEach(([who, tag, text], i) => {
+    const y = 1.8 + i * 1.18, human = who === "h";
+    const bx = human ? 1.35 : 2.35, bw = 5.6;
+    const iconX = human ? 0.6 : 8.1;
+    s.addShape(pres.shapes.OVAL, { x: iconX, y: y + 0.12, w: 0.62, h: 0.62, fill: { color: human ? C.background2 : C.accent1 }, line: { color: human ? C.accent4 : C.accent1 } });
+    ico(s, human ? "FaUserTie" : "FaRobot", human ? "dark" : "white", iconX + 0.15, y + 0.27, 0.32);
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y, w: bw, h: 0.98, rectRadius: 0.12, fill: { color: human ? C.background2 : C.text2 }, line: { color: human ? C.accent4 : C.text2 } });
+    s.addText([T(tag, { bold: true, color: human ? C.accent1 : C.accent2, breakLine: true }), T(text, { color: human ? C.text1 : C.background1 })], { x: bx + 0.2, y: y + 0.05, w: bw - 0.4, h: 0.88, fontSize: 13, valign: "middle", margin: 0, isTextBox: true });
+    if (human && i > 0) gate(pres, s, bx + bw + 0.15, y + 0.29, 0.4);
+  });
+  // 오른쪽 원리
+  card(pres, s, 9.1, 1.8, 3.6, 4.6, { fill: C.background2 });
+  s.addText("핵심 원리", { x: 9.35, y: 1.95, w: 3.1, h: 0.4, fontSize: 16, bold: true, color: C.text1, margin: 0, isTextBox: true });
+  [["FaRobot", "teal", "AI가 먼저 계획하고 모르는 것을 물음"], ["FaUserTie", "dark", "사람은 답하고, 범위를 정하고, 승인함"], ["FaFolderOpen", "amber", "결과는 파일로 남아 다음 단위로 이어짐"]].forEach(([ic, col, t], i) => {
+    const y = 2.55 + i * 1.2;
+    s.addShape(pres.shapes.OVAL, { x: 9.35, y, w: 0.55, h: 0.55, fill: { color: C.background1 }, line: { color: C.accent4 } });
+    ico(s, ic, col, 9.48, y + 0.13, 0.29);
+    s.addText(t, { x: 10.05, y: y - 0.1, w: 2.5, h: 0.8, fontSize: 14, color: C.text1, valign: "middle", margin: 0, isTextBox: true });
+  });
+  s.addText("한 사이클이 끝나면 다음 작은 단위로 반복함 · 위 대화는 1일차 연습 예제의 흐름을 줄여 보여 준 예시", { x: 0.6, y: 6.55, w: 12.1, h: 0.3, fontSize: 12, color: C.accent3, margin: 0, isTextBox: true });
+}
+
+// 8. 써야 하는 이유 ───────────────────────────────────
+{
+  const s = content("07  써야 하는 이유", "AI-DLC를 쓰면 팀이 얻는 것 세 가지");
+  const cards3 = [
+    ["FaShieldHalved", "AI 결과를 믿을 수 있음", "시험 · 실행 결과 · 근거 위치가 함께 남아, 검토자가 '맞다'를 직접 확인할 수 있음", "변경 영향 검토 · 오류 원인 분석"],
+    ["FaUsers", "개인 요령이 팀 자산이 됨", "잘 된 요청문 · 규칙 · 양식이 저장소에 쌓여, 누가 해도 같은 수준에서 시작함", "어느 단계까지 AI에 맡길지 공통 기준"],
+    ["FaGaugeHigh", "빠르지만 통제됨", "작은 단위로 자주 끝내고 단계마다 사람이 승인해, 잘못돼도 되돌리기 쉬움", "요구 누락 · 재작업 감소"],
+  ];
+  const cw = 3.85, gx = 0.275;
+  cards3.forEach(([ic, t, d, need], i) => {
+    const x = 0.6 + i * (cw + gx), y = 1.8;
+    card(pres, s, x, y, cw, 3.95, { fill: C.background2 });
+    s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: y + 0.3, w: 1.0, h: 1.0, fill: { color: C.accent1 }, line: { color: C.accent1 } });
+    ico(s, ic, "white", x + 0.55, y + 0.55, 0.5);
+    s.addText(t, { x: x + 0.3, y: y + 1.5, w: cw - 0.6, h: 0.5, fontSize: 18, bold: true, color: C.text1, margin: 0, isTextBox: true });
+    s.addText(d, { x: x + 0.3, y: y + 2.05, w: cw - 0.6, h: 1.1, fontSize: 14, color: C.text1, valign: "top", margin: 0, isTextBox: true });
+    s.addText([T("고객 니즈  ", { bold: true, color: C.accent1 }), T(need, { color: C.text1 })], { x: x + 0.3, y: y + 3.25, w: cw - 0.6, h: 0.55, fontSize: 12, valign: "top", margin: 0, isTextBox: true });
+  });
+  card(pres, s, 0.6, 6.0, 12.1, 0.8, { fill: C.text2 });
+  s.addText([T("도구가 바뀌어도 유지됨  ", { bold: true, color: C.accent2 }), T("Claude Code, Codex 등 어떤 AI 도구를 써도 같은 규칙 파일과 양식을 쓰면 흐름과 기록은 그대로임", { color: C.background1 })], { x: 0.85, y: 6.0, w: 11.6, h: 0.8, fontSize: 14, valign: "middle", margin: 0, isTextBox: true });
+}
+
 // 4. 단계별 적용 기준 ─────────────────────────────────
 {
-  const s = content("04  팀 공통 기준", "업무별로 AI에게 맡길 범위를 미리 정함");
+  const s = content("08  팀 공통 기준", "업무별로 AI에게 맡길 범위를 미리 정함");
   const A = (t) => ({ text: t, bold: true, align: "center", color: HEX.accent1 });
   const Cc = (t) => ({ text: t, bold: true, align: "center", color: HEX.accent3 });
   table(pres, s, [
@@ -165,40 +260,9 @@ const ico = (s, name, color, x, y, size) => s.addImage({ path: path.join(__dirna
   s.addText("시작 수준은 제안값임. 4일차에 팀이 실습 결과를 근거로 직접 조정해 팀 기준 v0로 확정함.", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 12, color: C.accent3, margin: 0, isTextBox: true });
 }
 
-// 6. 4회 운영: 1회 연습 → 3회 실전 ─────────────────────
-{
-  const s = content("05  교육 운영", "4회 중 1회는 연습, 3회는 실제 업무에 바로 적용함");
-  const days = [
-    ["DAY 1", "연습", "AI-DLC 한 바퀴", ["예제 1건으로 요구→시험→구현→분석→문서", "사람 확인 지점 3곳 체험", "규칙 파일 · 양식 익히기"], "예제 완성본 · 실습 기록", "FaDumbbell"],
-    ["DAY 2", "실전 ①", "요구 · 영향 분석", ["조별 실제 과제의 요청 정리", "팀 코드에 맞춘 규칙 파일", "영향 분석 · 근거 검토"], "requirements · impact · plan", "FaBriefcase"],
-    ["DAY 3", "실전 ②", "시험·구현·분석", ["시험 먼저 → 실패 확인", "계획 범위 구현 · 자동 검증", "실제 오류 로그 분석"], "변경 코드 · 시험 · verification", "FaBriefcase"],
-    ["DAY 4", "실전 ③", "문서화 · 팀 기준", ["문서 작성 · 교차 재실행", "팀 공통 기준 v0", "결과 발표 · 다음 과제"], "문서 · 팀 기준 · 발표", "FaBriefcase"],
-  ];
-  const xs = [0.6, 4.2, 7.1, 10.0], w = 2.7, y = 1.8, h = 3.6;
-  days.forEach(([d, tag, t, items, out, ic], i) => {
-    const x = xs[i], dark = i > 0;
-    card(pres, s, x, y, w, h, { fill: dark ? C.text2 : C.background2 });
-    s.addShape(pres.shapes.OVAL, { x: x + 0.22, y: y + 0.22, w: 0.62, h: 0.62, fill: { color: dark ? C.accent1 : C.background1 }, line: { color: dark ? C.accent1 : C.accent4 } });
-    ico(s, ic, dark ? "white" : "teal", x + 0.37, y + 0.37, 0.32);
-    s.addText([T(`${d}  `, { bold: true, color: dark ? C.accent2 : C.accent1 }), T(tag, { bold: true, color: dark ? C.accent4 : C.accent3 })], { x: x + 0.95, y: y + 0.22, w: w - 1.05, h: 0.3, fontSize: 13, margin: 0, isTextBox: true });
-    s.addText(t, { x: x + 0.95, y: y + 0.52, w: w - 1.05, h: 0.4, fontSize: 15, bold: true, color: dark ? C.background1 : C.text1, margin: 0, isTextBox: true });
-    s.addText(bullets(items, { gap: 6 }), { x: x + 0.2, y: y + 1.1, w: w - 0.35, h: 1.6, fontSize: 13, color: dark ? C.background1 : C.text1, valign: "top", margin: 0, isTextBox: true });
-    s.addShape(pres.shapes.LINE, { x: x + 0.2, y: y + 2.8, w: w - 0.4, h: 0, line: { color: dark ? C.accent1 : C.accent4, width: 1 } });
-    s.addText(out, { x: x + 0.2, y: y + 2.88, w: w - 0.4, h: 0.6, fontSize: 12, bold: true, color: dark ? C.accent4 : C.text2, valign: "top", margin: 0, isTextBox: true });
-    gate(pres, s, x + w - 0.5, y + 2.62, 0.36);
-  });
-  // 실전 투입 화살표
-  s.addShape(pres.shapes.RIGHT_ARROW, { x: 3.4, y: 3.2, w: 0.7, h: 0.6, fill: { color: C.accent2 }, line: { color: C.accent2 } });
-  s.addText("실전 투입", { x: 3.3, y: 3.85, w: 0.9, h: 0.3, fontSize: 12, bold: true, color: C.accent2, align: "center", margin: 0, isTextBox: true });
-  // 하단 띠
-  s.addText("교육용 예제 코드", { x: 0.6, y: 5.6, w: 2.7, h: 0.45, fontSize: 13, bold: true, color: C.text1, align: "center", valign: "middle", fill: { color: C.accent4 }, margin: 0, isTextBox: true });
-  s.addText("조별 실제 업무 과제 1건 (고객 코드 · 고객 환경)", { x: 4.2, y: 5.6, w: 8.5, h: 0.45, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle", fill: { color: C.accent1 }, margin: 0, isTextBox: true });
-  s.addText("하루 240분 × 4회 = 16시간 (휴식 별도) · 2~3인 1조, 구현자·검토자 교대 · 별도 사전 진단·파일럿 기간 없이 4회 안에서 완결", { x: 0.6, y: 6.3, w: 12.1, h: 0.5, fontSize: 13, color: C.accent3, margin: 0, isTextBox: true });
-}
-
 // 5. 실제 진행 장면 ───────────────────────────────────
 {
-  const s = content("06  1일차 연습", "1일차: 예제 1건으로 전체 흐름을 한 번 돌려봄");
+  const s = content("09  1일차 연습", "1일차: 예제 1건으로 전체 흐름을 한 번 돌려봄");
   const cols = [
     ["요청", "1", [
       { text: "\"잘못된 한 줄 때문에" },
@@ -256,7 +320,7 @@ const ico = (s, name, color, x, y, size) => s.addImage({ path: path.join(__dirna
 
 // 8. 2~4일차 실전 ─────────────────────────────────────
 {
-  const s = content("07  2~4일차 실전", "실전 과제는 작고, 검증되고, 반복되고, 허용된 것으로 고름");
+  const s = content("10  2~4일차 실전", "실전 과제는 작고, 검증되고, 반복되고, 허용된 것으로 고름");
   [["FaFeather", "작다", "변경 1건이 2~3회 안에 끝남"], ["FaVial", "검증된다", "빌드 · 시험을 개발 PC에서 실행"], ["FaArrowsRotate", "반복된다", "비슷한 요청이 자주 들어옴"], ["FaShieldHalved", "허용된다", "코드 · 로그를 AI 도구에 넣어도 됨"]].forEach(([ic, t, d], i) => {
     const col = i % 2, row = Math.floor(i / 2);
     const x = 0.6 + col * 2.75, y = 1.8 + row * 1.85;
@@ -281,7 +345,7 @@ const ico = (s, name, color, x, y, size) => s.addImage({ path: path.join(__dirna
 
 // 9. 산출물·성과 측정 ─────────────────────────────────
 {
-  const s = content("08  산출물과 성과", "4회 뒤 남는 것, 그리고 실전 과제로 재는 것");
+  const s = content("11  산출물과 성과", "4회 뒤 남는 것, 그리고 실전 과제로 재는 것");
   s.addText("남는 산출물", { x: 0.6, y: 1.8, w: 4.6, h: 0.4, fontSize: 16, bold: true, color: C.text1, margin: 0, isTextBox: true });
   const outs = [["팀 AI 활용 기준 v0", "단계별 적용 수준·금지 항목·리뷰 체크리스트"], ["단계별 양식 4종", "requirements · impact · plan · verification"], ["프로젝트 규칙 파일", "CLAUDE.md · AGENTS.md 팀 버전"], ["검증 자동화", "공통 검사 스크립트 · 커밋 전 검사"], ["실전 과제 결과물", "실제 업무 코드의 변경 · 시험 · 문서"]];
   outs.forEach(([t, d], i) => {
@@ -305,7 +369,7 @@ const ico = (s, name, color, x, y, size) => s.addImage({ path: path.join(__dirna
 // 10. 준비·협의·다음 단계 ─────────────────────────────
 {
   const s = pres.addSlide({ masterName: "COVER" });
-  s.addText("09  준비와 다음 단계", { x: 0.8, y: 0.55, w: 8, h: 0.4, fontSize: 14, bold: true, color: C.accent2, margin: 0, isTextBox: true });
+  s.addText("12  준비와 다음 단계", { x: 0.8, y: 0.55, w: 8, h: 0.4, fontSize: 14, bold: true, color: C.accent2, margin: 0, isTextBox: true });
   s.addText("확정 전에 함께 정할 것", { x: 0.8, y: 0.95, w: 11, h: 0.7, fontSize: 30, bold: true, color: C.background1, margin: 0, isTextBox: true });
   const colsData = [
     ["고객 준비", ["조별 실전 과제 1건 (실제 요청)", "그 코드의 빌드 · 시험 실행 방법", "익명화한 실제 오류 로그", "허용 AI 도구와 계정", "자료 반출 · 보안 규칙, 실습 PC 권한"]],
