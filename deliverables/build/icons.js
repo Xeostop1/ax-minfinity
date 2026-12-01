@@ -9,7 +9,7 @@ const { THEME } = require("./lib");
 
 const NAMES = ["FaUser", "FaRobot", "FaFileLines", "FaLock", "FaCircleQuestion", "FaLinkSlash", "FaListCheck", "FaVial", "FaArrowsRotate",
   "FaClipboardList", "FaMagnifyingGlass", "FaCode", "FaBook", "FaUserTie", "FaFolderOpen", "FaDumbbell", "FaBriefcase", "FaFeather", "FaShieldHalved", "FaFlagCheckered", "FaBug", "FaLightbulb", "FaRocket", "FaUsers", "FaGaugeHigh", "FaComments"];
-const COLORS = { white: "FFFFFF", teal: THEME.colors.accent1, amber: THEME.colors.accent2, dark: THEME.colors.dk1, slate: THEME.colors.accent3 };
+const COLORS = { blue: "3168C6", navy: "17263C", gray: "728097", purple: "8890FF", white: "FFFFFF", teal: THEME.colors.accent1, amber: THEME.colors.accent2, dark: THEME.colors.dk1, slate: THEME.colors.accent3 };
 const dir = path.join(__dirname, "icons");
 fs.mkdirSync(dir, { recursive: true });
 (async () => {
