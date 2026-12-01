@@ -1,0 +1,4 @@
+2026-01-01T09:00:00,INFO,start
+2026-01-01T09:00:01,ERROR,connection failed, retry 1
+broken
+2026-01-01T09:00:03,INFO,done
