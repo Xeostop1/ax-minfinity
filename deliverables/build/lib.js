@@ -49,7 +49,6 @@ function makePres({ title, footer }) {
       { placeholder: { options: { name: "kicker", type: "body", x: 0.8, y: 1.0, w: 5.2, h: 0.6, fontSize: 22, bold: true, color: C.accent2, margin: 0 }, text: "" } },
       { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 1.6, w: 5.4, h: 1.7, fontSize: 36, bold: true, align: "left", color: C.background1, valign: "top", margin: 0 }, text: "" } },
     ],
-    slideNumber: { x: 12.3, y: 6.95, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4, align: "right" },
   });
   pres.defineSlideMaster({
     title: "CONTENT",
@@ -57,9 +56,7 @@ function makePres({ title, footer }) {
     objects: [
       { placeholder: { options: { name: "kicker", type: "body", x: 0.6, y: 0.38, w: 12.1, h: 0.36, fontSize: 13, bold: true, color: C.accent1, margin: 0 }, text: "" } },
       { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.74, w: 12.1, h: 0.75, fontSize: 30, bold: true, align: "left", color: C.text1, valign: "top", margin: 0 }, text: "" } },
-      { text: { text: footer, options: { x: 0.6, y: 7.02, w: 9, h: 0.28, fontSize: 10, color: C.accent3, margin: 0 } } },
     ],
-    slideNumber: { x: 12.1, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent3, align: "right" },
   });
   return { pres, C };
 }

@@ -31,7 +31,6 @@ const T = (text, o) => ({ text, options: o || {} });
     if ([1, 3, 4].includes(i)) gate(pres, s, x0 + 3.1, y + 0.1, 0.42);
   });
   s.addText("◆ 사람 확인 지점", { x: x0 + 0.25, y: y0 + 5 * gap + 0.05, w: 3.5, h: 0.3, fontSize: 12, color: C.accent2, margin: 0, isTextBox: true });
-  s.addNotes("표지. 이 자료는 협의용 초안이며, 일정·인원·비용·도구·자료 취급은 사전 진단 후 확정함을 먼저 밝힘. 오른쪽 흐름은 이후 모든 장에서 반복되는 '요청 정리 → 코드 분석 → 수정 → 시험·분석 → 문서화'와 호박색 마름모(사람 확인 지점)임.");
 }
 
 // 2. 고객 상황 ─────────────────────────────────────────
@@ -55,7 +54,6 @@ const T = (text, o) => ({ text, options: o || {} });
     s.addText([T(`${i + 1}  `, { color: C.accent1, bold: true }), T(t, { color: C.text1, bold: true })], { x: x + 0.1, y: 5.6, w: cw - 0.2, h: 0.62, fontSize: 14, align: "center", valign: "middle", margin: 0, isTextBox: true });
   });
   s.addText("요청 조건: 적용 가능성 검토가 아닌 실제 코드·개발 환경 실습 · 중급 이상(기초 프롬프트 제외) · 도구 사용법보다 팀 프로세스 정립", { x: 0.6, y: 6.4, w: 12.1, h: 0.4, fontSize: 12, color: C.accent3, margin: 0, isTextBox: true });
-  s.addNotes("고객이 제시한 니즈를 그대로 정리한 장. 핵심은 '도구 사용법'이 아니라 '팀 단위 적용 기준과 프로세스'임. 하단 5개 업무는 이후 4일 실습의 각 단계·산출물로 하나씩 연결됨(7장 참고). 회사 공개자료상 MEMS 센서·IMU·항법 분야이나, 실제 개발 언어·도구·코드 환경은 아직 확인 전이므로 사전 진단에서 확인함.");
 }
 
 // 3. AI-DLC 개념 ───────────────────────────────────────
@@ -96,7 +94,6 @@ const T = (text, o) => ({ text, options: o || {} });
   // 규칙·문서
   card(pres, s, 0.6, 5.8, 12.1, 0.95, { fill: C.background2 });
   s.addText([T("규칙과 문서가 단계를 이어줌  ", { bold: true, color: C.text2 }), T("프로젝트 규칙 파일(CLAUDE.md · AGENTS.md)과 단계별 문서가 있어 다음 사람·다음 AI가 같은 맥락에서 이어서 작업함. 특정 도구 설치·클라우드 환경은 필수 조건이 아님.", { color: C.text1 })], { x: 0.85, y: 5.8, w: 11.6, h: 0.95, fontSize: 14, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("DLC는 Development Life Cycle(개발 생명주기), AI-DLC는 AI-Driven Development Life Cycle로 개발 과정 전체에 AI를 체계적으로 참여시키는 방식임. AWS는 큰 흐름을 Inception(무엇을 만들지)·Construction(어떻게 만들고 검증할지)·Operations(운영)로 설명함. 다만 AWS Labs의 실행 도구(aidlc-workflows) 문서는 버전에 따라 Initialization·Ideation 등 세부 단계를 다르게 구성하므로 '반드시 3단계'라고 단정하지 않음. 이번 교육은 원리를 고객 업무 흐름에 적용하는 것이 목적이며 aidlc 도구 설치는 선택 사항임. Operations(배포 후 운영)는 교육 범위 밖이며 파일럿에서 기존 반영 절차와 연결함. 참고: github.com/awslabs/aidlc-workflows");
 }
 
 // 4. 단계별 적용 기준 ─────────────────────────────────
@@ -121,7 +118,6 @@ const T = (text, o) => ({ text, options: o || {} });
     s.addText(d, { x: x + 0.55, y: 5.75, w: 2.8, h: 0.42, fontSize: 14, color: C.text1, valign: "middle", margin: 0, isTextBox: true });
   });
   s.addText("시작 수준은 제안값임. 4일차에 팀이 실습 결과를 근거로 직접 조정해 팀 기준 v0로 확정함.", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 12, color: C.accent3, margin: 0, isTextBox: true });
-  s.addNotes("고객의 핵심 질문 '어느 단계까지 AI를 적용하는 것이 효과적인가'에 대한 답의 틀. 업무마다 AI가 하는 일·사람이 확인할 것·남는 기록을 정해 두면 개인 차이가 줄어듦. A/B/C는 시작 제안이며, 4일차 '팀 공통 기준 작성' 실습에서 고객 팀이 직접 조정함. 실장비·하드웨어 연동 판정과 배포 승인은 AI 결과로 대체하지 않음.");
 }
 
 // 5. 실제 진행 장면 ───────────────────────────────────
@@ -180,7 +176,6 @@ const T = (text, o) => ({ text, options: o || {} });
   });
   card(pres, s, 0.6, 5.75, 12.1, 1.0, { fill: C.background2 });
   s.addText([T("이렇게 쓰는 이유  ", { bold: true, color: C.text2 }), T("고객이 요청한 '적용 가능성 검토'가 아닌 실제 변경·시험 실행을 하루 단위로 수행함. 위 결과는 실습 패키지를 직접 실행해 얻은 실제 출력임. 예제는 교육용 Python 코드이며, 고객이 허용하면 실제 코드로 교체함.", { color: C.text1 })], { x: 0.85, y: 5.75, w: 11.6, h: 1.0, fontSize: 14, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("4일 실습에서 수강생이 실제로 보게 되는 화면. ① 요청과 장애 재현 ② AI가 요구·가정·질문을 분리하고 사람이 승인 ③ 요구에서 나온 시험 7개를 먼저 작성해 '구현이 없어서' 실패함을 확인 ④ 구현 후 공통 검증 스크립트로 전체 통과 확인, 실제 출력에 근거한 문서 작성. 화면의 출력은 실습 패키지를 Python 3에서 실행해 확인한 값임. 교육용 예제는 언어·장비 의존성을 줄이려고 Python으로 만들었으며, Python 단위 시험이 임베디드·실장비 검증을 대신한다는 뜻은 아님.");
 }
 
 // 6. 운영 구조 ─────────────────────────────────────────
@@ -206,7 +201,6 @@ const T = (text, o) => ({ text, options: o || {} });
     if (i < 3) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + cw + 0.02, y: y + 1.95, w: 0.2, h: 0.32, fill: { color: C.accent1 }, line: { color: C.accent1 } });
   });
   s.addText("파일럿 기간·사전 진단 기간은 제안값이며 고객 일정과 협의해 확정함.", { x: 0.6, y: 6.4, w: 12.1, h: 0.35, fontSize: 12, color: C.accent3, margin: 0, isTextBox: true });
-  s.addNotes("교육만으로 끝나면 개인 경험으로 남기 쉬움. 그래서 교육 전 진단으로 실제 환경과 기준선을 확인하고, 교육 후 실제 업무의 작은 변경 1~2건에 같은 기준을 적용해 본 뒤 기준을 보완·확정하는 구조로 제안함. 파일럿 2~4주는 초안 제안이며 확정 사항 아님.");
 }
 
 // 7. 4일 실습 개요 ─────────────────────────────────────
@@ -231,7 +225,6 @@ const T = (text, o) => ({ text, options: o || {} });
   });
   card(pres, s, 0.6, 6.25, 12.1, 0.6, { fill: C.background2 });
   s.addText([T("시간 기준  ", { bold: true, color: C.text2 }), T("하루 240분 순수 실습 × 4일 = 16시간 (휴식·점심 별도) · 2~3인 1조, 조별 구현자·검토자 역할 교대 · 인원·조 편성은 협의", { color: C.text1 })], { x: 0.85, y: 6.25, w: 11.6, h: 0.6, fontSize: 13, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("고객의 5가지 반복 업무를 4일에 배분함. 매일 끝에 사람 확인 지점(호박색 마름모)이 있고, 그날 산출물을 검토자가 승인해야 다음 날로 넘어감. 상세 시간표·실습 단계·기대 결과는 별도 '4일 실습 튜토리얼' 자료와 실습 패키지에 있음. 16시간은 순수 실습 시간 기준이며 휴식 포함 여부는 고객과 확인 필요.");
 }
 
 // 8. 역할과 확인 지점 ─────────────────────────────────
@@ -255,7 +248,6 @@ const T = (text, o) => ({ text, options: o || {} });
     s.addText([T(g, { bold: true, color: C.text1 }), T("  " + who, { bold: true, color: C.accent1 })], { x: 9.35, y: y + 0.15, w: 3.25, h: 0.45, fontSize: 15, valign: "middle", margin: 0, isTextBox: true });
     s.addText(d, { x: 9.35, y: y + 0.6, w: 3.25, h: 0.65, fontSize: 12, color: C.accent3, valign: "top", margin: 0, isTextBox: true });
   });
-  s.addNotes("AI 산출물에 대한 판단 책임은 사람에게 있음. 실습에서는 조 안에서 구현자·검토자를 교대해 확인 지점을 몸에 익힘. 실제 반영은 교육이 새 절차를 만드는 것이 아니라 고객의 기존 형상관리·승인 절차를 그대로 따름.");
 }
 
 // 9. 산출물·성과 측정 ─────────────────────────────────
@@ -279,7 +271,6 @@ const T = (text, o) => ({ text, options: o || {} });
   ], { x: 5.8, y: 2.3, w: 6.9, colW: [2.4, 4.5], fontSize: 13, rowH: 0.56 });
   card(pres, s, 5.8, 5.85, 6.9, 0.9, { fill: C.background2 });
   s.addText("목표 수치는 제시하지 않음. 사전 진단에서 기준선을 정하고 파일럿 결과로 판단함. 타사 생산성 사례는 참고일 뿐 이번 교육의 보장 효과가 아님.", { x: 6.0, y: 5.85, w: 6.5, h: 0.9, fontSize: 13, color: C.text1, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("성과는 '얼마나 빨라졌다'는 약속이 아니라 같은 방법으로 전후를 비교하는 구조로 제안함. 기준선은 사전 진단에서 고객과 함께 정함. 측정 부담을 줄이기 위해 별도 도구 없이 실습에서 쓰는 양식(verification.md 등)에 시각·건수를 함께 기록하는 방식을 권장함.");
 }
 
 // 10. 준비·협의·다음 단계 ─────────────────────────────
@@ -304,7 +295,6 @@ const T = (text, o) => ({ text, options: o || {} });
     s.addText(t, { x: 10.9, y: y - 0.05, w: 2.0, h: 0.6, fontSize: 14, bold: true, color: C.background1, valign: "middle", margin: 0, isTextBox: true });
   });
   s.addText("별첨: 4일 실습 튜토리얼 · 실습 패키지(출발 코드, 양식, 요청문 카드, 강사용 답안)", { x: 0.8, y: 6.2, w: 12, h: 0.4, fontSize: 13, color: C.accent4, margin: 0, isTextBox: true });
-  s.addNotes("교육 품질은 실습 대상 코드와 환경 준비에 가장 크게 좌우됨. 고객 실제 코드를 쓰려면 30분 안에 빌드·시험이 실행되고 변경 1건이 하루 안에 끝나는 범위여야 하며, 외부 AI 도구 사용 가능 여부(자료 반출 규칙)를 먼저 확인해야 함. 실제 코드를 쓰기 어려우면 교육용 예제로 진행하고 파일럿에서 실제 코드에 적용함.");
 }
 
 (async () => {

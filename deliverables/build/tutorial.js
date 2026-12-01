@@ -76,7 +76,6 @@ sec("시작");
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.9, y, w: 3.75, h: 0.8, rectRadius: 0.1, fill: { color: C.text2 }, line: { color: C.accent1, width: 1 } });
     s.addText([T(t.slice(0, 5), { color: C.accent2, bold: true }), T(t.slice(5), { color: C.background1, bold: true })], { x: 9.15, y, w: 3.4, h: 0.8, fontSize: 16, valign: "middle", margin: 0, isTextBox: true });
   });
-  s.addNotes("강사용 노트 포함 자료. 화면에는 수강생이 해야 할 일과 기대 결과만 두고, 진행 멘트·시간 조절·흔한 문제는 각 장의 발표자 노트와 실습 패키지 instructor/answers.md에 있음.");
 }
 {
   const s = content("4일 한눈에", "매일 240분, 실습 중심으로 진행함");
@@ -103,7 +102,6 @@ sec("시작");
     s.addText(d, { x: x + 0.42, y: 5.7, w: 2.6, h: 0.4, fontSize: 13, color: C.text1, valign: "middle", margin: 0, isTextBox: true });
   });
   s.addText("총 16시간 = 240분 × 4일 (휴식·점심 별도). 각 일차 마지막 15분은 지연을 흡수하는 버퍼로도 씀. 2~3인 1조, 구현자·검토자 역할을 일차마다 교대.", { x: 0.6, y: 6.3, w: 12.1, h: 0.55, fontSize: 13, color: C.accent3, margin: 0, isTextBox: true });
-  s.addNotes("전체 일정표. 실습(청록) 비중이 가장 크고, 호박색 블록은 사람이 AI 산출물을 확인하는 시간임. 시간은 순수 학습 기준이며 휴식 포함 여부는 고객과 확인해야 함. 하루 4시간이면 오전 또는 오후 반일 운영을 가정함.");
 }
 {
   const s = content("실습 규칙", "AI가 빨리 쓰는 것보다 사람이 확인할 수 있게 남기는 것이 우선");
@@ -123,7 +121,6 @@ sec("시작");
   });
   card(pres, s, 0.6, 6.05, 12.1, 0.8, { fill: C.background2 });
   s.addText([T("역할  ", { bold: true, color: C.text2 }), T("구현자: AI 에이전트와 작업하고 기록함 · 검토자: 확인 지점에서 승인/반려함 · 일차마다 교대", { color: C.text1 })], { x: 0.85, y: 6.05, w: 11.6, h: 0.8, fontSize: 14, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("첫날 30분 안에 설명. 중급 이상 대상이므로 프롬프트 요령보다 '무엇을 확인하고 무엇을 남기는가'에 집중함. 이 규칙은 starter/CLAUDE.md(AGENTS.md)에 이미 들어 있어 AI 에이전트도 같은 규칙을 따르게 됨.");
 }
 {
   const s = content("실습 환경", "실습 패키지와 첫 실행");
@@ -151,7 +148,6 @@ sec("시작");
   ], { fontSize: 12, title: "첫 실행 (Windows: powershell -File scripts/check.ps1)" });
   labelBlock(s, 6.5, 4.45, 6.2, 1.4, "준비물", bullets(["Python 3.10 이상, Git", "고객이 허용한 AI 코딩 에이전트 1종 (예: Claude Code, Codex)", "설치 방법은 교육 직전 각 도구의 최신 공식 문서로 재확인"], { gap: 3 }), { size: 14 });
   expectBar(s, "시험 1개 통과(OK). 조별 폴더가 Git 커밋 1개 상태로 준비됨", "python 없음 → Windows는 py, macOS/Linux는 python3");
-  s.addNotes("사전 진단 결과에 따라 실습 PC 환경을 맞춤. 외부 AI 도구 사용이 제한되면 고객 허용 도구로 대체하고, 요청문 카드는 그대로 사용 가능. instructor/ 폴더는 배포하지 않음. Claude Code 설치는 code.claude.com/docs/en/setup 최신 안내 확인.");
 }
 {
   const s = content("공통 과제", "4일 동안 요청 1건을 끝까지 처리함");
@@ -181,11 +177,10 @@ sec("시작");
   ], { fontSize: 12 });
   card(pres, s, 0.6, 6.15, 12.1, 0.7, { fill: C.background2 });
   s.addText("왜 이 예제인가: 언어·장비 없이 30분 안에 실행되고, 요구 정리·영향·시험·장애·문서 5단계를 모두 담을 만큼 작음. 고객 허용 시 같은 흐름을 실제 코드에 적용함.", { x: 0.85, y: 6.15, w: 11.6, h: 0.7, fontSize: 13, color: C.text1, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("목표 출력은 실습 패키지의 강사용 정답을 실제로 실행해 확인한 값임. 수강생에게는 계약을 '정답'으로 주지 말고, 1일차 요구 정리 결과와 비교해 함께 확정하는 방식으로 진행함(가정·미확정 질문을 스스로 찾게 하기 위함). Python 단위 시험은 임베디드·실장비 검증을 대신하지 않음.");
 }
 
 // ═════════════ DAY 1 ═════════════
-dayDivider(DAYS[0]).addNotes("1일차 목표: '코드를 고치기 전에' 무엇을 바꿀지 합의하는 습관. 0~30분은 운영방안의 AI-DLC 흐름과 사람 확인 지점, 조·역할 배정. 마지막 15분은 지연 흡수 버퍼.");
+dayDivider(DAYS[0]);
 {
   const s = content("Lab 1-1 · 30–60분", "기준 코드를 실행하고, 장애를 직접 재현함");
   const steps = [["조별 폴더 준비", "cp -r starter team-a → git 초기 커밋"], ["기준 시험 실행", "bash scripts/check.sh → 1개 통과 확인"], ["장애 재현", "python cli.py samples/dev.log → ValueError 확인"], ["규칙 파일 읽기", "CLAUDE.md를 AI 에이전트가 읽는지 확인 (\"이 프로젝트 규칙을 요약해줘\")"]];
@@ -207,7 +202,6 @@ dayDivider(DAYS[0]).addNotes("1일차 목표: '코드를 고치기 전에' 무�
     { text: "(expected 3, got 1)", color: "F2B8A0" },
   ], { fontSize: 12, title: "실제 출력" });
   expectBar(s, "정상 로그는 분석됨, dev.log 3번째 줄 'broken'에서 종료됨을 직접 확인", "ModuleNotFoundError → team-a 폴더 안에서 실행했는지 확인");
-  s.addNotes("수강생이 AI에게 묻기 전에 직접 실행해서 현재 상태를 눈으로 보게 함. 4번 단계에서 에이전트가 CLAUDE.md(또는 AGENTS.md)를 읽고 '요구 정리 전에는 코드 수정 금지' 등을 요약하면 정상. 요약하지 못하면 도구별 프로젝트 규칙 파일 위치를 확인함.");
 }
 {
   const s = content("Lab 1-1 · 규칙 파일", "AI 에이전트에게 팀 규칙을 파일로 줌");
@@ -228,7 +222,6 @@ dayDivider(DAYS[0]).addNotes("1일차 목표: '코드를 고치기 전에' 무�
   labelBlock(s, 7.6, 1.8, 5.1, 1.3, "왜 파일로 주나", "매번 요청문에 같은 말을 반복하지 않아도 되고, 사람과 AI가 같은 기준을 봄. 4일차 팀 기준의 출발점이 됨.", { size: 14 });
   labelBlock(s, 7.6, 3.2, 5.1, 2.6, "조별 과제 (10분)", bullets(["규칙 1줄 이상 추가 (예: '결과 형식 변경 시 사용처를 impact.md에 적음')", "추가 이유를 커밋 메시지에 남김", "Codex 등 다른 도구는 같은 내용을 AGENTS.md로 유지"], { gap: 4 }), { size: 14 });
   expectBar(s, "조별 규칙 파일 커밋 1개, 추가한 규칙과 이유가 기록됨", "AI가 규칙을 무시 → 파일 위치·이름, 도구가 읽는 파일명 확인");
-  s.addNotes("AI-DLC에서 규칙·문서는 개발 과정을 일관되게 진행하기 위한 수단임. Claude Code는 CLAUDE.md, Codex 등은 AGENTS.md를 프로젝트 규칙으로 읽음(도구별 최신 문서 확인). 고객이 다른 도구를 쓰면 해당 도구의 규칙 파일 위치로 바꿈.");
 }
 {
   const s = content("Lab 1-2 · 60–120분", "요청을 요구사항 · 가정 · 미확정 질문으로 나눔");
@@ -244,7 +237,6 @@ dayDivider(DAYS[0]).addNotes("1일차 목표: '코드를 고치기 전에' 무�
   ], { x: 6.5, y: 1.8, w: 6.2, colW: [0.7, 3.9, 1.6], fontSize: 13, rowH: 0.42 });
   labelBlock(s, 6.5, 4.5, 6.2, 1.45, "좋은 미확정 질문 예", bullets(["cli.py 말고 summarize를 쓰는 곳이 더 있나?", "잘못된 줄의 내용 자체도 저장해야 하나?"], { gap: 3 }), { size: 14 });
   expectBar(s, "requirements.md에 요구·가정·질문·제외 범위가 분리됨 → 검토자 승인", "AI가 코드를 고침 → git checkout으로 되돌리고 규칙 파일 보완");
-  s.addNotes("예시 표는 강사용 답안(instructor/answers.md)과 같은 내용. 화면에 처음부터 띄우지 말고, 조별 결과 발표 후 비교용으로 공개하는 것을 권장. T1~T8은 2일차 요구-시험 연결표의 시험 번호임. 흔한 문제: AI가 날짜 형식 검사까지 요구로 넣음 → 제외 범위에 명시하도록 지도.");
 }
 {
   const s = content("Lab 1-3 · 120–225분", "바꿀 곳과 영향 범위를 근거와 함께 찾음");
@@ -260,7 +252,6 @@ dayDivider(DAYS[0]).addNotes("1일차 목표: '코드를 고치기 전에' 무�
   ], { x: 6.5, y: 1.8, w: 6.2, colW: [1.75, 2.05, 1.55, 0.85], fontSize: 12, rowH: 0.5 });
   labelBlock(s, 6.5, 5.0, 6.2, 0.95, "실무 연결", "고객 실제 코드에서는 호출처 검색(grep, IDE 참조 찾기) 결과를 근거로 붙이게 함.", { size: 13 });
   expectBar(s, "impact.md 모든 행에 근거 위치 또는 '미확인' 표시. 225–240분 결과 공유", "AI가 없는 함수를 언급 → 근거 위치 확인 후 삭제, 오류 사례로 기록");
-  s.addNotes("120~180분 영향 분석, 180~225분 근거 검토, 225~240분 결과 정리. 중급 이상 수강생에게 강조할 점: AI가 그럴듯한 근거를 만들어내는 경우를 실제로 찾아보는 것이 이 실습의 핵심. 발견한 오류 사례는 4일차 팀 기준의 '사람이 확인할 것'에 반영.");
 }
 {
   const s = content("1일차 완료 확인", "제출 전 체크리스트");
@@ -275,11 +266,10 @@ dayDivider(DAYS[0]).addNotes("1일차 목표: '코드를 고치기 전에' 무�
   card(pres, s, 0.6, 5.75, 12.1, 1.05, { fill: C.text2 });
   gate(pres, s, 0.85, 6.05, 0.45);
   s.addText([T("사람 확인 · 범위 확인  ", { bold: true, color: C.accent2 }), T("강사가 조별 requirements.md를 보고 공통 계약을 확정함. 확정된 계약으로 2일차를 시작함.", { color: C.background1 })], { x: 1.5, y: 5.75, w: 11.0, h: 1.05, fontSize: 15, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("1일차 마지막 15분. 조별 요구사항이 서로 다르면 차이를 비교하는 것 자체가 좋은 학습 거리임. 강사는 공통 계약(공통 과제 장의 입력·결과 계약)으로 정리해 2일차 시험 기대값이 조별로 엇갈리지 않게 함.");
 }
 
 // ═════════════ DAY 2 ═════════════
-dayDivider(DAYS[1]).addNotes("2일차 핵심은 '시험 먼저'. 구현이 없는 상태에서 시험이 실패해야 시험이 요구를 실제로 검증한다는 증거가 됨. 0~30분은 다른 조의 requirements.md를 교차 검토.");
+dayDivider(DAYS[1]);
 {
   const s = content("Lab 2-1 · 30–75분", "요구마다 시험을 연결함");
   table(pres, s, [
@@ -294,7 +284,6 @@ dayDivider(DAYS[1]).addNotes("2일차 핵심은 '시험 먼저'. 구현이 없�
   ], { x: 0.6, y: 1.8, w: 12.1, colW: [0.8, 3.6, 4.6, 1.5, 1.6], fontSize: 13, rowH: 0.44 });
   labelBlock(s, 0.6, 5.5, 12.1, 0.4, "plan.md에 이 표와 수정 범위(analyzer.py만), 수정하지 않을 파일(cli.py, samples/)을 적고 검토자 승인을 받음", "", { size: 14, labelColor: C.text1 });
   expectBar(s, "plan.md의 요구-시험 연결표에서 모든 R이 시험 1개 이상과 연결됨", "R에 시험이 없음 → 시험 추가 또는 요구가 모호한지 1일차 문서로 돌아감");
-  s.addNotes("T8(공백 포함 수준)은 일부러 표에서 뺐음. 3일차 장애 분석에서 '기존 시험이 놓친 경우'로 등장함. 수강생이 스스로 T8 같은 경우를 찾아내면 칭찬하고, 3일차에 연결해 줌.");
 }
 {
   const s = content("Lab 2-2 · 75–150분", "구현을 보지 말고 요구에서 시험을 씀");
@@ -317,7 +306,6 @@ dayDivider(DAYS[1]).addNotes("2일차 핵심은 '시험 먼저'. 구현이 없�
     { text: "        self.assertEqual(summarize([]), EMPTY)" },
   ], { fontSize: 12, title: "test_analyzer.py (일부)" });
   expectBar(s, "T1~T7이 시험 코드로 추가됨. analyzer.py는 그대로", "시험이 0개 실행 → 메서드 이름이 test_로 시작하는지");
-  s.addNotes("전체 시험 코드는 instructor/solution/test_analyzer.py. 조별 진도가 크게 늦으면 이 파일의 시험만 먼저 배포해 따라잡게 함(정답 구현은 3일차 이후 공개). 기존 BaselineTest를 전체 딕셔너리 비교로 바꿀지 토론: 요구사항(결과 키 추가)에 근거가 있으면 허용.");
 }
 {
   const s = content("Lab 2-3 · 150–195분", "수정 전에 실패하는 것을 확인함");
@@ -344,7 +332,6 @@ dayDivider(DAYS[1]).addNotes("2일차 핵심은 '시험 먼저'. 구현이 없�
   });
   labelBlock(s, 7.6, 5.5, 5.1, 0.45, "verification.md '수정 전 실패 증거'에 붙임", "", { size: 13, labelColor: C.text1 });
   expectBar(s, "모든 실패가 '미구현' 때문임을 설명할 수 있음", "통과하는 새 시험이 있음 → 요구를 검증 못 하는 시험인지 검토");
-  s.addNotes("출력은 출발 코드에 T1~T7 시험을 넣고 실제로 실행한 결과(실패 3, 오류 4). T1(test_valid_records)이 실패하는 것은 전체 딕셔너리 비교로 바꿨기 때문이며, 결과 형식 변경이라는 요구 때문이므로 정상. 조별로 시험 작성 방식이 다르면 실패 수가 다를 수 있음 — 숫자가 아니라 '이유'를 확인함.");
 }
 {
   const s = content("2일차 완료 확인 · 195–240분", "기대값은 구현자가 아닌 사람이 검토함");
@@ -359,11 +346,10 @@ dayDivider(DAYS[1]).addNotes("2일차 핵심은 '시험 먼저'. 구현이 없�
   s.addText([T("제출물", { bold: true, color: C.accent2, breakLine: true }), T("plan.md (연결표 · 범위 · 승인)", { color: C.background1, breakLine: true }), T("test_analyzer.py 추가 시험", { color: C.background1, breakLine: true }), T("verification.md 수정 전 실패 증거", { color: C.background1, breakLine: true }), T(" ", { breakLine: true }), T("완료 조건", { bold: true, color: C.accent2, breakLine: true }), T("실패가 환경 문제가 아니라 새 요구 미구현 때문임을 확인", { color: C.background1 })], { x: 7.3, y: 2.05, w: 5.2, h: 3.5, fontSize: 17, valign: "top", margin: 0, isTextBox: true, paraSpaceAfter: 6 });
   gate(pres, s, 0.6, 5.98, 0.45);
   s.addText([T("사람 확인 · 계획 승인  ", { bold: true, color: C.text1 }), T("검토자가 plan.md에 서명해야 3일차 구현을 시작함.", { color: C.text1 })], { x: 1.25, y: 5.9, w: 11.4, h: 0.6, fontSize: 15, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("195~225분 기대값 독립 검토, 225~240분 계획 확인. 실무 연결: 고객 팀에서도 '시험 기대값은 구현자와 다른 사람이 요구에서 계산' 규칙을 팀 기준 후보로 제안할 수 있음.");
 }
 
 // ═════════════ DAY 3 ═════════════
-dayDivider(DAYS[2]).addNotes("3일차는 실제 구현과 오류 분석. 0~30분에 plan.md와 실패 결과를 다시 확인한 뒤 시작함. 고객 니즈 중 '오류 로그 분석'을 직접 다루는 날.");
+dayDivider(DAYS[2]);
 {
   const s = content("Lab 3-1 · 30–105분", "계획 범위 안에서 작게 구현함");
   promptCard(s, 0.6, 1.8, 5.2, 2.4, "승인된 plan.md 범위 안에서 analyzer.py만 수정해서 실패 시험을 통과시켜줘. 시험 파일은 수정하지 마. 끝나면 scripts/check.sh를 실행하고 결과를 그대로 보여줘.");
@@ -384,7 +370,6 @@ dayDivider(DAYS[2]).addNotes("3일차는 실제 구현과 오류 분석. 0~30분
     { text: "Ran 7 tests ... OK", bold: true },
   ], { fontSize: 12, title: "git diff (요약) · 실행 결과" });
   expectBar(s, "T1~T7 모두 통과, analyzer.py 외 변경 없음", "AI가 시험을 고침 → 되돌리고 규칙 위반 사례로 기록");
-  s.addNotes("정답 구현은 instructor/solution/analyzer.py(약 30줄). 구현 방식은 조마다 달라도 됨 — 판단 기준은 시험 통과와 범위 준수. 흔한 문제: AI가 '개선'이라며 cli.py에 예외 처리를 추가함 → 계획 밖 변경이므로 되돌림.");
 }
 {
   const s = content("Lab 3-2 · 105–150분", "검증을 사람 기억이 아닌 자동화로 강제함");
@@ -407,7 +392,6 @@ dayDivider(DAYS[2]).addNotes("3일차는 실제 구현과 오류 분석. 0~30분
     labelBlock(s, 7.6, y, 5.1, 0.95, t, d, { size: 14, labelColor: C.text1 });
   });
   expectBar(s, "시험이 실패한 상태로는 커밋되지 않음을 직접 확인", "훅이 안 돎 → .git/hooks/pre-commit 실행 권한(chmod +x)");
-  s.addNotes("중급 이상 대상 심화 포인트: 프롬프트로 '시험 돌려줘'라고 부탁하는 수준에서, 검증을 자동으로 강제하는 수준으로 넘어감. pre-commit 출력은 실습 패키지에서 실제로 확인한 결과. Claude Code hooks 등 에이전트 훅 설정은 버전마다 바뀌므로 교육 직전 공식 문서로 확인함. 고객 CI가 있으면 사전 진단에서 연결 가능 여부 확인.");
 }
 {
   const s = content("Lab 3-3 · 150–195분", "장애 로그는 가설 → 재현 → 원인 순서로 분석함");
@@ -429,7 +413,6 @@ dayDivider(DAYS[2]).addNotes("3일차는 실제 구현과 오류 분석. 0~30분
     labelBlock(s, 5.55, y, 7.15, 0.95, t, d, { size: 14, labelColor: C.text1 });
   });
   expectBar(s, "incident 코드는 T1~T7 통과, T8만 실패 → 기존 시험이 놓친 결함임을 확인", "원인을 추측으로 적음 → 재현 입력·결과가 없으면 '가설'로 남김");
-  s.addNotes("incident/analyzer.py는 정답 구현에서 level만 rstrip()으로 바꾼 '리팩터링 결함' 버전. 실제 확인 결과: field.log 분석 시 errors 0, invalid 1, invalid_lines [2]. 전체 8개 시험 중 T8(test_level_with_surrounding_spaces)만 실패. 원인 문장은 verification.md '오류 분석' 칸(관찰·가설·재현 입력·재현 결과·원인·회귀 시험)에 기록. 고객 실무에서는 익명화한 실제 오류 로그로 같은 절차를 반복할 수 있음.");
 }
 {
   const s = content("Lab 3-4 · 195–240분", "AI 리뷰와 사람 리뷰를 함께 씀");
@@ -442,11 +425,10 @@ dayDivider(DAYS[2]).addNotes("3일차는 실제 구현과 오류 분석. 0~30분
     s.addText(t, { x: 7.35, y, w: 5.3, h: 0.52, fontSize: 14, color: C.text1, valign: "middle", margin: 0, isTextBox: true });
   });
   expectBar(s, "check 전체 통과(8개), 리뷰 지적 사항 처리 후 커밋", "AI 지적이 틀림 → 근거와 함께 '반영 안 함' 기록");
-  s.addNotes("195~225분 리뷰, 225~240분 결과·한계 기록. 체크리스트는 4일차 팀 기준의 리뷰 항목으로 그대로 옮겨 감. AI 리뷰 결과 중 틀린 지적을 찾아 기록하는 것도 학습 목표임 — 'AI 리뷰는 참고, 판정은 사람'.");
 }
 
 // ═════════════ DAY 4 ═════════════
-dayDivider(DAYS[3]).addNotes("4일차는 결과를 남기는 날. 0~30분 기록 누락 확인(1~3일차 문서의 서명·미확인 표시). 문서 품질은 '다른 조가 문서만으로 재실행할 수 있는가'로 판정함.");
+dayDivider(DAYS[3]);
 {
   const s = content("Lab 4-1 · 30–150분", "문서를 쓰고, 다른 조가 문서만 보고 재실행함");
   promptCard(s, 0.6, 1.8, 5.8, 2.3, "코드와 verification.md의 실제 시험 결과에 근거해서 README 실행 안내와 CHANGES.md 변경 설명을 써줘. 처음 받는 개발자가 재현할 환경·명령·기대 결과·제약을 넣고, 확인 안 된 내용은 쓰지 마.");
@@ -461,7 +443,6 @@ dayDivider(DAYS[3]).addNotes("4일차는 결과를 남기는 날. 0~30분 기록
     ["막힌 지점 (질문 내용 기록)", "자유 기술"],
   ], { x: 6.8, y: 2.3, w: 5.9, colW: [3.8, 2.1], fontSize: 13, rowH: 0.52 });
   expectBar(s, "다른 조가 질문 없이 재실행 성공. 막힌 지점은 문서에 반영", "문서와 실제 결과 불일치 → 문서가 아닌 실제 실행 결과를 기준으로 수정");
-  s.addNotes("교차 재실행 때 원 작성 조는 질문에 말로 답하지 않고, 질문 내용을 기록만 함. 질문 하나하나가 문서의 빈 곳. 고객 니즈 '개발문서 작성'을 재현성으로 검증하는 실습임.");
 }
 {
   const s = content("Lab 4-2 · 150–195분", "4일 경험을 팀 공통 기준 v0로 만듦");
@@ -476,7 +457,6 @@ dayDivider(DAYS[3]).addNotes("4일차는 결과를 남기는 날. 0~30분 기록
   ], { x: 0.6, y: 1.8, w: 7.6, colW: [1.9, 1.75, 2.15, 1.8], fontSize: 13, rowH: 0.52 });
   labelBlock(s, 8.6, 1.8, 4.1, 3.9, "함께 정할 것 (team-standard-template.md)", bullets(["AI에게 맡기지 않는 것 (예: 실장비 판정, 배포 승인)", "반드시 통과할 자동 검증", "AI 도구에 넣으면 안 되는 자료", "리뷰 체크리스트", "파일럿 전후 측정 항목"], { gap: 6 }), { size: 14 });
   expectBar(s, "팀 기준 v0 문서 1개. 각 칸에 실습에서 나온 근거 사례가 붙음", "의견이 갈림 → '파일럿에서 확인할 질문'으로 남김");
-  s.addNotes("A: AI 초안→사람 확정, B: AI 수행→사람 검토, C: 사람 주도·AI 보조. 운영방안 3장의 제안 수준과 비교해 팀이 조정. 중요한 점: 기준의 각 칸은 4일 동안 실제로 겪은 사례(놓친 요구, AI가 틀린 근거, 시험 기대값 오류 등)를 근거로 함. 고객 책임자가 참석해 리뷰하는 것을 권장.");
 }
 {
   const s = content("Lab 4-3 · 195–240분", "실제 업무에서 다음 파일럿 1건을 고름");
@@ -493,7 +473,6 @@ dayDivider(DAYS[3]).addNotes("4일차는 결과를 남기는 날. 0~30분 기록
   card(pres, s, 7.1, 4.75, 5.6, 1.05, { fill: C.text2 });
   s.addText([T("225–240분 발표  ", { bold: true, color: C.accent2 }), T("조별 3분: 팀 기준 핵심 1가지 + 고른 파일럿과 이유", { color: C.background1 })], { x: 7.3, y: 4.75, w: 5.2, h: 1.05, fontSize: 14, valign: "middle", margin: 0, isTextBox: true });
   expectBar(s, "후속 파일럿 1건 선정, 대상·담당·측정 항목이 적힘", "실제 코드를 못 정함 → 고객 기술 담당자와 사전 진단 후보 목록에서 선택");
-  s.addNotes("예시 유형은 일반적인 SW 업무 예시이며 고객 실제 업무로 확인된 것이 아님. 고객 기술 담당자와 함께 사전 진단에서 뽑은 후보 중 고르게 함. 임베디드·실장비 의존 변경은 호스트에서 실행 가능한 범위(시뮬레이터·단위 시험)까지만 AI-DLC 흐름으로 다루고, 실장비 검증은 기존 절차를 따름.");
 }
 
 // ═════════════ 강사·마무리 ═════════════
@@ -510,7 +489,6 @@ sec("강사 운영");
   ], { x: 0.6, y: 1.8, w: 12.1, colW: [3.2, 8.9], fontSize: 14, rowH: 0.62 });
   card(pres, s, 0.6, 5.85, 12.1, 0.95, { fill: C.background2 });
   s.addText([T("검증된 값  ", { bold: true, color: C.accent6 }), T("이 자료의 실행 출력은 모두 실습 패키지를 직접 실행해 확인함. 전체 목록과 예시 답안은 instructor/answers.md.", { color: C.text1 })], { x: 0.85, y: 5.85, w: 11.6, h: 0.95, fontSize: 14, valign: "middle", margin: 0, isTextBox: true });
-  s.addNotes("강사 전용 장. 수강생 배포본에서는 이 장을 숨기거나 삭제해도 됨.");
 }
 {
   const s = pres.addSlide({ masterName: "COVER", sectionTitle: section });
@@ -524,7 +502,6 @@ sec("강사 운영");
     s.addText([T(t, { bold: true, color: C.background1, breakLine: true }), T(d, { color: C.accent4 })], { x: x + 1.0, y: y + 0.2, w: 4.5, h: 1.25, fontSize: 16, valign: "top", margin: 0, isTextBox: true, paraSpaceAfter: 4 });
   });
   s.addText("실습 패키지: practice/ (README.md부터 시작)", { x: 0.8, y: 6.2, w: 11, h: 0.4, fontSize: 14, color: C.accent4, margin: 0, isTextBox: true });
-  s.addNotes("마무리. 4일 결과물을 다시 짚고, 파일럿 일정은 고객과 별도 협의함을 안내.");
 }
 
 (async () => {
