@@ -693,26 +693,6 @@ function numbered(section, title, items, notes, foot, color = HEX.accent1) {
     "둘째, 바뀐 요구사항에 대해서도 AI가 먼저 질문하는지.\n" +
     "셋째, 대화 기록 없이 문서만 가지고 같은 도구를 다시 만들 수 있는지.", HEX.dk2);
   {
-    const s = content("현실에서는 꼭 생기는 두 가지", S3,
-      "실제 업무에서 꼭 생기는 두 가지입니다.\n" +
-      "첫째, 요구사항이 바뀝니다. 오늘은 팀장님이 '전화번호와 메일 주소도 자동으로 가려 달라'고 하셨다고 가정합니다. 새 기능을 넣다가 예전 기능이 망가지는지가 핵심입니다. 테스트 표가 있으면 바로 확인할 수 있습니다.\n" +
-      "둘째, 다른 사람이 이어받습니다. 대화 기록 없이 내 문서만 새 대화창에 주고, 같은 도구를 다시 만들 수 있는지 봅니다. 다른 사람이 이어받는 상황과 같습니다. 안 된다면 문서에 뭔가 빠진 겁니다.");
-    card(s, 0.5, 1.2, 4.35, 3.6, HEX.lt2);
-    await iconCircle(s, "FaExchangeAlt", 0.75, 1.4, 0.7, HEX.dk2, "FFFFFF");
-    T(s, "① 요구사항이 바뀐다", { x: 1.6, y: 1.4, w: 3.1, h: 0.7, fontSize: 17, bold: true, valign: "middle" });
-    T(s, [
-      { text: "팀장님: \"전화번호와 메일 주소도\n자동으로 가려 주세요\"", options: { bold: true, color: C.accent1, breakLine: true } },
-      { text: "새 기능을 넣다가 예전 기능이 망가지지 않나? → 테스트 표로 바로 확인", options: { color: C.accent4, fontSize: 13 } },
-    ], { x: 0.8, y: 2.35, w: 3.8, h: 2.2, fontSize: 15 });
-    card(s, 5.15, 1.2, 4.35, 3.6, HEX.lt2);
-    await iconCircle(s, "FaUserFriends", 5.4, 1.4, 0.7, HEX.dk2, "FFFFFF");
-    T(s, "② 다른 사람이 이어받는다", { x: 6.25, y: 1.4, w: 3.1, h: 0.7, fontSize: 17, bold: true, valign: "middle" });
-    T(s, [
-      { text: "대화 기록 없이 문서만으로\n새 대화창에서 다시 만들기", options: { bold: true, color: C.accent1, breakLine: true } },
-      { text: "같은 결과가 안 나오면 → 문서에 빠진 게 있다", options: { color: C.accent4, fontSize: 13 } },
-    ], { x: 5.45, y: 2.35, w: 3.8, h: 2.2, fontSize: 15 });
-  }
-  {
     const s = content("실습 3-1 — 요구사항이 바뀌었다", S3,
       "실습 3-1입니다. 20분. 실습 2의 AI-DLC 대화에 이어서 오른쪽 문장을 붙여넣습니다.\n" +
       "요청정리부터 다시 하라고 했으니 AI가 질문을 할 겁니다. 예: '010 없이 쓴 번호는?', '하이픈 없는 번호는?' 직접 답하세요.\n" +
