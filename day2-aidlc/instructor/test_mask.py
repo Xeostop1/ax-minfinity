@@ -47,5 +47,31 @@ class MaskTest(unittest.TestCase):
         self.assertEqual(unknown, ["[고객사9]"])
 
 
+class ChangedRequirementTest(unittest.TestCase):
+    """실습 3: 바뀐 요구사항 (전화번호·이메일 자동 가리기)"""
+
+    def test_9_phone(self):
+        masked, _ = mask("연락처 010-1234-5678", WORDS)
+        self.assertEqual(masked, "연락처 [전화1]")
+
+    def test_10_email(self):
+        masked, _ = mask("메일 kim@example.com 로 회신", WORDS)
+        self.assertEqual(masked, "메일 [메일1] 로 회신")
+
+    def test_11_same_phone_same_code(self):
+        masked, _ = mask("010-1234-5678, 다시 01012345678 아니고 010-1234-5678", WORDS)
+        self.assertEqual(masked, "[전화1], 다시 [전화2] 아니고 [전화1]")
+
+    def test_12_dates_and_items_untouched(self):
+        masked, _ = mask("KX-200 12월 20일까지", WORDS)
+        self.assertEqual(masked, "[품목1] 12월 20일까지")
+
+    def test_13_round_trip_with_contacts(self):
+        text = "김철수 010-1234-5678 kim@example.com"
+        masked, mapping = mask(text, WORDS)
+        restored, _ = unmask(masked, mapping)
+        self.assertEqual(restored, text)
+
+
 if __name__ == "__main__":
     unittest.main()

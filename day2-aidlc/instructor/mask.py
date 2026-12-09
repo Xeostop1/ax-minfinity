@@ -11,6 +11,12 @@ import sys
 
 CODE_PATTERN = re.compile(r"\[(?:[^\[\]\d]+)\d+\]")  # 예: [고객사1]
 
+# 실습 3에서 추가된 요구사항: 사전에 없어도 전화번호·이메일은 자동으로 가린다 (R7~R9)
+AUTO_PATTERNS = [
+    ("전화", re.compile(r"01[016789]-?\d{3,4}-?\d{4}")),
+    ("메일", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
+]
+
 
 class MaskError(Exception):
     pass
@@ -51,6 +57,19 @@ def mask(text, entries):
     pattern = re.compile("|".join(re.escape(n) for n, _ in pairs), re.IGNORECASE)  # R4
     lookup = {n.lower(): c for n, c in pairs}
     masked = pattern.sub(lambda m: lookup[m.group(0).lower()], text)
+
+    # R7~R9: 전화번호·이메일 자동 치환. 같은 값은 같은 코드
+    for kind, rx in AUTO_PATTERNS:
+        seen = {}
+
+        def repl(m, kind=kind, seen=seen):
+            value = m.group(0)
+            if value not in seen:
+                seen[value] = f"[{kind}{len(seen) + 1}]"
+                mapping[seen[value]] = value
+            return seen[value]
+
+        masked = rx.sub(repl, masked)
     used = {c: r for c, r in mapping.items() if c in masked}
     return masked, used
 
