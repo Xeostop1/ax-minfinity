@@ -1006,7 +1006,7 @@ function numbered(section, title, items, notes, foot, color = HEX.accent1) {
     practiceSteps(s, [
       ["1", "내 요구사항·사용법 복사", ""],
       ["2", "새 대화에 붙여넣고 다시 만들기", ""],
-      ["3", "필수 테스트 8개 + 월별 합계로 채점", ""],
+      ["3", "채점표 8개 + 월별 합계로 채점", ""],
       ["4", "숫자가 다르면 빠진 기준을 문서에 보충", ""],
     ], 0.5, 1.2, 5.0, 0.72, C.accent1);
     T(s, "새 대화에 붙여넣을 문장", { x: 5.8, y: 1.2, w: 3.7, h: 0.35, fontSize: 14, bold: true, color: C.accent1 });
