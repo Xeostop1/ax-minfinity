@@ -5,7 +5,7 @@
 | 발표자료 | 구글 슬라이드(드라이브 AX 실무과정 강의자료/v2) 84장. 블록마다 "확인할 것 · 단계별 예시 문서 · 막혔을 때 붙일 문장" 슬라이드 포함. **발표자 노트에 말할 내용을 대본처럼 적어 둠** |
 | `practice/` | 예제 파일: 치환기용(sample.txt, sample2.txt, words.txt), 어려운 예제용 판매 기록(sales.csv, aliases.txt), 코드 이어받기용 선배 코드(drift_check.py)·시험 로그(drift_log.csv). 모두 가짜 데이터 |
 | `instructor/` | 강사용: 시연용 '그냥 만들어줘' 코드(naive_mask.py), AI-DLC 정답 코드(mask.py)·테스트 13개(실습 3 포함), 1·2단계 문서 예시, 어려운 예제 정답 코드(report.py)·테스트 9개, 코드 이어받기 정답 코드(drift_check.py)·테스트 8개 |
-| 수강생용 · 발표자용 | 같은 84장. 수강생용은 발표자 노트 없음, 발표자용은 노트에 자세한 대본([말하기]·[질문 던지기]·[강사 메모]). 대본 원본: `instructor/presenter_script.json`, 만드는 스크립트: `make_versions.py` |
+| 수강생용 · 발표자용 | 같은 84장. 수강생용은 발표자 노트 없음, 발표자용은 노트에 자세한 대본([말하기]·[질문 던지기]·[강사 메모]). 대본 원본: `instructor/presenter_script.json`, 만드는 스크립트: `make_versions.py`. 두 덱 모두 구글 슬라이드에서 직접 고친다(수강생용 1sMhJyo-WO45ttu6qrClANC53hZI6c431GBLNDG9x_do, 발표자용 1mEk-KTrud4Nzw09kLucUzaj3g2uyAZ3eewjTGC5WYCE). 다시 올리지 말 것 — 로컬 빌드와 표지·19번 강조 등 세부 서식이 다르다 |
 | `build_deck.js` | 슬라이드 생성 스크립트 (구글 슬라이드 변환용) |
 
 ## 시간표 (강사용 — 슬라이드 화면에는 시간 표시 없음, 발표자 노트에만 있음)
