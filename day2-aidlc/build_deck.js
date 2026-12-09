@@ -229,8 +229,10 @@ function numbered(section, title, items, notes, foot, color = HEX.accent1) {
   pres.addSection({ title: S0 });
   {
     const s = pres.addSlide({ masterName: "TITLE", sectionTitle: S0 });
-    s.addText("같은 일을 두 번 시켜보기", { placeholder: "title" });
-    s.addText("AI-DLC 없이 vs AI-DLC — 마이크로인피니티 AX 교육", { placeholder: "body" });
+    s.addText("같은 AI, 다른 결과", { placeholder: "title", fontSize: 48 });
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 1.55, w: 0.9, h: 0.07, fill: { color: "E8A33D" }, line: { color: "E8A33D", width: 0 } });
+    s.addText("AX 실무과정 · AI-DLC 실습", { x: 0.6, y: 1.7, w: 8.0, h: 0.4, fontSize: 14, bold: true, color: "E8A33D", fontFace: "Noto Sans KR", margin: 0 });
+    s.addText("그냥 시키기 vs AI-DLC · 마이크로인피니티 AX 교육", { placeholder: "body" });
     s.addNotes(
       "인사 후 시작합니다.\n" +
       "오늘은 설명은 짧게 하고 대부분 직접 해봅니다.\n" +
@@ -398,7 +400,7 @@ function numbered(section, title, items, notes, foot, color = HEX.accent1) {
     const facts = [
       ["이름", "AI-Driven Development Life Cycle"],
       ["만든 곳", "AWS가 공개한 개발 방식"],
-      ["정체", "프로그램이 아니라 '일하는 순서와 규칙' — 채팅창에서도 가능"],
+      ["정체", "'일하는 순서와 규칙' — 설치 없이 채팅창에서도 가능"],
     ];
     facts.forEach((f, i) => {
       const y = 3.05 + i * 0.6;
