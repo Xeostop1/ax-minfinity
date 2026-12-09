@@ -150,7 +150,7 @@ function timer(s, text, color) {
 }
 
 (async () => {
-  const S0 = "오프닝", S1 = "블록 1 · 그냥 시키기", S2 = "블록 2 · AI-DLC", S3 = "블록 3 · 바뀌면·이어받기", S4 = "블록 4 · 어려운 예제", S5 = "블록 5 · 내 업무", S6 = "마무리";
+  const S0 = "오프닝", S1 = "블록 1 · 그냥 시키기", S2 = "블록 2 · AI-DLC", S3 = "블록 3 · 바뀌면·이어받기", S4 = "블록 4 · 어려운 예제", S5 = "블록 5 · 내 업무", S6 = "블록 6 · 코드 이어받기", S7 = "마무리";
 
   // =========================== 오프닝 (10분) ===========================
   pres.addSection({ title: S0 });
@@ -161,7 +161,10 @@ function timer(s, text, color) {
     s.addNotes(
       "인사 후 시작합니다.\n" +
       "오늘은 설명은 짧게 하고 대부분 직접 해봅니다.\n" +
-      "같은 과제를 'AI한테 그냥 시키기'와 'AI-DLC라는 절차로 시키기' 두 가지로 직접 만들어 보고 비교합니다."
+      "같은 과제를 'AI한테 그냥 시키기'와 'AI-DLC라는 절차로 시키기' 두 가지로 직접 만들어 보고 비교합니다.\n" +
+      "실습은 6개입니다. 1 그냥 시키기, 2 AI-DLC로 다시, 3 바뀌면·이어받기, 4 더 어려운 예제, 5 내 업무에 적용, 6 남이 만든 코드 이어받기. 모두 각자 개인으로 합니다.\n" +
+      "실습마다 걸린 시간, AI 질문 수, '고쳐줘' 횟수, 테스트 통과 수를 메모해 두세요.\n" +
+      "(강사용 시간 — 화면에는 안 나옴: 오프닝 10 / 블록1 40 / 블록2 65 / 휴식 10 / 블록3 50 / 블록4 95 / 휴식 10 / 블록5 55 / 휴식 10 / 블록6 90 / 마무리 10 = 약 7시간 25분)"
     );
   }
   {
@@ -197,30 +200,6 @@ function timer(s, text, color) {
     "- 그냥 시키기: 채팅창에 '이거 만들어줘' 한 줄.\n" +
     "- AI-DLC: 단계를 정하고, 단계마다 사람이 확인하면서 시키기.\n" +
     "정답을 미리 말씀드리지 않겠습니다. 둘 다 해보고 여러분이 판단하시면 됩니다.");
-  {
-    const s = content("오늘 진행 순서 — 설명은 짧게, 실습은 길게", S0,
-      "다섯 블록으로 나눴습니다. 블록마다 짧게 설명하고 바로 실습합니다.\n" +
-      "실습 1: 그냥 시켜보기. 실습 2: 같은 걸 AI-DLC로. 실습 3: 요구사항이 바뀌면, 그리고 문서만으로 다시 만들 수 있나. 실습 4: 더 어려운 예제로 한 번 더. 실습 5: 내 업무에 적용.\n" +
-      "모든 실습은 각자 개인으로 합니다. 실습마다 걸린 시간, AI 질문 수, '고쳐줘' 횟수, 테스트 통과 수를 메모해 두세요. 마지막에 공유합니다.\n" +
-      "(강사용 시간 — 화면에는 안 나옴: 오프닝 10 / 블록1 40 / 블록2 65 / 휴식 10 / 블록3 50 / 블록4 95 / 휴식 10 / 블록5 55 / 마무리 10 = 약 5시간 45분)");
-    const rows = [
-      ["", "오프닝", "어제 질문 · 오늘의 질문", HEX.accent4],
-      ["1", "그냥 시키기", "민감어 치환기를 한 줄로", HEX.accent2],
-      ["2", "AI-DLC로 다시", "같은 도구를 5단계로", HEX.accent1],
-      ["3", "바뀌면? 이어받기", "요구사항 변경 · 문서만으로 다시", HEX.dk2],
-      ["4", "더 어려운 예제", "분기 실적 정리기 — 두 방식 모두", "B5462F"],
-      ["5", "내 업무에 적용", "요청정리 · 계획까지", HEX.accent3],
-      ["", "마무리", "결과 공유 · 팀 기준", HEX.accent4],
-    ];
-    rows.forEach((r, i) => {
-      const y = 1.15 + i * 0.56;
-      T(s, r[0] ? "실습 " + r[0] : "", { x: 0.5, y, w: 0.8, h: 0.46, fontSize: 13, bold: true, color: C.accent4, valign: "middle" });
-      card(s, 1.35, y, 0.1, 0.46, r[3]);
-      T(s, r[1], { x: 1.6, y, w: 3.4, h: 0.46, fontSize: 15, bold: true, valign: "middle" });
-      T(s, r[2], { x: 5.0, y, w: 4.5, h: 0.46, fontSize: 13, color: C.accent4, valign: "middle" });
-    });
-  }
-
   // =========================== 블록 1 ===========================
   sectionSlide("01", "그냥 시켜보기", "평소처럼 한 줄로", S1,
     "블록 1입니다. (강사용: 설명 약 5분 + 실습 약 35분) 먼저 평소처럼 AI한테 한 줄로 시켜 봅니다.");
@@ -861,22 +840,253 @@ function timer(s, text, color) {
     T(s, "AI에는 치환기로 바꾼 글만 보낸다", { x: 5.6, y: 3.85, w: 3.7, h: 0.65, fontSize: 14, bold: true, color: C.accent2, valign: "middle" });
   }
 
-  // =========================== 마무리 ===========================
-  pres.addSection({ title: S6 });
+  // =========================== 블록 6 (코드 이어받기) ===========================
+  const NAVY = "2B3A4A";
+  sectionSlide("06", "남이 만든 코드 이어받기", "코드가 이미 있을 때의 AI-DLC", S6,
+    "마지막 블록입니다. 가장 어렵습니다.\n" +
+    "지금까지는 없는 걸 새로 만들었습니다. 그런데 실제로는 이미 있는 코드를 고치는 일이 훨씬 많습니다. 퇴사한 선배가 남긴 코드, 문서도 없는 코드요.\n" +
+    "이번에는 그런 코드를 이어받아서 기능을 추가합니다.\n" +
+    "(강사용: 설명 약 10분 + 실습 약 80분 — 6-1 약 15분, 6-2 약 45분, 6-3 약 20분)");
   {
-    const s = content("결과 공유 — 기록표", S6,
+    const s = content("상황 — 선배가 남긴 시험 판정기", S6,
+      "상황 설명입니다.\n" +
+      "센서 드리프트 시험 로그를 읽어서 축별로 합격, 불합격을 판정하는 짧은 파이썬 코드가 있습니다. 선배가 만들고 퇴사했습니다. 문서는 없습니다.\n" +
+      "팀장님이 기능을 추가해 달라고 합니다. 축별 평균값도 보여주고, 세 축을 합친 전체 판정도 보여주고, 오류 난 줄이 몇 개인지도 알려 달라.\n" +
+      "그런데 이 코드에는 문제가 몇 개 숨어 있습니다. 몇 개인지는 아직 말하지 않겠습니다.\n" +
+      "코드를 읽을 줄 몰라도 괜찮습니다. 코드를 읽는 건 AI가 합니다. 우리는 AI에게 무엇을 시키고 무엇을 확인할지만 정하면 됩니다.");
+    card(s, 0.5, 1.2, 4.35, 2.3, HEX.lt2);
+    await iconCircle(s, "FaFileCode", 0.75, 1.4, 0.65, NAVY, "FFFFFF");
+    T(s, "지금 있는 것", { x: 1.55, y: 1.4, w: 3.1, h: 0.65, fontSize: 17, bold: true, valign: "middle" });
+    T(s, bullets(["시험 로그 → 축별 PASS / FAIL", "선배가 만들고 퇴사", "문서 없음 · 테스트 없음"]), { x: 0.8, y: 2.2, w: 3.9, h: 1.2, fontSize: 14 });
+    card(s, 5.15, 1.2, 4.35, 2.3, HEX.accent5);
+    await iconCircle(s, "FaUserTie", 5.4, 1.4, 0.65, HEX.accent1, "FFFFFF");
+    T(s, "팀장님 요청", { x: 6.2, y: 1.4, w: 3.1, h: 0.65, fontSize: 17, bold: true, color: C.accent1, valign: "middle" });
+    T(s, bullets(["축별 평균값도 보여주기", "전체 판정 (세 축 모두 PASS면 PASS)", "오류 난 줄이 몇 개인지"]), { x: 5.45, y: 2.2, w: 3.9, h: 1.2, fontSize: 14 });
+    card(s, 0.5, 3.8, 9.0, 1.0, "FFF3DF", { line: HEX.accent3 });
+    T(s, [
+      { text: "이 코드에는 문제가 몇 개 숨어 있다", options: { bold: true, breakLine: true } },
+      { text: "코드를 못 읽어도 괜찮다 — 읽는 건 AI, 무엇을 시키고 확인할지는 사람", options: { fontSize: 13, color: C.accent4 } },
+    ], { x: 0.8, y: 3.85, w: 8.4, h: 0.9, fontSize: 16, valign: "middle" });
+  }
+  {
+    const s = content("예제 파일 2개 — 복사해서 쓰기", S6,
+      "drift_check.py가 선배가 남긴 코드입니다. drift_log.csv는 시험 로그입니다. 축(X, Y, Z)마다 드리프트 값이 있습니다.\n" +
+      "합격 기준은 0.50 이하입니다. 규격서에 '0.50 이하 합격'이라고 적혀 있다고 생각하세요.\n" +
+      "두 파일 모두 복사해서 채팅창에 붙여넣으면 됩니다.\n" +
+      "[강사용 정답 — 아직 말하지 않기] 숨은 문제는 4개입니다. ① 마이너스 값이 플러스 값을 지워서 Y축이 합격으로 나옴 ② 평균이 딱 0.50이면 불합격으로 나옴(규격은 이하 합격) ③ 소문자 x를 다른 축으로 셈 ④ ERR 줄에서 프로그램이 멈춤.");
+    T(s, "drift_check.py (선배가 남긴 코드)", { x: 0.5, y: 1.05, w: 5.9, h: 0.32, fontSize: 13, bold: true, color: C.accent4 });
+    code(s,
+      "import sys\n" +
+      "LIMIT = 0.5  # 합격 기준 (deg/h)\n\n" +
+      "def load(path):\n" +
+      "    data = {}\n" +
+      "    for line in open(path, encoding=\"utf-8\").readlines()[1:]:\n" +
+      "        t, axis, v = line.strip().split(\",\")\n" +
+      "        data.setdefault(axis, []).append(float(v))\n" +
+      "    return data\n" +
+      "def judge(data):\n" +
+      "    result = {}\n" +
+      "    for axis, vals in data.items():\n" +
+      "        avg = sum(vals) / len(vals)\n" +
+      "        result[axis] = \"PASS\" if avg < LIMIT else \"FAIL\"\n" +
+      "    return result\n" +
+      "if __name__ == \"__main__\":\n" +
+      "    r = judge(load(sys.argv[1]))\n" +
+      "    for axis in r:\n" +
+      "        print(axis, r[axis])",
+      0.5, 1.37, 5.9, 3.75, 9);
+    T(s, "drift_log.csv (시험 로그)", { x: 6.65, y: 1.05, w: 2.85, h: 0.32, fontSize: 13, bold: true, color: C.accent4 });
+    code(s,
+      "시각,축,값\n09:00,X,0.30\n09:00,Y,0.90\n09:00,Z,0.50\n09:10,X,0.42\n09:10,Y,-0.85\n09:10,Z,0.50\n09:20,X,0.38\n09:20,Y,0.80\n09:20,Z,ERR\n09:30,x,0.36\n09:30,Y,-0.90\n09:30,Z,0.50\n09:40,X,0.35\n09:40,Z,0.50",
+      6.65, 1.37, 2.85, 3.75, 9);
+  }
+  {
+    const s = content("실습 6-1 — 이번에도 먼저 그냥 시켜보기", S6,
+      "실습 6-1입니다. 새 대화에서 오른쪽 문장과 두 파일을 붙여넣습니다.\n" +
+      "결과로 나온 축별 판정(X, Y, Z 각각 PASS인지 FAIL인지)과 전체 판정을 적어 두세요.\n" +
+      "AI가 원래 코드의 문제를 스스로 말해 주었나요? 말해 주었다면 몇 개였는지 적어 두세요.\n" +
+      "(강사용: 약 15분. 대부분 ERR 줄 문제만 고치고 기능을 추가합니다. Y축이 PASS로 나오면 숨은 문제가 그대로 남은 것입니다.)");
+    practiceSteps(s, [
+      ["6-1", "한 줄로 시키고 실행해 보기", ""],
+      ["", "축별 판정 · 전체 판정 적어 두기", ""],
+      ["", "AI가 말해 준 문제 개수 적기", ""],
+    ], 0.5, 1.2, 4.6, 0.72, C.accent2);
+    T(s, "새 대화에 이 문장만", { x: 5.4, y: 1.2, w: 4.1, h: 0.35, fontSize: 14, bold: true, color: C.accent2 });
+    code(s, "이 코드에 기능을 추가해줘.\n축별 평균값과 전체 판정,\n오류 난 줄 개수도 보여줘.\n\n(drift_check.py, drift_log.csv\n붙여넣기)", 5.4, 1.6, 4.1, 2.1, 15);
+    card(s, 5.4, 3.85, 4.1, 0.65, "FFF3DF", { line: HEX.accent3 });
+    T(s, "Y축 결과를 꼭 적어 두기", { x: 5.6, y: 3.85, w: 3.7, h: 0.65, fontSize: 13, bold: true, valign: "middle" });
+  }
+  {
+    const s = content("코드가 있으면 단계가 하나 더 — ⓪ 코드 이해", S6,
+      "코드가 이미 있을 때 AI-DLC는 단계가 하나 더 붙습니다. ⓪ 코드 이해입니다.\n" +
+      "고치기 전에 AI에게 코드를 읽게 하고, '지금 이 코드가 어떻게 동작하는지'와 '이상해 보이는 점'을 문서로 쓰게 합니다. 이때 코드는 절대 고치지 말라고 합니다.\n" +
+      "사람은 그 문서를 읽고 확인합니다. 코드를 못 읽어도 '마이너스 값은 어떻게 처리돼?' 같은 질문은 할 수 있습니다.\n" +
+      "왜 필요할까요? 이상한 점이 버그인지, 일부러 그렇게 만든 건지는 AI가 모릅니다. 사람이 정해야 합니다.\n" +
+      "그다음은 지금까지 해 온 ①~⑤와 같습니다.");
+    card(s, 0.5, 1.15, 1.6, 0.62, HEX.accent3);
+    s.addShape(pres.shapes.OVAL, { x: 0.6, y: 1.25, w: 0.42, h: 0.42, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" } });
+    T(s, "0", { x: 0.6, y: 1.25, w: 0.42, h: 0.42, fontSize: 14, bold: true, color: C.accent3, align: "center", valign: "middle" });
+    T(s, "코드 이해", { x: 1.1, y: 1.15, w: 1.0, h: 0.62, fontSize: 14, bold: true, color: C.background1, valign: "middle" });
+    const st = ["요청정리", "계획", "테스트", "구현", "문서화"];
+    st.forEach((l, i) => {
+      const x = 2.2 + i * 1.47;
+      card(s, x, 1.15, 1.37, 0.62, HEX.accent1);
+      T(s, (i + 1) + "  " + l, { x, y: 1.15, w: 1.37, h: 0.62, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle" });
+    });
+    card(s, 0.5, 2.05, 4.35, 2.75, "FFF3DF", { line: HEX.accent3 });
+    T(s, [
+      { text: "⓪에서 AI가 하는 일", options: { bold: true, color: C.text1, breakLine: true } },
+      { text: "코드를 읽고 문서로 정리", options: { bullet: true, breakLine: true } },
+      { text: "지금 어떻게 동작하는지", options: { bullet: true, breakLine: true } },
+      { text: "이상해 보이는 점", options: { bullet: true, breakLine: true } },
+      { text: "코드는 아직 고치지 않는다", options: { bullet: true, bold: true } },
+    ], { x: 0.75, y: 2.2, w: 3.9, h: 2.5, fontSize: 15, paraSpaceAfter: 6 });
+    card(s, 5.15, 2.05, 4.35, 2.75, HEX.lt2);
+    T(s, [
+      { text: "사람이 하는 일", options: { bold: true, breakLine: true } },
+      { text: "문서를 읽고 질문하기", options: { bullet: true, breakLine: true } },
+      { text: "이상한 점이 버그인지, 일부러인지 정하기", options: { bullet: true, breakLine: true } },
+      { text: "코드를 못 읽어도 할 수 있다", options: { bullet: true, color: C.accent1, bold: true } },
+    ], { x: 5.4, y: 2.2, w: 3.9, h: 2.5, fontSize: 15, paraSpaceAfter: 6 });
+  }
+  {
+    const s = content("실습 6-2 — AI-DLC로 고치기", S6,
+      "실습 6-2입니다. 반드시 새 대화에서 시작합니다.\n" +
+      "시작 규칙 4줄을 붙이고, 오른쪽 문장을 붙입니다. ⓪ 코드 이해부터 시작합니다.\n" +
+      "⓪이 끝나면 AI가 찾은 '이상해 보이는 점'이 몇 개인지 세어 보세요. 숨은 문제는 모두 4개입니다. 다 찾았나요? 못 찾은 게 있으면 다음 장의 정답을 보기 전에 내가 질문해서 찾아봅니다. 예: '마이너스 값은 어떻게 처리돼?', '딱 0.50이면?'\n" +
+      "①~⑤는 지금까지와 같습니다. 테스트 단계에서 필수 테스트 8개가 들어 있는지 확인합니다.\n" +
+      "(강사용: 약 45분)");
+    practiceSteps(s, [
+      ["⓪", "코드 이해 — 수상한 점 몇 개?", ""],
+      ["①", "요청정리 — 버그인지 사람이 정하기", ""],
+      ["②", "계획 — 체크리스트 확인", ""],
+      ["③", "테스트 — 필수 8개 들어 있나", ""],
+      ["④⑤", "구현 · 문서화", ""],
+    ], 0.5, 1.2, 4.6, 0.68, C.accent1);
+    T(s, "새 대화에 붙여넣을 문장", { x: 5.4, y: 1.2, w: 4.1, h: 0.35, fontSize: 14, bold: true, color: C.accent1 });
+    code(s, "(시작 규칙 4줄)\n\n⓪ 먼저 아래 코드를 읽고, 고치지 말고\n지금 어떻게 동작하는지와 이상해\n보이는 점을 문서로 정리해줘.\n\n만들 것: 축별 평균값, 전체 판정,\n오류 줄 개수를 보여주도록 고치기.\n\n(drift_check.py, drift_log.csv)", 5.4, 1.6, 4.1, 2.75, 12);
+    card(s, 5.4, 4.45, 4.1, 0.5, HEX.accent5);
+    T(s, "⓪에서는 코드를 고치지 않는다", { x: 5.6, y: 4.45, w: 3.7, h: 0.5, fontSize: 13, bold: true, color: C.accent1, valign: "middle" });
+  }
+  {
+    const s = content("숨어 있던 문제 4개 — 정답 공개", S6,
+      "정답 공개입니다. 숨은 문제는 4개였습니다.\n" +
+      "① 가장 위험합니다. Y축 값은 0.90, -0.85, 0.80, -0.90입니다. 크기로 보면 0.86으로 불합격인데, 그냥 더하면 플러스와 마이너스가 서로 지워져서 거의 0이 되고 합격이 나옵니다. 불량품이 합격으로 나가는 겁니다.\n" +
+      "② Z축은 평균이 딱 0.50입니다. 규격은 '0.50 이하 합격'인데 코드는 '0.50보다 작아야 합격'이라 불합격이 나옵니다.\n" +
+      "③ 소문자 x를 다른 축으로 따로 셉니다.\n" +
+      "④ ERR 줄에서 프로그램이 멈춥니다. 이건 실행하면 바로 보여서 그냥 시키기에서도 고쳐집니다.\n" +
+      "①~③은 에러가 안 납니다. 그래서 그냥 시키면 그대로 남습니다. 코드를 먼저 이해하는 단계가 필요한 이유입니다.\n" +
+      "6-1에서 Y축이 PASS로 나온 분은 ①이 그대로 남은 겁니다.");
+    const traps = [
+      ["1", "마이너스가 플러스를 지움", "Y축 불합격이 합격으로", true],
+      ["2", "딱 0.50이면 불합격", "규격은 '이하 합격'", false],
+      ["3", "소문자 x를 다른 축으로", "x와 X가 따로 집계", false],
+      ["4", "ERR 줄에서 멈춤", "실행하면 바로 보임", false],
+    ];
+    traps.forEach((t, i) => {
+      const y = 1.15 + i * 0.8;
+      card(s, 0.5, y, 4.9, 0.7, t[3] ? HEX.accent6 : HEX.lt2, t[3] ? { line: HEX.accent2, lineW: 1.5 } : {});
+      s.addShape(pres.shapes.OVAL, { x: 0.65, y: y + 0.14, w: 0.42, h: 0.42, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
+      T(s, t[0], { x: 0.65, y: y + 0.14, w: 0.42, h: 0.42, fontSize: 14, bold: true, color: C.background1, align: "center", valign: "middle" });
+      T(s, t[1], { x: 1.2, y, w: 2.35, h: 0.7, fontSize: 13, bold: true, valign: "middle" });
+      T(s, t[2], { x: 3.55, y, w: 1.8, h: 0.7, fontSize: 11, color: C.accent4, valign: "middle" });
+    });
+    const head = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: HEX.dk1 }, fontSize: 13, align: "center", valign: "middle" } });
+    const c = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 13, align: "center", valign: "middle" }, o) });
+    s.addTable([
+      [head("축"), head("평균"), head("정답"), head("원래 코드")],
+      [c("X", { bold: true }), c("0.362"), c("PASS", { color: C.accent1, bold: true }), c("PASS + x 따로")],
+      [c("Y", { bold: true }), c("0.863"), c("FAIL", { color: C.accent2, bold: true }), c("PASS", { color: C.accent2 })],
+      [c("Z", { bold: true }), c("0.500"), c("PASS", { color: C.accent1, bold: true }), c("FAIL", { color: C.accent2 })],
+      [c("전체", { bold: true }), c(""), c("FAIL", { color: C.accent2, bold: true }), c("")],
+      [c("오류 줄", { bold: true }), c(""), c("1개", { bold: true }), c("멈춤", { color: C.accent2 })],
+    ], { x: 5.6, y: 1.15, w: 3.9, colW: [0.7, 0.75, 0.85, 1.6], rowH: 0.5, border: { type: "solid", color: "D5DCE2", pt: 0.75 } });
+    T(s, "①~③은 에러가 안 나서 그냥 시키면 그대로 남는다", { x: 0.5, y: 4.4, w: 9.0, h: 0.4, fontSize: 14, bold: true, color: C.accent2 });
+  }
+  {
+    const s = content("사람이 정해야 하는 것 — 버그일까, 일부러일까", S6,
+      "⓪에서 AI가 이상한 점을 찾아도, 그게 버그인지 일부러 그렇게 만든 건지는 AI가 모릅니다.\n" +
+      "예를 들어 마이너스 값을 그대로 더한 건 선배의 실수일 수도 있고, 어떤 이유가 있었을 수도 있습니다. 드리프트는 크기가 중요하니 절대값으로 보는 게 맞다고 오늘은 정했습니다.\n" +
+      "오른쪽은 오늘 정답 기준입니다.\n" +
+      "그리고 중요한 것: 고치면 예전 결과가 바뀝니다. 지난번에 합격이었던 시험이 불합격으로 바뀔 수 있습니다. 그래서 '고쳐도 되는지'도 사람이 승인합니다. 이게 6-3입니다.");
+    const head = { bold: true, color: C.background1, fill: { color: HEX.dk2 }, fontSize: 14, valign: "middle" };
+    const c = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 13, valign: "middle" }, o) });
+    s.addTable([
+      [{ text: "AI가 찾은 이상한 점", options: head }, { text: "오늘 정한 기준", options: head }],
+      [c("마이너스 값을 그대로 더한다"), c("절대값(크기)으로 평균을 낸다")],
+      [c("딱 0.50이면 불합격"), c("규격서대로 '0.50 이하'면 합격")],
+      [c("소문자 x를 다른 축으로 센다"), c("대소문자 구분 없이 같은 축")],
+      [c("ERR 줄에서 멈춘다"), c("빼고, 오류 줄 개수를 알린다")],
+    ], { x: 0.5, y: 1.2, w: 9.0, colW: [4.3, 4.7], rowH: 0.5, border: { type: "solid", color: "D5DCE2", pt: 0.75 } });
+    card(s, 0.5, 3.95, 9.0, 0.85, HEX.dk1);
+    T(s, [
+      { text: "고치면 예전 결과가 바뀐다", options: { bold: true, color: "FFFFFF", breakLine: true } },
+      { text: "지난번 합격이 불합격으로 — 고쳐도 되는지도 사람이 승인", options: { fontSize: 13, color: "D7EFEA" } },
+    ], { x: 0.8, y: 3.95, w: 8.4, h: 0.85, fontSize: 16, valign: "middle" });
+  }
+  {
+    const s = content("실습 6 필수 테스트 8개 — 이걸로 채점", S6,
+      "테스트 단계에서 이 8개가 들어 있는지 확인하고, 빠졌으면 추가해 달라고 합니다.\n" +
+      "1~4번이 숨은 문제를 잡는 테스트입니다. 8번은 전체 파일로 확인하는 최종 테스트입니다.\n" +
+      "6-1에서 그냥 시켜서 고친 코드도 같은 표로 채점해 보세요.");
+    const head = { bold: true, color: C.background1, fill: { color: HEX.dk2 }, fontSize: 13, valign: "middle" };
+    const c = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 12, valign: "middle" }, o) });
+    const rows = [
+      ["1", "Y: 0.9, -0.9", "FAIL (크기 평균 0.9)"],
+      ["2", "Z: 0.5, 0.5", "PASS (딱 0.50은 합격)"],
+      ["3", "x: 0.3 + X: 0.3", "X 한 축으로 합침"],
+      ["4", "Z: ERR, 0.1", "ERR 빼고 · 오류 줄 1개"],
+      ["5", "끝에 빈 줄", "그냥 넘어감 (오류 아님)"],
+      ["6", "X PASS + Y FAIL", "전체 FAIL"],
+      ["7", "값이 하나도 없는 축", "'데이터 없음' (멈추지 않음)"],
+      ["8", "drift_log.csv 전체", "X PASS · Y FAIL · Z PASS · 전체 FAIL · 오류 1개"],
+    ];
+    s.addTable([
+      [{ text: "#", options: Object.assign({ align: "center" }, head) }, { text: "입력", options: head }, { text: "기대 결과", options: head }, { text: "6-1", options: Object.assign({ align: "center" }, head) }, { text: "6-2", options: Object.assign({ align: "center" }, head) }],
+      ...rows.map((r) => [c(r[0], { align: "center", bold: true }), c(r[1]), c(r[2]), c(""), c("")]),
+    ], { x: 0.5, y: 1.15, w: 9.0, colW: [0.5, 2.6, 4.1, 0.9, 0.9], rowH: 0.4, border: { type: "solid", color: "D5DCE2", pt: 0.75 } });
+  }
+  {
+    const s = content("실습 6-3 — 바뀐 결과를 팀에 알리기", S6,
+      "실습 6-3입니다. 6-2 대화에 이어서 오른쪽 문장을 붙여넣습니다.\n" +
+      "코드를 고치면 예전 결과가 바뀝니다. 이번 예제에서는 Y축이 합격에서 불합격으로, Z축이 불합격에서 합격으로 바뀝니다. 지난달 시험도 다시 보면 판정이 달라질 수 있습니다.\n" +
+      "그래서 무엇이 바뀌었고, 왜 바뀌었고, 어떤 결과가 달라지는지 정리한 '변경 내역'을 AI에게 쓰게 합니다.\n" +
+      "변경 내역을 읽고 내가 팀장님이라면 승인할지 생각해 보세요. 빠진 내용이 있으면 추가해 달라고 합니다.\n" +
+      "여유가 있으면 마지막으로 실습 3-2처럼 새 대화에 문서만 주고 다시 만들어서 테스트 8개로 채점해 보세요.\n" +
+      "(강사용: 약 20분)");
+    practiceSteps(s, [
+      ["6-3", "변경 내역 쓰게 하기", ""],
+      ["", "내가 팀장님이라면 승인할까?", ""],
+      ["", "빠진 내용 추가 요청", ""],
+      ["+", "여유 있으면: 문서만으로 다시 만들기", ""],
+    ], 0.5, 1.2, 4.6, 0.72, C.accent1);
+    T(s, "대화에 이어서 붙여넣을 문장", { x: 5.4, y: 1.2, w: 4.1, h: 0.35, fontSize: 14, bold: true, color: C.accent1 });
+    code(s, "이번 수정으로 예전과 결과가\n달라지는 경우를 정리해서\n변경 내역을 써줘.\n바뀐 점 · 바뀐 이유 · 결과가\n달라지는 예시를 넣어줘.", 5.4, 1.6, 4.1, 2.0, 14);
+    card(s, 5.4, 3.75, 4.1, 0.75, HEX.accent6);
+    T(s, "Y축: 합격 → 불합격 · Z축: 불합격 → 합격", { x: 5.6, y: 3.75, w: 3.7, h: 0.75, fontSize: 13, bold: true, color: C.accent2, valign: "middle" });
+  }
+  statement("코드가 있으면,\n고치기 전에 먼저 이해한다", "에러가 안 나는 문제는 그냥 시키면 그대로 남는다", S6,
+    "[실습 6이 끝나고] 오늘 마지막 실습이었습니다.\n" +
+    "실습 6-1에서 숨은 문제를 몇 개 찾았는지, 6-2에서는 몇 개 찾았는지 비교해 보세요.\n" +
+    "에러가 나는 문제는 그냥 시켜도 고쳐집니다. 에러가 안 나는 문제, 특히 불량이 합격으로 나가는 문제는 코드를 먼저 이해하고 사람이 기준을 정해야 잡힙니다.\n" +
+    "두세 분 이야기를 듣고 마무리로 넘어갑니다.", C.text1);
+
+  // =========================== 마무리 ===========================
+  pres.addSection({ title: S7 });
+  {
+    const s = content("결과 공유 — 기록표", S7,
       "마무리입니다. 두세 분이 자기 기록을 공유합니다.\n" +
       "마지막 질문이 제일 중요합니다. '다음에 또 쓴다면 어느 쪽? 이유는?' 정답은 없습니다. 일의 성격에 따라 답이 다를 겁니다.");
     const head = (t, color) => ({ text: t, options: { bold: true, color: C.background1, fill: { color }, fontSize: 14, align: "center", valign: "middle" } });
     const c = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 13, valign: "middle" }, o) });
-    const rows = ["걸린 시간", "AI가 나에게 한 질문 수", "'고쳐줘' 요청 횟수", "필수 테스트 통과 (8개 중)", "문서만으로 다시 만든 결과", "어려운 예제: 총합이 맞았나?", "다음에 또 쓴다면? 이유는?"];
+    const rows = ["걸린 시간", "AI가 나에게 한 질문 수", "'고쳐줘' 요청 횟수", "필수 테스트 통과 (8개 중)", "문서만으로 다시 만든 결과", "어려운 예제: 총합이 맞았나?", "코드 이어받기: 숨은 문제 몇 개 찾았나?", "다음에 또 쓴다면? 이유는?"];
     s.addTable([
       [head("항목", HEX.dk2), head("그냥 시키기", HEX.accent2), head("AI-DLC", HEX.accent1)],
-      ...rows.map((r, i) => [c(r, { bold: i === 6 }), c(i === 4 ? "넘겨줄 문서 없음" : "", { color: C.accent4 }), c("")]),
-    ], { x: 0.5, y: 1.2, w: 9.0, colW: [3.8, 2.6, 2.6], rowH: 0.46, border: { type: "solid", color: "D5DCE2", pt: 0.75 } });
+      ...rows.map((r, i) => [c(r, { bold: i === 7 }), c(i === 4 ? "넘겨줄 문서 없음" : "", { color: C.accent4 }), c("")]),
+    ], { x: 0.5, y: 1.2, w: 9.0, colW: [4.2, 2.4, 2.4], rowH: 0.42, border: { type: "solid", color: "D5DCE2", pt: 0.75 } });
   }
   {
-    const s = content("어제 질문 다시 — 로컬 LLM과 토큰 비용", S6,
+    const s = content("어제 질문 다시 — 로컬 LLM과 토큰 비용", S7,
       "시간이 되면 짧게 답합니다. 어제 로컬 LLM과 비용 질문에 대해 AI-DLC 관점에서 세 가지입니다.\n" +
       "1) 테스트 표는 모델 비교의 공정한 기준이 됩니다. 같은 요구사항과 같은 테스트 표를 상용 모델과 로컬 모델에 똑같이 주고 몇 개 통과하는지 보면, 감이 아니라 숫자로 판단할 수 있습니다.\n" +
       "2) 문서가 남으면 모델을 바꿔도 이어서 할 수 있습니다. 실습 3-2에서 해 본 것과 같습니다.\n" +
@@ -896,7 +1106,7 @@ function timer(s, text, color) {
     }
   }
   {
-    const s = content("팀 공통 기준 — 초안 5줄", S6,
+    const s = content("팀 공통 기준 — 초안 5줄", S7,
       "팀이 같이 쓸 수 있는 기준 초안입니다. 오늘 실습한 내용을 다섯 줄로 줄였습니다.\n" +
       "정답이 아니라 출발점입니다. 오늘 해보시고 '이건 우리 팀에 안 맞는다' 싶은 줄은 고쳐 주세요.");
     const rules = [
@@ -915,7 +1125,7 @@ function timer(s, text, color) {
     T(s, "정답이 아니라 출발점 — 우리 팀에 맞게 고치기", { x: 0.5, y: 4.85, w: 9.0, h: 0.3, fontSize: 12, color: C.accent4 });
   }
   {
-    const s = content("오늘 정리 · 다음 시간까지", S6,
+    const s = content("오늘 정리 · 다음 시간까지", S7,
       "오늘 정리입니다. 세 줄만 기억하세요.\n" +
       "1) AI는 묻지 않으면 추측한다. 그래서 먼저 물어보게 한다.\n" +
       "2) 단계마다 사람이 승인하고, 결정은 문서로 남긴다.\n" +
@@ -935,13 +1145,6 @@ function timer(s, text, color) {
     card(s, 0.5, 4.1, 9.0, 0.75, HEX.dk1);
     T(s, "다음 시간까지: 내 업무 요구사항 문서를 다듬어 오기", { x: 0.8, y: 4.1, w: 8.4, h: 0.75, fontSize: 15, bold: true, color: C.background1, valign: "middle" });
   }
-  {
-    const s = pres.addSlide({ masterName: "TITLE", sectionTitle: S6 });
-    s.addText("질문 받겠습니다", { placeholder: "title" });
-    s.addText("예제 파일은 블록 1·4의 '예제 파일' 슬라이드에 있습니다", { placeholder: "body" });
-    s.addNotes("질문을 받습니다. 개인적으로 묻기 어려운 질문은 메일이나 단체방으로 받습니다.");
-  }
-
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log("wrote", OUT);
