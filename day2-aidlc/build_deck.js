@@ -8,12 +8,12 @@ const sharp = require("sharp");
 const fa = require("react-icons/fa");
 const { applyTheme } = require(process.env.APPLY_THEME);
 
-const OUT = path.join(__dirname, "AIDLC_없이_vs_AIDLC_수업자료.pptx");
+const OUT = process.env.OUT || path.join(__dirname, "deck.pptx");
 
 const THEME = {
   name: "Minfinity AIDLC",
-  headFontFace: "Malgun Gothic",
-  bodyFontFace: "Malgun Gothic",
+  headFontFace: "Noto Sans KR",
+  bodyFontFace: "Noto Sans KR",
   colors: {
     dk1: "1C2430", lt1: "FFFFFF", dk2: "2B3A4A", lt2: "EEF2F5",
     accent1: "0E7C6B", // AI-DLC (teal)
@@ -94,7 +94,7 @@ function card(s, x, y, w, h, fill, opts = {}) {
 }
 function code(s, text, x, y, w, h, size = 12) {
   card(s, x, y, w, h, "1C2430");
-  s.addText(text, { isTextBox: true, x: x + 0.2, y: y + 0.12, w: w - 0.4, h: h - 0.24, fontFace: "Courier New", fontSize: size, color: "E6EDF3", valign: "top", margin: 0, paraSpaceAfter: 2 });
+  s.addText(text, { isTextBox: true, x: x + 0.2, y: y + 0.12, w: w - 0.4, h: h - 0.24, fontFace: "Noto Sans KR", fontSize: size, color: "E6EDF3", valign: "top", margin: 0, paraSpaceAfter: 2 });
 }
 function bullets(items, o = {}) {
   return items.map((t, i) => ({ text: t, options: Object.assign({ bullet: true, breakLine: i < items.length - 1, paraSpaceAfter: 6 }, o) }));
@@ -889,7 +889,7 @@ function stepBar(s, active) {
       ["1", "반복 업무 하나 고르기", "'AI-DLC' 칸에 들어가는 일"],
       ["2", "시작 규칙 붙여넣기", "실습 안내문의 문구"],
       ["3", "AI 질문에 답하기", "어려운 질문은 부서원과 같이"],
-      ["4", "requirements.md 가져오기", "실명·고객 정보는 빼거나 치환"],
+      ["4", "요구사항 문서 가져오기", "실명·고객 정보는 빼거나 치환"],
     ];
     steps.forEach((st, i) => {
       const x = 0.5 + i * 2.3;
