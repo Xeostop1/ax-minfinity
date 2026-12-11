@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사업과제 주간보고 타임라인</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#677084; --line:#e3e6ec;
+    --done:#1f8a5b; --doing:#2f6fd6; --late:#d23f3f; --miss:#d9822b; --check:#8a5cd1; --carry:#8c7a3e;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+         background:var(--bg); color:var(--ink); font-size:14px; }
+  header { padding:24px 28px 12px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--muted); }
+  .summary { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-width:110px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; padding:6px 28px 14px; align-items:center; }
+  .toolbar button { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; }
+  .toolbar button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .toolbar label { margin-left:auto; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  main { display:flex; gap:16px; padding:0 28px 28px; align-items:flex-start; }
+  .board { flex:1; overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  table { border-collapse:collapse; width:100%; min-width:760px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  thead th { position:sticky; top:0; background:#fafbfc; font-size:12px; color:var(--muted); font-weight:600; }
+  thead th small { display:block; font-weight:400; }
+  tr.project th { background:#eef1f6; font-size:14px; }
+  tr.project th .pid { color:var(--muted); font-weight:400; margin-right:6px; }
+  td.task { width:220px; }
+  td.task .tid { color:var(--muted); font-size:12px; }
+  .cell { width:100%; text-align:left; border:1px solid transparent; background:none; border-radius:8px; padding:6px 8px; cursor:pointer; font:inherit; color:inherit; }
+  .cell:hover, .cell:focus-visible { border-color:var(--line); background:#f8f9fb; outline:none; }
+  .cell.selected { border-color:var(--ink); }
+  .pill { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; color:#fff; }
+  .s-완료 { background:var(--done); } .s-진행 { background:var(--doing); } .s-지연 { background:var(--late); }
+  .s-누락 { background:#fff; color:var(--miss); border:1.5px dashed var(--miss); }
+  .s-확인 { background:var(--check); } .s-이월, .s-보류 { background:var(--carry); }
+  .bar { height:4px; background:#e9edf3; border-radius:4px; margin-top:6px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--doing); }
+  .flags { margin-top:4px; display:flex; gap:4px; flex-wrap:wrap; }
+  .flag { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 5px; }
+  .flag.warn { color:var(--miss); border-color:#f0c9a0; }
+  .plan { font-size:12px; color:var(--muted); min-width:150px; }
+  tr.issues td { background:#fffdf6; font-size:12px; color:#6b5a1e; }
+  tr.issues ul { margin:0; padding-left:16px; }
+  aside { width:320px; flex-shrink:0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; position:sticky; top:16px; }
+  aside h2 { font-size:15px; margin:0 0 4px; }
+  aside .muted { color:var(--muted); font-size:12px; }
+  .ev { border-left:3px solid var(--line); padding:6px 10px; margin:10px 0; background:#fafbfc; border-radius:0 6px 6px 0; }
+  .ev code { display:block; font-size:11px; color:var(--muted); margin-top:4px; word-break:break-all; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; padding:0 28px 28px; color:var(--muted); font-size:12px; align-items:center; }
+  .hidden { display:none; }
+  @media (max-width: 1000px) { main { flex-direction:column; } aside { width:100%; position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>사업과제 주간보고 타임라인</h1>
+  <div class="sub" id="period"></div>
+  <div class="summary" id="summary"></div>
+</header>
+<div class="toolbar" id="toolbar" role="group" aria-label="과제 선택"></div>
+<main>
+  <div class="board"><table id="grid"></table></div>
+  <aside id="detail" aria-live="polite">
+    <h2>칸을 눌러 근거 보기</h2>
+    <p class="muted">각 상태가 어느 주간보고의 몇 번째 줄에서 나왔는지 보여줌.</p>
+  </aside>
+</main>
+<div class="legend">
+  <span class="pill s-완료">완료</span><span class="pill s-진행">진행</span><span class="pill s-지연">지연</span>
+  <span class="pill s-이월">이월</span><span class="pill s-확인">확인 필요</span><span class="pill s-누락">누락 의심</span>
+  <span>· 누락 의심 = 지난주 계획에 있었는데 이번 주 보고에 없음</span>
+</div>
+<script>
+const DATA = {"weeks": [{"id": "2026-11-W1", "label": "2026-11 1주차 (11/02~11/06)"}, {"id": "2026-11-W2", "label": "2026-11 2주차 (11/09~11/13)"}, {"id": "2026-11-W3", "label": "2026-11 3주차 (11/16~11/20)"}, {"id": "2026-11-W4", "label": "2026-11 4주차 (11/23~11/27)"}], "projects": [{"id": "PRJ-A", "name": "물류 추적 단말 펌웨어 개발", "tasks": [{"id": "A-01", "name": "요구사항 정의서 작성", "cells": {"2026-11-W1": {"status": "완료", "percent": null, "flags": [], "evidence": [{"text": "[완료] 요구사항 정의서 작성", "source": "reports/A-2026-11-W1.md:8"}]}}, "next_plan": []}, {"id": "A-02", "name": "센서 데이터 수집 모듈 개발", "cells": {"2026-11-W1": {"status": "진행", "percent": 60, "flags": [], "evidence": [{"text": "[진행 60%] 센서 데이터 수집 모듈 개발", "source": "reports/A-2026-11-W1.md:9"}]}, "2026-11-W2": {"status": "진행", "percent": 90, "flags": [], "evidence": [{"text": "[진행 90%] 센서 수집 모듈 개발", "source": "reports/A-2026-11-W2.md:8"}, {"text": "(지난주 계획) 센서 데이터 수집 모듈 개발 완료", "source": "reports/A-2026-11-W1.md:12"}]}, "2026-11-W3": {"status": "완료", "percent": null, "flags": [], "evidence": [{"text": "[완료] 센서 수집 모듈 개발", "source": "reports/A-2026-11-W3.md:8"}, {"text": "(지난주 계획) 센서 수집 모듈 마무리", "source": "reports/A-2026-11-W2.md:12"}]}}, "next_plan": []}, {"id": "A-03", "name": "통신 규격 설계", "cells": {"2026-11-W2": {"status": "진행", "percent": 50, "flags": [], "evidence": [{"text": "[진행 50%] 통신 규격(프로토콜) 설계", "source": "reports/A-2026-11-W2.md:9"}, {"text": "(지난주 계획) 통신 프로토콜 설계", "source": "reports/A-2026-11-W1.md:13"}]}, "2026-11-W3": {"status": "지연", "percent": null, "flags": [], "evidence": [{"text": "[지연] 통신 규격 설계 — 부품 미입고로 실측 검증 못 함", "source": "reports/A-2026-11-W3.md:9"}, {"text": "(지난주 계획) 통신 규격 설계 완료", "source": "reports/A-2026-11-W2.md:13"}]}, "2026-11-W4": {"status": "진행", "percent": 80, "flags": [], "evidence": [{"text": "[진행 80%] 통신 규격 설계", "source": "reports/A-2026-11-W4.md:8"}, {"text": "(지난주 계획) 통신 규격 설계 완료", "source": "reports/A-2026-11-W3.md:14"}]}}, "next_plan": [{"text": "통신 규격 설계 완료", "source": "reports/A-2026-11-W4.md:13"}]}, {"id": "A-04", "name": "시험 환경 구축", "cells": {"2026-11-W3": {"status": "이월", "percent": null, "flags": [], "evidence": [{"text": "시험 환경 구축은 장비 대여 문제로 다음 주로 넘김", "source": "reports/A-2026-11-W3.md:10"}, {"text": "(지난주 계획) 시험 환경 구축", "source": "reports/A-2026-11-W2.md:14"}]}, "2026-11-W4": {"status": "완료", "percent": null, "flags": [], "evidence": [{"text": "[완료] 시험 환경 구축", "source": "reports/A-2026-11-W4.md:9"}, {"text": "(지난주 계획) 시험 환경 구축", "source": "reports/A-2026-11-W3.md:15"}]}}, "next_plan": []}, {"id": "A-05", "name": "저전력 모드 설계", "cells": {"2026-11-W3": {"status": "진행", "percent": 30, "flags": ["신규"], "evidence": [{"text": "[진행 30%] 저전력 모드 설계", "source": "reports/A-2026-11-W3.md:11"}]}, "2026-11-W4": {"status": "진행", "percent": 50, "flags": [], "evidence": [{"text": "[진행 50%] 저전력 모드 설계", "source": "reports/A-2026-11-W4.md:10"}, {"text": "(지난주 계획) 저전력 모드 설계 계속", "source": "reports/A-2026-11-W3.md:16"}]}}, "next_plan": [{"text": "저전력 모드 설계 완료", "source": "reports/A-2026-11-W4.md:14"}]}, {"id": "A-06", "name": "통합 시험 계획서 작성", "cells": {}, "next_plan": [{"text": "통합 시험 계획서 작성", "source": "reports/A-2026-11-W4.md:15"}]}], "issues": [{"week": "2026-11-W1", "text": "통신 모듈 부품 납기 지연 가능성 있음 (입고 예정 11/20)", "source": "reports/A-2026-11-W1.md:16"}, {"week": "2026-11-W3", "text": "통신 모듈 부품 미입고 (11/27로 연기)", "source": "reports/A-2026-11-W3.md:19"}, {"week": "2026-11-W4", "text": "통신 모듈 부품 입고 완료 (해결)", "source": "reports/A-2026-11-W4.md:18"}]}, {"id": "PRJ-B", "name": "품질 데이터 포털 구축", "tasks": [{"id": "B-01", "name": "DB 스키마 설계", "cells": {"2026-11-W1": {"status": "완료", "percent": null, "flags": [], "evidence": [{"text": "[완료] DB 스키마 설계", "source": "reports/B-2026-11-W1.md:8"}]}}, "next_plan": []}, {"id": "B-02", "name": "데이터 수집 배치 개발", "cells": {"2026-11-W1": {"status": "진행", "percent": 40, "flags": [], "evidence": [{"text": "[진행 40%] 데이터 수집 배치 개발", "source": "reports/B-2026-11-W1.md:9"}]}, "2026-11-W2": {"status": "진행", "percent": 70, "flags": [], "evidence": [{"text": "[진행 70%] 데이터 수집 배치 개발", "source": "reports/B-2026-11-W2.md:8"}, {"text": "(지난주 계획) 데이터 수집 배치 개발", "source": "reports/B-2026-11-W1.md:12"}]}, "2026-11-W3": {"status": "누락 의심", "percent": null, "flags": [], "evidence": [{"text": "(지난주 계획) 데이터 수집 배치 완료", "source": "reports/B-2026-11-W2.md:12"}]}, "2026-11-W4": {"status": "완료", "percent": null, "flags": [], "evidence": [{"text": "[완료] 데이터 수집 배치 개발", "source": "reports/B-2026-11-W4.md:8"}, {"text": "(지난주 계획) 데이터 수집 배치 완료", "source": "reports/B-2026-11-W3.md:11"}]}}, "next_plan": []}, {"id": "B-03", "name": "조회 화면 개발", "cells": {"2026-11-W2": {"status": "진행", "percent": 20, "flags": [], "evidence": [{"text": "[진행 20%] 조회 화면 개발", "source": "reports/B-2026-11-W2.md:9"}, {"text": "(지난주 계획) 조회 화면 개발 착수", "source": "reports/B-2026-11-W1.md:13"}]}, "2026-11-W3": {"status": "진행", "percent": 50, "flags": ["병합 항목"], "evidence": [{"text": "[진행 50%] 조회 화면 및 엑셀 다운로드 개발", "source": "reports/B-2026-11-W3.md:8"}, {"text": "(지난주 계획) 조회 화면 개발", "source": "reports/B-2026-11-W2.md:13"}]}, "2026-11-W4": {"status": "진행", "percent": 80, "flags": ["병합 항목"], "evidence": [{"text": "[진행 80%] 조회 화면 및 엑셀 다운로드 개발", "source": "reports/B-2026-11-W4.md:9"}, {"text": "(지난주 계획) 조회 화면 및 엑셀 다운로드 개발", "source": "reports/B-2026-11-W3.md:12"}]}}, "next_plan": [{"text": "조회 화면 및 엑셀 다운로드 개발 완료", "source": "reports/B-2026-11-W4.md:12"}]}, {"id": "B-04", "name": "엑셀 다운로드 기능", "cells": {"2026-11-W3": {"status": "진행", "percent": 50, "flags": ["병합 항목"], "evidence": [{"text": "[진행 50%] 조회 화면 및 엑셀 다운로드 개발", "source": "reports/B-2026-11-W3.md:8"}, {"text": "(지난주 계획) 엑셀 다운로드 기능 개발", "source": "reports/B-2026-11-W2.md:14"}]}, "2026-11-W4": {"status": "진행", "percent": 80, "flags": ["병합 항목"], "evidence": [{"text": "[진행 80%] 조회 화면 및 엑셀 다운로드 개발", "source": "reports/B-2026-11-W4.md:9"}, {"text": "(지난주 계획) 조회 화면 및 엑셀 다운로드 개발", "source": "reports/B-2026-11-W3.md:12"}]}}, "next_plan": [{"text": "조회 화면 및 엑셀 다운로드 개발 완료", "source": "reports/B-2026-11-W4.md:12"}]}, {"id": "B-05", "name": "사용자 권한 관리", "cells": {}, "next_plan": [{"text": "사용자 권한 관리 기능 개발", "source": "reports/B-2026-11-W4.md:13"}]}], "issues": [{"week": "2026-11-W2", "text": "현업 요청으로 조회 조건 추가 검토 중", "source": "reports/B-2026-11-W2.md:17"}, {"week": "2026-11-W3", "text": "조회 조건 추가 요청 반영 확정 (일정 1주 추가 필요)", "source": "reports/B-2026-11-W3.md:15"}]}, {"id": "PRJ-C", "name": "교육용 드론 제어 SW 개선", "tasks": [{"id": "C-01", "name": "비행 로그 뷰어 개발", "cells": {"2026-11-W1": {"status": "진행", "percent": 30, "flags": [], "evidence": [{"text": "[진행 30%] 비행 로그 뷰어 개발", "source": "reports/C-2026-11-W1.md:8"}]}, "2026-11-W2": {"status": "진행", "percent": 60, "flags": [], "evidence": [{"text": "[진행 60%] 비행 로그 뷰어 개발", "source": "reports/C-2026-11-W2.md:8"}, {"text": "(지난주 계획) 비행 로그 뷰어 개발", "source": "reports/C-2026-11-W1.md:11"}]}, "2026-11-W3": {"status": "진행", "percent": 60, "flags": ["진척 없음"], "evidence": [{"text": "[진행 60%] 비행 로그 뷰어 개발", "source": "reports/C-2026-11-W3.md:8"}, {"text": "(지난주 계획) 비행 로그 뷰어 개발", "source": "reports/C-2026-11-W2.md:13"}]}, "2026-11-W4": {"status": "지연", "percent": null, "flags": [], "evidence": [{"text": "[지연] 비행 로그 뷰어 개발 — 로그 포맷 변경 요청으로 재작업", "source": "reports/C-2026-11-W4.md:8"}, {"text": "(지난주 계획) 비행 로그 뷰어 개발", "source": "reports/C-2026-11-W3.md:13"}]}}, "next_plan": [{"text": "비행 로그 뷰어 개발", "source": "reports/C-2026-11-W4.md:13"}]}, {"id": "C-02", "name": "자세 제어 파라미터 튜닝", "cells": {"2026-11-W2": {"status": "진행", "percent": 40, "flags": [], "evidence": [{"text": "[진행 40%] PID 게인 튜닝", "source": "reports/C-2026-11-W2.md:9"}, {"text": "(지난주 계획) 자세 제어 파라미터 튜닝", "source": "reports/C-2026-11-W1.md:12"}]}, "2026-11-W3": {"status": "완료", "percent": null, "flags": [], "evidence": [{"text": "[완료] PID 게인 튜닝", "source": "reports/C-2026-11-W3.md:9"}, {"text": "(지난주 계획) PID 게인 튜닝 마무리", "source": "reports/C-2026-11-W2.md:14"}]}}, "next_plan": []}, {"id": "C-03", "name": "사용자 매뉴얼 작성", "cells": {"2026-11-W4": {"status": "완료", "percent": null, "flags": [], "evidence": [{"text": "[완료] 사용 설명서 초안 작성", "source": "reports/C-2026-11-W4.md:10"}, {"text": "(지난주 계획) 사용자 매뉴얼 작성", "source": "reports/C-2026-11-W3.md:15"}]}}, "next_plan": []}, {"id": "C-04", "name": "시뮬레이터 연동", "cells": {"2026-11-W2": {"status": "확인 필요", "percent": null, "flags": ["신규"], "evidence": [{"text": "시뮬레이터 연동 검토 시작함", "source": "reports/C-2026-11-W2.md:10"}]}, "2026-11-W3": {"status": "진행", "percent": 20, "flags": [], "evidence": [{"text": "[진행 20%] 시뮬레이터 연동", "source": "reports/C-2026-11-W3.md:10"}, {"text": "(지난주 계획) 시뮬레이터 연동", "source": "reports/C-2026-11-W2.md:15"}]}, "2026-11-W4": {"status": "진행", "percent": 40, "flags": [], "evidence": [{"text": "[진행 40%] 시뮬레이터 연동", "source": "reports/C-2026-11-W4.md:9"}, {"text": "(지난주 계획) 시뮬레이터 연동", "source": "reports/C-2026-11-W3.md:14"}]}}, "next_plan": [{"text": "시뮬레이터 연동", "source": "reports/C-2026-11-W4.md:14"}]}], "issues": [{"week": "2026-11-W2", "text": "비행 시험장 예약 불가 (11/12) — 실내 시험으로 대체", "source": "reports/C-2026-11-W2.md:18"}, {"week": "2026-11-W4", "text": "로그 포맷 변경 요청 접수 (교육팀)", "source": "reports/C-2026-11-W4.md:17"}]}], "unlinked": []};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls = s => 's-' + s.split(' ')[0];
+const WARN = new Set(['누락 의심','확인 필요','지연']);
+const WARN_FLAGS = new Set(['진척 없음']);
+let filter = 'ALL', onlyWarn = false, selected = null;
+
+document.getElementById('period').textContent =
+  `${DATA.weeks[0].label} ~ ${DATA.weeks[DATA.weeks.length-1].label} · 과제 ${DATA.projects.length}개 · 주간보고 원문 기준 자동 생성`;
+
+function counts() {
+  const c = {'지연':0,'누락 의심':0,'확인 필요':0,'진척 없음':0};
+  DATA.projects.forEach(p => p.tasks.forEach(t => {
+    Object.values(t.cells).forEach(x => { if (x.status in c) c[x.status]++; x.flags.forEach(f => { if (f in c) c[f]++; }); });
+  }));
+  return c;
+}
+const c = counts();
+document.getElementById('summary').innerHTML =
+  `<div class="stat"><b>${DATA.projects.reduce((n,p)=>n+p.tasks.length,0)}</b><span>추적 중인 업무</span></div>` +
+  Object.entries(c).map(([k,v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('') +
+  `<div class="stat"><b>${DATA.unlinked.length}</b><span>미연결 항목</span></div>`;
+
+const tb = document.getElementById('toolbar');
+function renderToolbar() {
+  tb.innerHTML = [['ALL','전체'], ...DATA.projects.map(p => [p.id, p.name])]
+    .map(([id,name]) => `<button data-p="${id}" aria-pressed="${filter===id}">${esc(name)}</button>`).join('') +
+    `<label><input type="checkbox" id="warn" ${onlyWarn?'checked':''}> 확인할 것만 보기</label>`;
+}
+tb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.p; render(); } });
+tb.addEventListener('change', e => { if (e.target.id === 'warn') { onlyWarn = e.target.checked; render(); } });
+
+function needsCheck(t) {
+  return Object.values(t.cells).some(x => WARN.has(x.status) || x.flags.some(f => WARN_FLAGS.has(f)));
+}
+function cellHtml(p, t, w) {
+  const x = t.cells[w.id];
+  if (!x) return '<td></td>';
+  const key = `${t.id}|${w.id}`;
+  const pct = x.percent != null ? ` ${x.percent}%` : '';
+  const bar = x.status === '진행' && x.percent != null ? `<div class="bar"><i style="width:${x.percent}%"></i></div>` : '';
+  const flags = x.flags.length ? `<div class="flags">${x.flags.map(f => `<span class="flag ${WARN_FLAGS.has(f)?'warn':''}">${esc(f)}</span>`).join('')}</div>` : '';
+  return `<td><button class="cell ${selected===key?'selected':''}" data-key="${key}" aria-label="${esc(t.name)} ${esc(w.label)} ${esc(x.status)}">
+    <span class="pill ${cls(x.status)}">${esc(x.status)}${pct}</span>${bar}${flags}</button></td>`;
+}
+function render() {
+  renderToolbar();
+  let h = '<thead><tr><th>업무</th>' + DATA.weeks.map(w => {
+    const [, wk, range] = w.label.match(/(\d주차)\s*\((.*)\)/) || [null, w.label, ''];
+    return `<th>${esc(wk)}<small>${esc(range)}</small></th>`;
+  }).join('') + '<th>다음 주 계획</th></tr></thead><tbody>';
+  DATA.projects.filter(p => filter==='ALL' || p.id===filter).forEach(p => {
+    const tasks = p.tasks.filter(t => !onlyWarn || needsCheck(t));
+    h += `<tr class="project"><th colspan="${DATA.weeks.length+2}"><span class="pid">${esc(p.id)}</span>${esc(p.name)}</th></tr>`;
+    tasks.forEach(t => {
+      h += `<tr><td class="task"><div class="tid">${esc(t.id)}</div>${esc(t.name)}</td>` +
+        DATA.weeks.map(w => cellHtml(p, t, w)).join('') +
+        `<td class="plan">${t.next_plan.map(n => esc(n.text)).join('<br>')}</td></tr>`;
+    });
+    if (!onlyWarn) {
+      h += `<tr class="issues"><td>이슈·리스크</td>` + DATA.weeks.map(w => {
+        const is = p.issues.filter(i => i.week === w.id);
+        return `<td>${is.length ? '<ul>' + is.map(i => `<li>${esc(i.text)}</li>`).join('') + '</ul>' : ''}</td>`;
+      }).join('') + '<td></td></tr>';
+    }
+  });
+  document.getElementById('grid').innerHTML = h + '</tbody>';
+}
+document.getElementById('grid').addEventListener('click', e => {
+  const b = e.target.closest('.cell'); if (!b) return;
+  selected = b.dataset.key;
+  const [tid, wid] = selected.split('|');
+  const p = DATA.projects.find(p => p.tasks.some(t => t.id === tid));
+  const t = p.tasks.find(t => t.id === tid), x = t.cells[wid], w = DATA.weeks.find(w => w.id === wid);
+  document.getElementById('detail').innerHTML =
+    `<h2>${esc(t.id)} ${esc(t.name)}</h2><div class="muted">${esc(p.name)} · ${esc(w.label)}</div>
+     <p><span class="pill ${cls(x.status)}">${esc(x.status)}${x.percent!=null?' '+x.percent+'%':''}</span>
+     ${x.flags.map(f => `<span class="flag">${esc(f)}</span>`).join(' ')}</p>
+     <div class="muted">원문 근거</div>` +
+    x.evidence.map(ev => `<div class="ev">${esc(ev.text)}<code>${esc(ev.source)}</code></div>`).join('');
+  render();
+});
+render();
+</script>
+</body>
+</html>
