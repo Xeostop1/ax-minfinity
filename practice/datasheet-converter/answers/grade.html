@@ -26,23 +26,59 @@
 <script>
 const EXPECTED = {"documents": [{"file": "datasheets/A-imu.md", "vendor": "가상 A사", "model": "ALPHA-IMU 300", "fields": {"gyro_range": {"status": "ok", "value": 400.0, "unit": "°/s", "raw_value": "±400", "raw_unit": "dps", "source": "datasheets/A-imu.md:9", "basis": "typ", "note": ""}, "gyro_bias_instability": {"status": "ok", "value": 5.0, "unit": "°/h", "raw_value": "5", "raw_unit": "°/h", "source": "datasheets/A-imu.md:10", "basis": "typ", "note": ""}, "gyro_arw": {"status": "ok", "value": 0.3, "unit": "°/√h", "raw_value": "0.3", "raw_unit": "°/√h", "source": "datasheets/A-imu.md:11", "basis": "typ", "note": ""}, "gyro_scale_factor_error": {"status": "ok", "value": 500.0, "unit": "ppm", "raw_value": "0.05", "raw_unit": "%", "source": "datasheets/A-imu.md:12", "basis": "typ", "note": ""}, "accel_range": {"status": "ok", "value": 8.0, "unit": "g", "raw_value": "±8", "raw_unit": "g", "source": "datasheets/A-imu.md:18", "basis": "typ", "note": ""}, "accel_bias_instability": {"status": "ok", "value": 0.05, "unit": "mg", "raw_value": "0.05", "raw_unit": "mg", "source": "datasheets/A-imu.md:19", "basis": "typ", "note": ""}, "accel_vrw": {"status": "ok", "value": 0.06, "unit": "m/s/√h", "raw_value": "0.06", "raw_unit": "m/s/√h", "source": "datasheets/A-imu.md:20", "basis": "typ", "note": ""}, "output_rate": {"status": "ok", "value": 1000.0, "unit": "Hz", "raw_value": "1", "raw_unit": "kHz", "source": "datasheets/A-imu.md:26", "basis": "", "note": ""}, "temp_min": {"status": "ok", "value": -40.0, "unit": "°C", "raw_value": "-40", "raw_unit": "°C", "source": "datasheets/A-imu.md:27", "basis": "", "note": ""}, "temp_max": {"status": "ok", "value": 85.0, "unit": "°C", "raw_value": "+85", "raw_unit": "°C", "source": "datasheets/A-imu.md:27", "basis": "", "note": ""}, "supply_voltage": {"status": "ok", "value": 3.3, "unit": "V", "raw_value": "3.3", "raw_unit": "V", "source": "datasheets/A-imu.md:28", "basis": "", "note": ""}}}, {"file": "datasheets/B-imu.md", "vendor": "가상 B사", "model": "BS-6", "fields": {"gyro_range": {"status": "ok", "value": 450.0, "unit": "°/s", "raw_value": "±450", "raw_unit": "°/s", "source": "datasheets/B-imu.md:9", "basis": "", "note": ""}, "gyro_bias_instability": {"status": "ok", "value": 6.48, "unit": "°/h", "raw_value": "1.8×10⁻³", "raw_unit": "°/s", "source": "datasheets/B-imu.md:10", "basis": "1σ", "note": ""}, "gyro_arw": {"status": "ok", "value": 0.24, "unit": "°/√h", "raw_value": "0.004", "raw_unit": "°/s/√Hz", "source": "datasheets/B-imu.md:11", "basis": "", "note": ""}, "gyro_scale_factor_error": {"status": "ok", "value": 1000.0, "unit": "ppm", "raw_value": "0.1", "raw_unit": "%", "source": "datasheets/B-imu.md:12", "basis": "", "note": ""}, "accel_range": {"status": "ok", "value": 16.0, "unit": "g", "raw_value": "±16", "raw_unit": "g", "source": "datasheets/B-imu.md:18", "basis": "", "note": ""}, "accel_bias_instability": {"status": "ok", "value": 0.05, "unit": "mg", "raw_value": "50", "raw_unit": "µg", "source": "datasheets/B-imu.md:19", "basis": "1σ", "note": ""}, "accel_vrw": {"status": "ok", "value": 0.08, "unit": "m/s/√h", "raw_value": "0.08", "raw_unit": "m/s/√h", "source": "datasheets/B-imu.md:20", "basis": "", "note": ""}, "output_rate": {"status": "ok", "value": 400.0, "unit": "Hz", "raw_value": "400", "raw_unit": "Hz", "source": "datasheets/B-imu.md:26", "basis": "", "note": ""}, "temp_min": {"status": "ok", "value": -40.0, "unit": "°C", "raw_value": "-40", "raw_unit": "°C", "source": "datasheets/B-imu.md:27", "basis": "", "note": ""}, "temp_max": {"status": "ok", "value": 85.0, "unit": "°C", "raw_value": "85", "raw_unit": "°C", "source": "datasheets/B-imu.md:27", "basis": "", "note": ""}, "supply_voltage": {"status": "ok", "value": 5.0, "unit": "V", "raw_value": "5", "raw_unit": "V", "source": "datasheets/B-imu.md:28", "basis": "", "note": ""}}}, {"file": "datasheets/C-imu.md", "vendor": "가상 C사", "model": "GM-2", "fields": {"gyro_range": {"status": "ok", "value": 300.0, "unit": "°/s", "raw_value": "±300", "raw_unit": "degrees per second", "source": "datasheets/C-imu.md:11", "basis": "", "note": ""}, "gyro_bias_instability": {"status": "미기재", "value": null, "unit": "°/h", "raw_value": "", "raw_unit": "", "source": "", "basis": "", "note": "원문에는 zero-rate offset(바이어스 값)만 있음. 바이어스 안정도와 다른 항목이라 옮기지 않음"}, "gyro_arw": {"status": "ok", "value": 0.25, "unit": "°/√h", "raw_value": "0.25", "raw_unit": "°/√h", "source": "datasheets/C-imu.md:13", "basis": "", "note": ""}, "gyro_scale_factor_error": {"status": "ok", "value": 300.0, "unit": "ppm", "raw_value": "300", "raw_unit": "ppm", "source": "datasheets/C-imu.md:13", "basis": "max", "note": ""}, "accel_range": {"status": "ok", "value": 4.0, "unit": "g", "raw_value": "±4", "raw_unit": "g", "source": "datasheets/C-imu.md:17", "basis": "", "note": ""}, "accel_bias_instability": {"status": "미기재", "value": null, "unit": "mg", "raw_value": "", "raw_unit": "", "source": "", "basis": "", "note": "원문에 가속도계 바이어스 관련 내용이 없음"}, "accel_vrw": {"status": "ok", "value": 0.06096, "unit": "m/s/√h", "raw_value": "0.2", "raw_unit": "ft/s/√h", "source": "datasheets/C-imu.md:18", "basis": "", "note": ""}, "output_rate": {"status": "ok", "value": 200.0, "unit": "Hz", "raw_value": "200", "raw_unit": "samples per second", "source": "datasheets/C-imu.md:22", "basis": "", "note": ""}, "temp_min": {"status": "ok", "value": -40.0, "unit": "°C", "raw_value": "-40", "raw_unit": "°F", "source": "datasheets/C-imu.md:23", "basis": "", "note": ""}, "temp_max": {"status": "ok", "value": 85.0, "unit": "°C", "raw_value": "185", "raw_unit": "°F", "source": "datasheets/C-imu.md:23", "basis": "", "note": ""}, "supply_voltage": {"status": "ok", "value": 5.0, "unit": "V", "raw_value": "5", "raw_unit": "V", "source": "datasheets/C-imu.md:23", "basis": "", "note": ""}}}]};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// 작성 AI마다 결과 JSON 모양이 조금씩 다를 수 있어 너그럽게 읽는다.
+const docLetter = s => { const m = String(s ?? "").match(/(?:^|[\\/\s])([ABC])[-_ ]?imu/i) || String(s ?? "").match(/([ABC])\s*사/); return m ? m[1].toUpperCase() : null; };
+function listDocs(result) {
+  if (Array.isArray(result)) return result;
+  for (const k of ["documents", "datasheets", "results", "specs", "items"]) {
+    const v = result && result[k];
+    if (Array.isArray(v)) return v;
+    if (v && typeof v === "object") return Object.entries(v).map(([name, d]) => ({ __name: name, ...d }));
+  }
+  return result && typeof result === "object" ? Object.entries(result).filter(([, d]) => d && typeof d === "object").map(([name, d]) => ({ __name: name, ...d })) : [];
+}
+function listFields(d) {
+  const f = d.fields || d.items || d.specs || d.values || {};
+  if (Array.isArray(f)) return Object.fromEntries(f.map(x => [x.key || x.field || x.id || x.name, x]));
+  return f;
+}
+function normStatus(x) {
+  const s = String(x.status ?? x.state ?? "").trim().toLowerCase().replace(/\s/g, "");
+  if (["ok", "확인됨", "변환", "found"].includes(s)) return "ok";
+  if (s.includes("미기재") || s.includes("missing") || s.includes("notspecified") || s.includes("없음")) return "미기재";
+  if (s.includes("확인") || s.includes("review") || s.includes("uncertain")) return "확인 필요";
+  if (!s && numValue(x) !== null) return "ok";
+  return s || undefined;
+}
+function numValue(x) {
+  const v = x.value ?? x.standard_value ?? x.normalized_value ?? x.converted_value;
+  if (typeof v === "number") return v;
+  const n = parseFloat(String(v ?? "").replace(/[^\d.eE+-]/g, ""));
+  return Number.isFinite(n) ? n : null;
+}
 function grade(result) {
-  const got = Object.fromEntries((result.documents || []).map(d => [d.file, d.fields || {}]));
+  const got = {}; let found = 0;
+  listDocs(result).forEach(d => {
+    const letter = docLetter(d.file || d.source_file || d.source || d.document || d.path || d.__name || d.name) || docLetter(d.vendor || d.manufacturer);
+    if (letter) { got[letter] = listFields(d); found++; }
+  });
   let ok = 0, total = 0; const rows = [];
   EXPECTED.documents.forEach(d => Object.entries(d.fields).forEach(([key, want]) => {
     total++;
-    const have = (got[d.file] || {})[key] || {};
+    const raw = (got[docLetter(d.file)] || {})[key];
+    const have = raw ? { status: normStatus(raw), value: numValue(raw), unit: raw.unit ?? raw.standard_unit } : {};
     let same = have.status === want.status;
-    if (same && want.status === "ok") same = typeof have.value === "number" && Math.abs(have.value - want.value) <= Math.abs(want.value) * 0.01 + 1e-9;
+    if (same && want.status === "ok") same = have.value !== null && Math.abs(have.value - want.value) <= Math.abs(want.value) * 0.01 + 1e-9;
     if (same) ok++;
     rows.push({ file: d.file, key, want, have, same });
   }));
-  return { ok, total, rows };
+  return { ok, total, rows, found, keys: Object.keys(result || {}) };
 }
 function show(text) {
   let result;
   try { result = JSON.parse(text); } catch (e) { document.getElementById("result").innerHTML = `<p class="bad">JSON 파일을 읽을 수 없습니다: ${esc(e.message)}</p>`; return; }
   const g = grade(result);
+  if (!g.found) { document.getElementById("result").innerHTML = `<p class="bad">결과 파일에서 데이터시트 3종(A·B·C)을 찾지 못했습니다. 맨 위 항목 이름: ${esc(g.keys.join(", "))}. 이 화면을 Claude에게 보여주고 "spec.json을 standard/schema.json의 output 예시 모양으로 바꿔줘"라고 하세요.</p>`; return; }
   const fmt = x => x.status === "ok" ? `${x.value} ${x.unit ?? ""}` : (x.status ?? "없음");
   document.getElementById("result").innerHTML = `<div id="score">정답 ${g.ok}/${g.total}</div>
     <p class="muted">틀린 칸이 있다면 평가 AI는 왜 놓쳤을까요? 값은 1% 오차까지 맞은 것으로 봅니다.</p>
