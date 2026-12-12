@@ -23,11 +23,15 @@ Claude Code에서 보낸다.
 
 ## 1. 시작 폴더 만들기 (5분)
 
-단톡방 링크에서 `aidlc-lab.zip`을 내려받아 **직접** 압축을 푼다. 이 단계에는 Claude가 필요 없다. (실습 2 폴더도 함께 준비된다)
+단톡방 링크에서 `aidlc-lab.zip`을 내려받고 Claude Code에 붙여넣는다. 폴더는 아무 곳이나 괜찮다. (실습 2 폴더도 함께 준비된다)
 
-1. zip 파일을 오른쪽 클릭 → **압축 풀기**(Windows: 모두 압축 풀기)
-2. 푸는 위치를 홈 폴더(`C:\Users\내이름`)로 바꾼다. Mac은 zip을 더블클릭한 뒤 생긴 `aidlc-lab` 폴더를 홈 폴더로 옮긴다.
-3. `C:\Users\내이름\aidlc-lab` 안에 `weekly`와 `converter`가 보이면 완료. `aidlc-lab` 안에 `aidlc-lab`이 한 번 더 있으면 위치를 잘못 고른 것이니 다시 푼다.
+```text
+다운로드 폴더에 있는 aidlc-lab.zip을 내 홈 폴더에 압축 해제해줘.
+홈 폴더 바로 아래에 aidlc-lab 폴더가 생기게 하고, 그 안에 aidlc-lab이 한 번 더 생기지 않게 해줘.
+끝나면 aidlc-lab 폴더 구조를 보여줘.
+```
+
+**이 세션은 압축만 푼다.** 실습은 아래처럼 실습 폴더로 새 세션을 열어 시작한다. 폴더 접근 허락을 물으면 허용을 누른다.
 
 > `reports` 폴더에는 엑셀 3개(`PRJ-A-weekly.xlsx`, `PRJ-B-weekly.xlsx`, `PRJ-C-weekly.xlsx`)가 있다. 시작 전에 엑셀을 열어 과제마다 양식이 어떻게 다른지 1분만 훑어본다.
 >
