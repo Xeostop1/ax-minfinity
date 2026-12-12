@@ -1,0 +1,29 @@
+{
+ "verdict": "revise",
+ "issues": [
+  {
+   "file": "datasheets/B-imu.md",
+   "field": "gyro_arw",
+   "problem": "°/s/√Hz → °/√h는 ×60인데 ×3600으로 계산함. 0.24가 맞음",
+   "evidence": "datasheets/B-imu.md:11"
+  },
+  {
+   "file": "datasheets/B-imu.md",
+   "field": "gyro_bias_instability",
+   "problem": "원문 비고의 1σ 기준이 basis에 없음",
+   "evidence": "datasheets/B-imu.md:10"
+  },
+  {
+   "file": "datasheets/C-imu.md",
+   "field": "temp_max",
+   "problem": "185 °F를 변환하지 않음. 85 °C가 맞음",
+   "evidence": "datasheets/C-imu.md:23"
+  },
+  {
+   "file": "datasheets/C-imu.md",
+   "field": "accel_bias_instability",
+   "problem": "원문에 가속도계 바이어스 내용이 없음. 미기재여야 함",
+   "evidence": "datasheets/C-imu.md:17"
+  }
+ ]
+}

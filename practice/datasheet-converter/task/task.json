@@ -1,0 +1,9 @@
+{
+  "name": "IMU 데이터시트 → 표준 사양표",
+  "inputs": ["datasheets/*.md"],
+  "schema": "task/schema.json",
+  "author_prompt": "task/author.md",
+  "reviewer_prompt": "task/reviewer.md",
+  "checks": "task/checks.py",
+  "max_rounds": 5
+}

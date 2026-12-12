@@ -12,7 +12,7 @@
 | 6 | 섹션 제목 변형 | B 4주 `## 금주 진행 사항` | 정상 추출 | `금주 실적`만 아는 추출기는 B 4주를 놓침 → **검증 단계가 잡아야 함** |
 | 7 | 계획 없이 시작 | A 3주 `저전력 모드 설계`, C 2주 `시뮬레이터 연동` | **신규** 표시 | 계획 관리 누락 확인 |
 
-6번은 방식③ 시연에 가장 좋음. `tests/test_pipeline.py`의 `test_verify_catches_naive_extractor`가 이 상황을 재현함.
+6번은 실습 2로 넘어가는 다리로 씀: "만든 AI는 자기 실수를 못 찾는다". `tests/test_pipeline.py`의 `test_verify_catches_naive_extractor`가 이 상황을 재현함.
 
 ## 기대 결과 (완성본 실행 기준)
 
@@ -35,17 +35,16 @@ python -m unittest discover -s tests -v
 
 Python 3.9 이상, 표준 라이브러리만 사용함. Windows에서는 `python` 대신 `py`일 수 있음.
 
-## 시간이 밀릴 때
+## 시간이 밀릴 때 (80분 기준)
 
 | 상황 | 대응 |
 | --- | --- |
-| 1단계가 50분을 넘김 | `answers/step1-requirements.md`, `config/task_map.json` 배포하고 2단계로 |
-| 2단계 추출에서 막힘 | `extract.py`만 배포. 연결·화면은 직접 진행 |
-| 2단계 전체가 늦어짐 | 완성본 `pipeline/` 배포, 3단계 검증 실습에 집중 (검증이 이번 수업 핵심) |
-| AI 도구가 1개뿐 | 새 대화창 = 다른 AI로 진행. 이전 대화를 모르게 하는 게 핵심 |
+| 1단계가 25분을 넘김 | `answers/step1-requirements.md`, `config/task_map.json` 배포하고 2단계로 |
+| 뽑기(①)에서 막힘 | `extract.py`, `common.py` 배포. 연결·화면은 직접 진행 |
+| 15:20까지 화면이 안 나옴 | 완성본 `pipeline/` 배포 후 `python pipeline/run_all.py`로 대시보드만 보고 3단계로 |
+| 실습 1 전체가 늦어짐 | 3단계는 강사 화면으로 대신함. **실습 2 시간은 줄이지 않음** (다중 AI가 투표 공동 1위) |
 
-## 2회차 연결
+## 2일차 연결
 
-- 도구상자 시연: 이 파이프라인을 스킬·슬래시 명령으로 묶고, 매주 정해진 시각에 예약 실행하는 모습을 보여줌.
-- 5주차 보고서를 하나 추가해 실행 → 미연결 항목이 생기면 AI가 task_map 갱신안을 내고 사람이 승인하는 흐름 시연.
-- B트랙 수강생: `reports/`를 자기 팀 양식으로 바꾸고 `SECTION_ALIASES`, `task_map.json`만 고쳐서 재사용.
+- 이 파이프라인을 스킬·예약 실행으로 묶어 매주 자동 갱신되는 모습을 하네스·MCP 강의 때 예시로 씀.
+- 자기 자료를 못 가져온 수강생: `reports/`를 자기 팀 양식의 가상 보고서로 바꾸고 `task_map.json`과 섹션 이름만 고쳐 재사용.

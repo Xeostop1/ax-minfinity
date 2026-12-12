@@ -1,7 +1,7 @@
 # 공통 실습 — 사업과제 주간보고 타임라인
 
 수강생 질문 "사업과제별로 매주 이어지는 주간보고를 추적하고, 타임라인 대시보드처럼 쉽게 볼 수 없을까?"를 실습 예제로 만든 것.
-1일차에 모두 같이 만들고, 남은 시간과 2일차에는 같은 순서를 각자 업무에 적용함.
+1일차 실습 1로 모두 같이 만든다. 2일차에는 각자 업무에 같은 순서를 적용한다.
 
 결과 화면: 브라우저로 `output/dashboard.html`을 열어 확인함.
 
@@ -18,13 +18,15 @@
 | `tests/` | 기대 결과 시험 11개 |
 | `output/` | 완성본 실행 결과 (`dashboard.html`, `verification.md` 등) |
 
-## AI-DLC 단계와 다중 AI 방식
+## 수업에서 쓰는 방법 (1일차 실습 1, 80분)
 
-| 단계 | 다중 AI 방식 | 산출물 | 단계별 완성본 |
+AI 하나로 AI-DLC 순서를 따라간다. 다중 AI는 [실습 2: 표준 사양표 변환기](../datasheet-converter/README.md)에서 한다.
+
+| 단계 | 시간 | 산출물 | 단계별 완성본 |
 | --- | --- | --- | --- |
-| 1. 요구사항 정리 | 병렬 비교 — 두 AI가 따로 정리, 다른 부분만 사람이 결정 | requirements.md, task_map.json | `answers/`, `config/` |
-| 2. 만들기 | 분업 파이프라인 — 추출·연결·화면을 AI별로 나눔 | extract.py, link.py, build_dashboard.py | `pipeline/` |
-| 3. 검증 | 작성–검증 — 만든 AI가 아닌 AI가 원문과 대조 | verification.md, verify.py | `pipeline/verify.py`, `tests/` |
+| 1. 요구사항 정리 | 20분 | requirements.md, task_map.json | `answers/`, `config/` |
+| 2. 만들기 (뽑기 → 주차 연결 → 화면) | 50분 | extract.py, link.py, build_dashboard.py | `pipeline/` |
+| 3. 결과 확인 | 10분 | 대시보드에서 함정 찾기 | `output/verification.md` |
 
 ## 실행
 
