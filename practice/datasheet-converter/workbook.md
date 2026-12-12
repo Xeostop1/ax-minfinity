@@ -87,7 +87,13 @@ harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘.
 
 ## 7. 정답표와 비교 (15분)
 
-`바탕화면\aidlc-lab\check\grade.html`을 더블클릭해 브라우저로 연다. 자동 반복이 만든 결과(`converter/output/spec.js`)를 스스로 불러와 정답표와 비교한다. 점수가 안 나오면 `converter/output/spec.json`을 화면에 끌어다 놓는다.
+Claude Code에 붙여넣어 채점 화면을 연다. 자동 반복이 만든 결과(`converter/output/spec.js`)를 스스로 불러와 정답표와 비교한다.
+
+```text
+바탕화면의 aidlc-lab/check/grade.html을 기본 브라우저로 열어줘.
+```
+
+안 열리면 파일 탐색기에서 바탕화면 → aidlc-lab → check → grade.html을 더블클릭한다. 크롬 주소창에 `바탕화면\...`을 직접 쳐서는 열리지 않는다. 점수가 안 나오면 `converter/output/spec.json`을 화면에 끌어다 놓는다.
 
 - 33칸 중 몇 칸이 맞았나?
 - 틀린 칸이 있다면, 작성 AI와 평가 AI가 **둘 다** 놓친 것이다. 누가 최종 확인해야 할까?
