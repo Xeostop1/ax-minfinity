@@ -20,16 +20,23 @@ Claude Code에서 보낸다.
 
 ## 1. 시작 폴더 만들기 (5분)
 
+단톡방 링크에서 `aidlc-lab.zip`을 내려받고 Claude Code에 붙여넣는다. (실습 2 폴더도 함께 준비된다)
+
 ```text
-practice/weekly-timeline/reports 폴더만 내 홈 폴더의 aidlc-lab/weekly/reports 로 복사해줘.
-다른 파일은 복사하지 마. aidlc-lab/weekly 에서 git init 하고 첫 커밋을 해줘.
+내려받은 aidlc-lab.zip 파일을 내 홈 폴더에 압축 해제해줘.
+그다음 aidlc-lab/weekly 폴더와 aidlc-lab/converter 폴더에서 각각 git init 하고 첫 커밋을 해줘.
+끝나면 aidlc-lab 폴더 구조를 보여줘.
 ```
 
 > `reports` 폴더에는 엑셀 3개(`PRJ-A-weekly.xlsx`, `PRJ-B-weekly.xlsx`, `PRJ-C-weekly.xlsx`)가 있다. 시작 전에 엑셀을 열어 과제마다 양식이 어떻게 다른지 1분만 훑어본다.
 >
-> 완성본(pipeline 등)을 같이 복사하면 AI-DLC가 "이미 있는 코드"로 보고 분석부터 시작해서 시간이 오래 걸린다. reports만 복사한다.
+> 완성본(`aidlc-lab-solutions.zip`)은 막혔을 때 강사가 링크를 준다. 받으면 `aidlc-lab` 폴더 안에 압축을 푼다(`aidlc-lab/solutions/`). 처음부터 같이 두면 AI-DLC가 "이미 있는 코드"로 보고 분석부터 시작해서 오래 걸린다.
 
 터미널에서 aidlc-lab/weekly 로 이동해 AI-DLC를 연결하고 Claude Code를 연다.
+
+```bash
+cd ~/aidlc-lab/weekly
+```
 
 ```bash
 aidlc config --harness claude
@@ -72,7 +79,12 @@ AI-DLC가 질문하면 이렇게 답한다.
 
 엑셀 변환이 끝나면 바뀐 Markdown 파일을 하나 열어 본다. **양식이 달랐던 세 과제가 같은 모양**이 되었는지, 항목마다 원본 위치가 붙었는지 확인한다.
 
-🆘 엑셀 변환에서 막히면: 강사가 주는 변환본(`converted/`)을 복사하고 "converted 폴더의 Markdown부터 이어서 만들어줘"라고 요청한다.
+🆘 엑셀 변환에서 막히면: 완성본을 받아 `aidlc-lab` 안에 압축을 풀고 붙여넣는다.
+
+```text
+aidlc-lab/solutions/weekly/converted 폴더를 지금 폴더에 복사해줘.
+엑셀 변환은 이 converted 폴더의 Markdown으로 대신하고, 다음 단계부터 이어서 만들어줘.
+```
 
 ## 4. 빌드·테스트 (15분)
 
@@ -86,7 +98,7 @@ AI-DLC가 테스트를 돌린다. 그동안 브라우저로 대시보드 HTML을
 
 문제가 없으면 승인한다. 문제가 있으면 "변경 요청"으로 무엇이 틀렸는지 말한다.
 
-🆘 막히면: 강사가 주는 완성본(`pipeline/`, `config/`)을 복사해서 `python pipeline/run_all.py`로 대시보드를 본다.
+🆘 막히면: 완성본의 `solutions/weekly/output/dashboard.html`을 브라우저로 열어 위 체크리스트를 진행한다.
 
 ## 5. 돌아보기 (5분)
 

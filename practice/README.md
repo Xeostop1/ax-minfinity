@@ -30,3 +30,9 @@
 - Claude Code (명령어 `claude -p` 실행 가능), Codex (로그인 완료)
 - AI-DLC: `aidlc version` 확인. 설치 때 출처 검증 서버(`tuf-repo.github.com`, `tuf-repo-cdn.sigstore.dev`)에 접속하므로 회사망에서 막히면 실패함 → 수업 전 설치 완료
 - Python 3.9 이상과 openpyxl(엑셀 읽기) — 없으면 실습 1 워크북 "준비"의 프롬프트로 설치. 회사망에서 `pip install`이 되는지 미리 확인
+
+## 배포 파일과 슬라이드
+
+- `dist/aidlc-lab.zip`: 수강생용. 실습 1 엑셀 3개, 실습 2 데이터시트·표준 양식·하네스만 들어 있다. 수업 전에 단톡방 링크로 나눠준다.
+- `dist/aidlc-lab-solutions.zip`: 완성본. 막혔을 때와 실습 2 정답 비교 때만 링크를 준다. `aidlc-lab` 폴더 안에 풀면 `aidlc-lab/solutions/`가 된다.
+- `slides/build-day1.js`: 1일차 슬라이드 제작 스크립트 (pptxgenjs). 슬라이드의 프롬프트는 두 워크북과 같은 문장이다.

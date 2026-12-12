@@ -18,13 +18,13 @@ AI-DLC (사람이 단계마다 승인)                  자동 반복 (사람 �
 
 Claude Code에서 보낸다.
 
-```text
-practice/datasheet-converter 에서 datasheets, harness, standard 폴더만
-내 홈 폴더의 aidlc-lab/converter 로 복사해줘. 다른 파일은 복사하지 마.
-복사한 폴더에서 git init 하고 첫 커밋을 해줘.
-```
+실습 1 시작 때 `aidlc-lab.zip`을 풀면서 `aidlc-lab/converter` 폴더(datasheets, harness, standard)와 git 저장소가 이미 준비되어 있다.
 
 터미널에서 그 폴더로 이동해 AI-DLC를 연결하고 Claude Code를 연다.
+
+```bash
+cd ~/aidlc-lab/converter
+```
 
 ```bash
 aidlc config --harness claude
@@ -66,7 +66,11 @@ AI-DLC가 질문하면 이렇게 답한다.
 
 AI-DLC가 테스트를 돌리고 결과를 보여준다. 통과하면 승인한다.
 
-🆘 3~5단계가 막히면: 강사가 주는 완성본 `task/` 폴더를 복사해서 6단계로 넘어간다.
+🆘 3~5단계가 막히면: 완성본을 받아 `aidlc-lab` 안에 압축을 풀고 붙여넣은 뒤 6단계로 넘어간다.
+
+```text
+aidlc-lab/solutions/converter/task 폴더를 지금 폴더에 복사해줘.
+```
 
 ## 6. 자동 반복 돌리기 (15분)
 
@@ -86,10 +90,10 @@ python harness/loop.py task --author-model haiku
 
 ## 7. 정답표와 비교 (15분)
 
-`practice/datasheet-converter` 폴더의 채점 스크립트에 내 결과를 넣는다.
+완성본을 `aidlc-lab` 안에 압축 해제한 뒤, `aidlc-lab/converter` 폴더에서 실행한다.
 
 ```bash
-python <과정 폴더>/practice/datasheet-converter/answers/grade.py output/spec.json
+python ../solutions/converter/answers/grade.py output/spec.json
 ```
 
 - 33칸 중 몇 칸이 맞았나? 틀린 칸이 있다면 평가 AI는 왜 놓쳤을까?
