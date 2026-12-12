@@ -17,7 +17,7 @@ const MONO = "Roboto Mono";
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "1일차 실습";
+pres.title = "3회차 실습";
 const C = pres.SchemeColor;
 const W = 13.333;
 
@@ -156,7 +156,7 @@ function slideContent(section, title) {
 pres.addSection({ title: "도입" });
 
 let s = pres.addSlide({ masterName: "TITLE", sectionTitle: "도입" });
-s.addText("1일차 실습", { placeholder: "title" });
+s.addText("3회차 실습", { placeholder: "title" });
 s.addText("실습 1  주간보고 타임라인   ·   실습 2  표준 사양표 자동 변환기", { placeholder: "body" });
 s.addText("14:00 ~ 18:00   ·   모든 실습은 AI-DLC로 진행", {
   x: 0.8, y: 5.6, w: 11.7, h: 0.5, fontSize: 16, color: C.accent2, margin: 0, isTextBox: true, objectName: "cover-time",
@@ -170,9 +170,9 @@ table(s, [
   ["14:10 ~ 15:30", "실습 1  주간보고 타임라인", "업무 자동화 · AI 하나로 AI-DLC 순서 따라가기 (80분)"],
   ["15:30 ~ 15:40", "휴식", ""],
   ["15:40 ~ 17:20", "실습 2  표준 사양표 자동 변환기", "다중 AI · 작성 AI와 평가 AI가 사람 없이 자동 반복 (100분)"],
-  ["17:20 ~ 18:00", "2일차 준비", "내 업무 정하기 (30분) → 마무리 (10분)"],
+  ["17:20 ~ 18:00", "4회차 준비", "내 업무 정하기 (30분) → 마무리 (10분)"],
 ], 0.6, 1.5, 12.1, [2.2, 3.9, 6.0], { fontSize: 16, rowH: 0.62, boldFirst: true });
-s.addText("2일차에는 오늘 배운 순서 그대로 각자 자기 업무로 실습합니다.", {
+s.addText("4회차에는 오늘 배운 순서 그대로 각자 자기 업무로 실습합니다.", {
   x: 0.6, y: 6.0, w: 12.1, h: 0.5, fontSize: 16, color: C.accent1, bold: true, margin: 0, isTextBox: true, objectName: "sched-note",
 });
 
@@ -456,26 +456,26 @@ table(s, [
   ["standard/schema.json", "내 결과 양식"],
   ["평가 AI가 볼 것", "내 업무에서 자주 틀리는 것"],
 ], 0.6, 3.85, 12.1, [6.05, 6.05], { fontSize: 16, rowH: 0.5 });
-s.addText("2일차 하네스 강의에서 이 부분을 자세히 다룹니다.", { x: 0.6, y: 6.0, w: 12.1, h: 0.4, fontSize: 15, color: C.accent1, bold: true, margin: 0, isTextBox: true, objectName: "move-note" });
+s.addText("4회차 하네스 강의에서 이 부분을 자세히 다룹니다.", { x: 0.6, y: 6.0, w: 12.1, h: 0.4, fontSize: 15, color: C.accent1, bold: true, margin: 0, isTextBox: true, objectName: "move-note" });
 
 // =====================================================================
 // 마무리
 pres.addSection({ title: "마무리" });
-s = slideContent("마무리", "2일차 준비: 내 업무 정하기 (30분)");
+s = slideContent("마무리", "4회차 준비: 내 업무 정하기 (30분)");
 promptBox(s,
-  "2일차에 AI로 자동화할 내 업무를 정리하려고 해.\n" +
+  "4회차에 AI로 자동화할 내 업무를 정리하려고 해.\n" +
   "아래 세 가지를 바탕으로 입력 자료, 처리 단계, 결과 양식, 사람이 꼭 확인할 지점을 표로 정리해줘.\n" +
   "자료를 파일로 준비하기 어려운 업무라면 범위를 줄이는 방법도 제안해줘.\n" +
   "1. 자동화하고 싶은 업무: (예: 매주 팀원 주간보고 취합)\n" +
   "2. 넣을 자료: (예: 팀원별 엑셀 주간보고)\n" +
   "3. 받고 싶은 결과: (예: 과제별 요약표)",
   0.6, 1.3, 7.4, 4.6, { fontSize: 15 });
-card(s, "2일차에 가져올 것", "자동화하고 싶은 업무 1개\n익명화한 자료 2~3건\n받고 싶은 결과 양식", 8.3, 1.3, 4.4, 2.2, { size: 15 });
+card(s, "4회차에 가져올 것", "자동화하고 싶은 업무 1개\n익명화한 자료 2~3건\n받고 싶은 결과 양식", 8.3, 1.3, 4.4, 2.2, { size: 15 });
 card(s, "자료가 없다면", "1. 공개된 시판 부품 데이터시트\n2. AI에게 비슷한 가상 문서 만들게 하기\n3. 실습 1 주간보고를 우리 팀 양식으로", 8.3, 3.7, 4.4, 2.2, { size: 14 });
 s.addText("실제 사내 자료는 꼭 익명화한 다음 사용합니다.", { x: 0.6, y: 6.15, w: 12.1, h: 0.4, fontSize: 15, bold: true, color: C.accent3, margin: 0, isTextBox: true, objectName: "anon" });
 
 (async () => {
-  await pres.writeFile({ fileName: "day1.pptx" });
-  await applyTheme("day1.pptx", THEME);
+  await pres.writeFile({ fileName: "session3.pptx" });
+  await applyTheme("session3.pptx", THEME);
   console.log("written");
 })();

@@ -100,5 +100,5 @@ claude "harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘." 
 
 ## 8. 내 업무로 옮기려면 (5분)
 
-`harness/`는 그대로 두고, 2일차에 `/aidlc`로 **내 업무용 task 폴더**를 새로 만든다.
+`harness/`는 그대로 두고, 4회차에 `/aidlc`로 **내 업무용 task 폴더**를 새로 만든다.
 오늘 쓴 요청문에서 "datasheets", "standard/schema.json", "평가 AI가 볼 것"만 내 문서와 내 양식에 맞게 바꾸면 된다.
