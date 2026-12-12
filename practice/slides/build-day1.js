@@ -190,14 +190,14 @@ s.addNotes("express는 AI-DLC에서 가장 가벼운 범위. 질문이 많아 �
 
 // 시작 전 확인
 s = slideContent("도입", "시작 전 확인");
-promptBox(s, "내 PC에 Python 3.9 이상, 엑셀을 읽는 Python 패키지 openpyxl, AI-DLC(aidlc 명령)가 설치되어 있는지 확인해줘.\n없으면 내 운영체제에 맞는 설치 방법을 단계별로 알려주고, 설치 후 다시 확인해줘.", 0.6, 1.35, 12.1, 1.75);
+promptBox(s, "내 PC에 Python 3.9 이상과 AI-DLC(aidlc 명령)가 설치되어 있는지 확인해줘.\n없으면 내 운영체제에 맞는 설치 방법을 단계별로 알려주고, 설치 후 다시 확인해줘.", 0.6, 1.35, 12.1, 1.75);
 s.addText("Claude Code에 붙여넣는다. 아래 두 줄은 Claude와 Codex가 터미널에서 동작하는지 확인한다.", { x: 0.6, y: 3.3, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4, margin: 0, isTextBox: true, objectName: "pre-note" });
 cmdBox(s, [
   "claude -p \"준비됐으면 '준비됨'이라고만 답해줘\"",
   "codex exec --skip-git-repo-check \"준비됐으면 '준비됨'이라고만 답해줘\"",
 ], 0.6, 3.85, 12.1);
 s.addText("둘 다 '준비됨'이 나오면 통과. Windows에서 python 명령이 없으면 py로 바꿔 실행한다.", { x: 0.6, y: 5.85, w: 12.1, h: 0.4, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "pre-note2" });
-s.addNotes("수업 전 단톡방 공지로 미리 하게 한다. 회사망에서 pip install, AI-DLC 설치(출처 검증 서버 tuf-repo.github.com, tuf-repo-cdn.sigstore.dev)가 막히면 설치가 실패한다. openpyxl이 끝내 안 되면 실습 1은 완성본의 converted 폴더로 진행한다.");
+s.addNotes("수업 전 단톡방 공지로 미리 하게 한다. 추가 Python 패키지는 필요 없다. AI-DLC 설치(출처 검증 서버 tuf-repo.github.com, tuf-repo-cdn.sigstore.dev)가 막히면 설치가 실패한다. Python이 끝내 설치되지 않으면 강사 화면을 보며 진행한다.");
 
 // 실습 파일 받기
 s = slideContent("도입", "실습 파일 받기");
@@ -256,7 +256,7 @@ promptBox(s,
   "매주 업무가 어떻게 이어지는지 추적한다. 표현이 바뀐 업무도 같은 업무로 잇는다.\n" +
   "지난주 계획에 있었는데 이번 주 실적에 없는 업무는 '누락 의심'으로 표시한다.\n" +
   "대시보드 칸을 누르면 원문 근거(엑셀 원본 위치와 문장)가 보인다.\n" +
-  "엑셀은 openpyxl로 읽고, 나머지는 Python 표준 라이브러리와 HTML 파일 하나로 만든다. 서버는 쓰지 않는다.",
+  "추가 설치 없이 Python 표준 라이브러리만 쓴다. 엑셀도 표준 라이브러리로 읽는다. 결과 화면은 HTML 파일 하나로 만들고, 서버는 쓰지 않는다.",
   0.6, 1.3, 12.1, 4.6, { fontSize: 16 });
 s.addText("AI-DLC가 질문을 하면 다음 장의 추천 답을 쓴다.", { x: 0.6, y: 6.15, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4, margin: 0, isTextBox: true, objectName: "p1-req-note" });
 s.addNotes("질문이 많아 20분을 넘기면 '나머지는 추천값으로 진행해줘'라고 답하게 한다.");
@@ -294,7 +294,7 @@ s.addText([
 ], { x: 6.9, y: 1.4, w: 5.8, h: 2.3, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, fill: { color: C.background2 }, fontFace: MONO, fontSize: 13, color: C.text1, valign: "middle", margin: 0.2, paraSpaceAfter: 4, isTextBox: true, objectName: "conv-ex" });
 s.addText("엑셀 변환에서 막히면 완성본을 받아 aidlc-lab에 압축을 풀고 아래를 붙여넣는다.", { x: 0.6, y: 4.6, w: 12.1, h: 0.4, fontSize: 15, bold: true, color: C.accent3, margin: 0, isTextBox: true, objectName: "p1-sos-note" });
 promptBox(s, "aidlc-lab/solutions/weekly/converted 폴더를 지금 폴더에 복사해줘.\n엑셀 변환은 이 converted 폴더의 Markdown으로 대신하고, 다음 단계부터 이어서 만들어줘.", 0.6, 5.05, 12.1, 1.6, { label: "막혔을 때 프롬프트", labelW: 2.2, fontSize: 15 });
-s.addNotes("15:00까지 변환이 안 되면 converted로 넘어가게 한다. openpyxl 설치가 막힌 수강생도 같은 방법.");
+s.addNotes("15:00까지 변환이 안 되면 converted로 넘어가게 한다. AI가 엑셀 읽기용 패키지 설치를 시도하면 '표준 라이브러리로만 읽어줘'라고 답하게 한다.");
 
 // 4단계 빌드·테스트
 s = slideContent("실습 1", "4단계  빌드·테스트 (15분)");

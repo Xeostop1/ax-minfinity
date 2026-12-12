@@ -44,14 +44,14 @@ python pipeline/run_all.py
 python -m unittest discover -s tests -v
 ```
 
-Python 3.9 이상과 openpyxl(`pip install openpyxl`)이 필요함. 나머지는 표준 라이브러리. Windows에서는 `python` 대신 `py`일 수 있음. 회사망에서 `pip install`이 막혀 있는지 수업 전에 확인할 것.
+Python 3.9 이상만 있으면 됨. 추가 패키지 없이 표준 라이브러리만 씀(엑셀도 `pipeline/xlsx_reader.py`가 zipfile·xml로 읽음). Windows에서는 `python` 대신 `py`일 수 있음.
 
 ## 시간이 밀릴 때 (80분, AI-DLC express 기준)
 
 | 상황 | 대응 |
 | --- | --- |
 | `aidlc config`·`/aidlc --doctor` 실패 | 강사 화면으로 AI-DLC 진행을 보여주고, 그 수강생은 같은 요청문을 일반 대화로 진행 |
-| openpyxl 설치 실패 (회사망 차단 등) | 그 수강생은 강사가 주는 `converted/`를 받아 "converted 폴더의 Markdown부터 이어서 만들어줘"로 진행 |
+| AI가 엑셀 읽기용 패키지(openpyxl 등) 설치를 시도함 | "추가 설치 없이 표준 라이브러리로만 읽어줘"라고 답하게 함. 그래도 막히면 `converted/`로 진행 |
 | 요구사항 분석 질문이 많아 20분을 넘김 | "나머지는 추천값으로 진행해줘"라고 답하게 함 |
 | 엑셀 변환에서 오래 막힘 (15:00 기준) | `converted/` 복사 후 Markdown부터 이어서 진행 |
 | 15:20까지 대시보드가 안 나옴 | 완성본 `pipeline/`, `config/` 복사 후 `python pipeline/run_all.py`로 대시보드만 보고 체크리스트 진행 |

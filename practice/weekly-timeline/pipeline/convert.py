@@ -3,13 +3,12 @@
 과제마다 엑셀 양식이 다름(표 형식 / 구역 블록 형식 / 한 칸에 여러 줄).
 양식을 알아보고 모두 같은 Markdown 형식으로 바꿈. 각 항목 끝에 원본 위치를 남김.
   예) - [진행 60%] 센서 데이터 수집 모듈 개발 (원본 PRJ-A-weekly.xlsx#1주차!B10)
-엑셀을 읽으려면 openpyxl 필요: pip install openpyxl
+엑셀은 Python 표준 라이브러리만으로 읽음(xlsx_reader.py). 추가 설치 없음.
 """
 import re
 
-from openpyxl import load_workbook
-
 from common import CONVERTED, REPORTS
+from xlsx_reader import read_workbook
 
 META_KEYS = {
     "name": ["과제명", "사업명"],
@@ -47,7 +46,7 @@ def is_label(line):
 def read_meta(ws):
     meta = {}
     for r in range(1, TABLE_START):
-        label, value = text(ws.cell(r, 1).value), text(ws.cell(r, 2).value)
+        label, value = text(ws.value(r, 1)), text(ws.value(r, 2))
         for key, names in META_KEYS.items():
             if label in names:
                 meta[key] = value
@@ -67,7 +66,7 @@ def tag(status, pct):
 
 def rows(ws):
     for r in range(TABLE_START, ws.max_row + 1):
-        yield r, [text(ws.cell(r, c).value) for c in range(1, 6)]
+        yield r, [text(ws.value(r, c)) for c in range(1, 6)]
 
 
 def read_table(ws, name):
@@ -110,7 +109,7 @@ def read_cells(ws, name):
 
 
 def detect(ws):
-    first = text(ws.cell(TABLE_START, 1).value)
+    first = text(ws.value(TABLE_START, 1))
     if first == "구분":
         return read_table
     if first.startswith("■"):
@@ -137,8 +136,7 @@ def main():
         old.unlink()
     count = 0
     for path in sorted(REPORTS.glob("*.xlsx")):
-        wb = load_workbook(path)
-        for ws in wb.worksheets:
+        for ws in read_workbook(path):
             items = detect(ws)(ws, ws.title)
             fname, md = to_markdown(read_meta(ws), items, path.name)
             (CONVERTED / fname).write_text(md, encoding="utf-8")

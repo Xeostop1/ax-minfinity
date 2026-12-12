@@ -29,7 +29,7 @@
 
 - Claude Code (명령어 `claude -p` 실행 가능), Codex (로그인 완료)
 - AI-DLC: `aidlc version` 확인. 설치 때 출처 검증 서버(`tuf-repo.github.com`, `tuf-repo-cdn.sigstore.dev`)에 접속하므로 회사망에서 막히면 실패함 → 수업 전 설치 완료
-- Python 3.9 이상과 openpyxl(엑셀 읽기) — 없으면 실습 1 워크북 "준비"의 프롬프트로 설치. 회사망에서 `pip install`이 되는지 미리 확인
+- Python 3.9 이상 — 없으면 실습 1 워크북 "준비"의 프롬프트로 설치. 추가 Python 패키지는 필요 없음
 
 ## 배포 파일과 슬라이드
 

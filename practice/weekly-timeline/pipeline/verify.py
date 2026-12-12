@@ -6,10 +6,9 @@
 import re
 import sys
 
-from openpyxl import load_workbook
-
 import convert
 from common import OUTPUT, REPORTS, load_json
+from xlsx_reader import col_letter, read_workbook
 
 REF_RE = re.compile(r"^(.+)#(.+)!([A-Z]+)(\d+)(?::(\d+))?$")
 
@@ -18,21 +17,22 @@ def source_units():
     """엑셀에서 항목이 있어야 할 자리 모으기. 한 행 = 항목 하나, 여러 줄 칸은 줄마다 하나."""
     units = {}
     for path in sorted(REPORTS.glob("*.xlsx")):
-        for ws in load_workbook(path).worksheets:
-            for row in ws.iter_rows(min_row=convert.TABLE_START):
-                cells = [(c.coordinate, convert.text(c.value)) for c in row if convert.text(c.value)]
+        for ws in read_workbook(path):
+            for r in range(convert.TABLE_START, ws.max_row + 1):
+                cells = [(f"{col_letter(c)}{r}", convert.text(ws.value(r, c)))
+                         for c in range(1, ws.max_col + 1) if convert.text(ws.value(r, c))]
                 multi = [(coord, v) for coord, v in cells if "\n" in v]
                 if multi:
                     for coord, v in multi:
                         for i, line in enumerate(v.splitlines(), start=1):
                             line = line.strip()
                             if line and line != "없음" and not convert.is_label(line):
-                                units[(path.name, ws.title, row[0].row, i)] = f"{path.name}#{ws.title}!{coord}:{i} — {line}"
+                                units[(path.name, ws.title, r, i)] = f"{path.name}#{ws.title}!{coord}:{i} — {line}"
                     continue
                 real = [(coord, v) for coord, v in cells if v != "없음" and not convert.is_label(v)]
                 if real:
                     coord, v = real[0]
-                    units[(path.name, ws.title, row[0].row)] = f"{path.name}#{ws.title}!{coord} — {v}"
+                    units[(path.name, ws.title, r)] = f"{path.name}#{ws.title}!{coord} — {v}"
     return units
 
 

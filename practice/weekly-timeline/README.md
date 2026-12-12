@@ -43,11 +43,7 @@ AI-DLC `express` 범위로 진행한다. 수강생 폴더에는 `reports/`만 �
 
 ## 실행
 
-엑셀을 읽으려면 openpyxl이 필요하다.
-
-```bash
-pip install openpyxl
-```
+Python 3.9 이상만 있으면 된다. 엑셀은 추가 설치 없이 표준 라이브러리로 읽는다(`pipeline/xlsx_reader.py`).
 
 
 ```bash
