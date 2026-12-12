@@ -33,6 +33,6 @@
 
 ## 배포 파일과 슬라이드
 
-- `dist/aidlc-lab.zip`: 수강생용. 실습 1 엑셀 3개, 실습 2 데이터시트·표준 양식·하네스만 들어 있다. 수업 전에 단톡방 링크로 나눠준다.
-- `dist/aidlc-lab-solutions.zip`: 완성본. 막혔을 때만 링크를 준다. 실습 2 채점 화면(`check/grade.html`)은 수강생용 압축 파일에 들어 있다. `aidlc-lab` 폴더 안에 풀면 `aidlc-lab/solutions/`가 된다.
+- `dist/aidlc-lab.zip`: 수강생용. 실습 1 엑셀 3개, 실습 2 데이터시트·표준 양식·하네스, 4회차 하네스 연습(`mini/`)이 들어 있다. 수업 전에 단톡방 링크로 나눠준다.
+- `dist/aidlc-lab-solutions.zip`: 완성본. 막혔을 때만 링크를 준다. 하네스 연습 정답은 `solutions/mini/expected.md`. 실습 2 채점 화면(`check/grade.html`)은 수강생용 압축 파일에 들어 있다. `aidlc-lab` 폴더 안에 풀면 `aidlc-lab/solutions/`가 된다.
 - `slides/build-session3.js`: 3회차 슬라이드 제작 스크립트 (pptxgenjs). 슬라이드의 프롬프트는 두 워크북과 같은 문장이다.
