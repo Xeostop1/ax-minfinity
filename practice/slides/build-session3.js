@@ -201,7 +201,7 @@ stepCircle(s, 1, 0.6, 1.4);
 s.addText("단톡방 링크에서 aidlc-lab.zip을 내려받는다", { x: 1.25, y: 1.4, w: 6.0, h: 0.5, fontSize: 17, bold: true, margin: 0, valign: "middle", isTextBox: true, objectName: "dl-1" });
 stepCircle(s, 2, 0.6, 2.15);
 s.addText("Claude Code에 붙여넣는다", { x: 1.25, y: 2.15, w: 6.0, h: 0.5, fontSize: 17, bold: true, margin: 0, valign: "middle", isTextBox: true, objectName: "dl-2" });
-promptBox(s, "내려받은 aidlc-lab.zip 파일을 내 홈 폴더에 압축 해제해줘.\n끝나면 aidlc-lab 폴더 구조를 보여줘.", 0.6, 2.85, 7.0, 2.75, { fontSize: 15 });
+promptBox(s, "내려받은 aidlc-lab.zip 파일을 내 바탕화면에 압축 해제해줘.\n끝나면 aidlc-lab 폴더 구조를 보여줘.", 0.6, 2.85, 7.0, 2.75, { fontSize: 15 });
 s.addText([
   { text: "aidlc-lab/", options: { bold: true, breakLine: true } },
   { text: "├─ weekly/        실습 1", options: { breakLine: true } },

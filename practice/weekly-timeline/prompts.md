@@ -26,8 +26,8 @@ Claude Code에서 보낸다.
 단톡방 링크에서 `aidlc-lab.zip`을 내려받고 Claude Code에 붙여넣는다. 폴더는 아무 곳이나 괜찮다. (실습 2 폴더도 함께 준비된다)
 
 ```text
-다운로드 폴더에 있는 aidlc-lab.zip을 내 홈 폴더에 압축 해제해줘.
-홈 폴더 바로 아래에 aidlc-lab 폴더가 생기게 하고, 그 안에 aidlc-lab이 한 번 더 생기지 않게 해줘.
+다운로드 폴더에 있는 aidlc-lab.zip을 내 바탕화면에 압축 해제해줘.
+바탕화면에 aidlc-lab 폴더가 바로 보이게 하고, 그 안에 aidlc-lab이 한 번 더 생기지 않게 해줘.
 끝나면 aidlc-lab 폴더 구조를 보여줘.
 ```
 
