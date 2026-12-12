@@ -77,7 +77,7 @@ Claude Code에서 `aidlc-lab/converter` 폴더로 **새 대화**를 열고 붙�
 harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘.
 ```
 
-끝나면 `runs/run-1/report.md`를 열어 찾는다.
+끝나면 `output/` 폴더에 결과(spec.json, spec.js, spec.md)가 생긴다. `runs/run-1/report.md`를 열어 찾는다.
 
 - [ ] 평가 AI가 지적한 것 (파일, 항목, 근거 줄)
 - [ ] 몇 회차에 승인됐는지, 혹은 "사람 확인 필요"로 멈췄는지
@@ -87,7 +87,7 @@ harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘.
 
 ## 7. 정답표와 비교 (15분)
 
-완성본 폴더의 `aidlc-lab/solutions/converter/answers/grade.html`을 브라우저로 열고, `output/spec.json`을 끌어다 놓는다.
+`바탕화면\aidlc-lab\check\grade.html`을 더블클릭해 브라우저로 연다. 자동 반복이 만든 결과(`converter/output/spec.js`)를 스스로 불러와 정답표와 비교한다. 점수가 안 나오면 `converter/output/spec.json`을 화면에 끌어다 놓는다.
 
 - 33칸 중 몇 칸이 맞았나?
 - 틀린 칸이 있다면, 작성 AI와 평가 AI가 **둘 다** 놓친 것이다. 누가 최종 확인해야 할까?

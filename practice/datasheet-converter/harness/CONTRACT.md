@@ -54,6 +54,7 @@ claude "harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘." 
 
 ## 종료 규칙
 
-- 평가 AI가 `approve`이고 지적 0건 → 성공: `output/spec.json`, `output/spec.md`
+- 평가 AI가 `approve`이고 지적 0건 → 성공
 - 최대 회차 안에 못 끝나면 → "사람 확인 필요"로 멈춤
+- 어느 쪽이든 마지막 결과를 `output/spec.json`, `output/spec.js`(브라우저 화면용), `output/spec.md`로 남긴다
 - 회차별 기록: `runs/run-<번호>/` (작성 결과, 평가 입력, 평가 결과, `report.md`)
