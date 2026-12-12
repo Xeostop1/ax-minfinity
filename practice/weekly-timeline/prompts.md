@@ -33,7 +33,7 @@ Claude Code에서 보낸다.
 
 **이 세션은 압축만 푼다.** 실습은 아래처럼 실습 폴더로 새 세션을 열어 시작한다. 폴더 접근 허락을 물으면 허용을 누른다.
 
-> `reports` 폴더에는 엑셀 3개(`PRJ-A-weekly.xlsx`, `PRJ-B-weekly.xlsx`, `PRJ-C-weekly.xlsx`)가 있다. 시작 전에 엑셀을 열어 과제마다 양식이 어떻게 다른지 1분만 훑어본다.
+> `바탕화면\aidlc-lab\weekly\reports` 폴더에는 엑셀 3개(`PRJ-A-weekly.xlsx`, `PRJ-B-weekly.xlsx`, `PRJ-C-weekly.xlsx`)가 있다. 시작 전에 엑셀을 열어 과제마다 양식이 어떻게 다른지 1분만 훑어본다.
 >
 > 완성본(`aidlc-lab-solutions.zip`)은 막혔을 때 강사가 링크를 준다. 받으면 `aidlc-lab` 폴더 안에 압축을 푼다(`aidlc-lab/solutions/`). 처음부터 같이 두면 AI-DLC가 "이미 있는 결과물"로 보고 분석부터 시작해서 오래 걸린다.
 
