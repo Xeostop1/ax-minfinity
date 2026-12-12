@@ -8,6 +8,6 @@
 
 순서
 1. aidlc-lab 폴더 세션에서 converter의 harness 폴더를 mini 폴더로 복사한다.
-2. mini 폴더 새 세션에서 task 폴더 3개 파일을 프롬프트로 바로 만든다. 연습은 빨리 하려고 AI-DLC를 거치지 않는다. 내 업무에서는 AI-DLC로 만든다.
+2. mini 폴더 새 세션에서 task 폴더 3개 파일을 프롬프트로 바로 만든다. 작성 AI는 haiku, 평가 AI는 claude(작성 AI와 다른 새 서브에이전트), 최대 3회차. 연습은 빨리 하려고 AI-DLC를 거치지 않는다. 내 업무에서는 AI-DLC로 만든다.
 3. mini 폴더 새 세션에서 `harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘.`
 4. output/spec.md를 정답과 비교한다. 틀린 칸이 있으면 규칙을 한 줄 넣고 다시 실행한다.
