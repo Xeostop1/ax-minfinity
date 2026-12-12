@@ -35,21 +35,14 @@ Claude Code에서 보낸다.
 >
 > 완성본(`aidlc-lab-solutions.zip`)은 막혔을 때 강사가 링크를 준다. 받으면 `aidlc-lab` 폴더 안에 압축을 푼다(`aidlc-lab/solutions/`). 처음부터 같이 두면 AI-DLC가 "이미 있는 결과물"로 보고 분석부터 시작해서 오래 걸린다.
 
-터미널에서 aidlc-lab/weekly 로 이동해 AI-DLC를 연결하고 Claude Code를 연다.
+Claude Code(데스크톱 앱이나 VS Code)에서 `aidlc-lab/weekly` 폴더를 열고 아래를 붙여넣는다. 터미널은 쓰지 않는다.
 
-```bash
-cd ~/aidlc-lab/weekly
+```text
+이 폴더에서 aidlc config --harness claude 명령을 실행해서 AI-DLC를 Claude용으로 설정해줘.
+끝나면 결과를 알려줘.
 ```
 
-```bash
-aidlc config --harness claude
-```
-
-```bash
-claude
-```
-
-Claude 안에서 `/aidlc --doctor`로 연결을 확인한다.
+설정이 끝나면 새 대화에서 `/aidlc --doctor`를 입력해 연결을 확인한다.
 
 ## 2. 요구사항 분석 (20분)
 

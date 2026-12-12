@@ -3,7 +3,13 @@
 `harness/LOOP.md`는 고치지 않는다. 업무마다 `task/` 폴더를 하나 만들고 아래 파일 세 개를 둔다.
 코드는 없다. 모두 글(Markdown)이다.
 
-실행 (task 폴더의 상위 폴더에서, 새 터미널):
+실행: task 폴더의 상위 폴더에서 Claude Code 새 대화를 열고 아래를 보낸다. 허락을 물으면 "항상 허용"을 누른다.
+
+```text
+harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘.
+```
+
+터미널에서 허락 질문 없이 돌리려면:
 
 ```bash
 claude "harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘." --permission-mode acceptEdits --allowedTools "Bash(codex exec *)"

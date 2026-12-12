@@ -27,7 +27,7 @@
 
 ## 수강생 PC 준비
 
-- Claude Code (명령어 `claude -p` 실행 가능), Codex (로그인 완료)
+- Claude Code (데스크톱 앱이나 VS Code), Codex (로그인 완료). 수강생은 터미널을 쓰지 않고 모두 프롬프트로 진행함
 - AI-DLC: `aidlc version` 확인. 설치 때 출처 검증 서버(`tuf-repo.github.com`, `tuf-repo-cdn.sigstore.dev`)에 접속하므로 회사망에서 막히면 실패함 → 수업 전 설치 완료
 - Python 등 다른 설치는 필요 없음. 실습 1 결과물은 브라우저로 여는 HTML 파일, 실습 2 자동 반복은 Claude Code가 `harness/LOOP.md` 절차대로 진행함
 

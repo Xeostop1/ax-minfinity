@@ -19,19 +19,14 @@ AI-DLC (사람이 단계마다 승인)                   자동 반복 (사람 �
 
 실습 1 시작 때 `aidlc-lab.zip`을 풀면서 `aidlc-lab/converter` 폴더(datasheets, harness, standard)와 git 저장소가 이미 준비되어 있다.
 
-```bash
-cd ~/aidlc-lab/converter
+Claude Code(데스크톱 앱이나 VS Code)에서 `aidlc-lab/converter` 폴더를 열고 아래를 붙여넣는다. 터미널은 쓰지 않는다.
+
+```text
+이 폴더에서 aidlc config --harness claude 명령을 실행해서 AI-DLC를 Claude용으로 설정해줘.
+끝나면 결과를 알려줘.
 ```
 
-```bash
-aidlc config --harness claude
-```
-
-```bash
-claude
-```
-
-Claude 안에서 `/aidlc --doctor`로 연결을 확인한다.
+설정이 끝나면 새 대화에서 `/aidlc --doctor`를 입력해 연결을 확인한다.
 
 ## 3. AI-DLC 요구사항 분석 (20분)
 
@@ -76,10 +71,10 @@ aidlc-lab/solutions/converter/answers/task 폴더를 지금 폴더에 task라는
 
 ## 6. 자동 반복 돌리기 (15분)
 
-Claude를 끄고(`/exit`) **새 터미널**에서 `aidlc-lab/converter` 폴더로 이동해 실행한다. 실행 중에는 아무것도 하지 않는다.
+Claude Code에서 `aidlc-lab/converter` 폴더로 **새 대화**를 열고 붙여넣는다. 파일 수정이나 Codex 실행 허락을 물으면 "항상 허용"을 누른다. 그 뒤에는 아무것도 하지 않는다.
 
-```bash
-claude "harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘." --permission-mode acceptEdits --allowedTools "Bash(codex exec *)"
+```text
+harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘.
 ```
 
 끝나면 `runs/run-1/report.md`를 열어 찾는다.
