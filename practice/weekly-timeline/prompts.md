@@ -23,25 +23,24 @@ Claude Code에서 보낸다.
 
 ## 1. 시작 폴더 만들기 (5분)
 
-단톡방 링크에서 `aidlc-lab.zip`을 내려받고 Claude Code에 붙여넣는다. (실습 2 폴더도 함께 준비된다)
+단톡방 링크에서 `aidlc-lab.zip`을 내려받아 **직접** 압축을 푼다. 이 단계에는 Claude가 필요 없다. (실습 2 폴더도 함께 준비된다)
 
-```text
-내려받은 aidlc-lab.zip 파일을 내 홈 폴더에 압축 해제해줘.
-끝나면 aidlc-lab 폴더 구조를 보여줘.
-```
+1. zip 파일을 오른쪽 클릭 → **압축 풀기**(Windows: 모두 압축 풀기)
+2. 푸는 위치를 홈 폴더(`C:\Users\내이름`)로 바꾼다. Mac은 zip을 더블클릭한 뒤 생긴 `aidlc-lab` 폴더를 홈 폴더로 옮긴다.
+3. `C:\Users\내이름\aidlc-lab` 안에 `weekly`와 `converter`가 보이면 완료. `aidlc-lab` 안에 `aidlc-lab`이 한 번 더 있으면 위치를 잘못 고른 것이니 다시 푼다.
 
 > `reports` 폴더에는 엑셀 3개(`PRJ-A-weekly.xlsx`, `PRJ-B-weekly.xlsx`, `PRJ-C-weekly.xlsx`)가 있다. 시작 전에 엑셀을 열어 과제마다 양식이 어떻게 다른지 1분만 훑어본다.
 >
 > 완성본(`aidlc-lab-solutions.zip`)은 막혔을 때 강사가 링크를 준다. 받으면 `aidlc-lab` 폴더 안에 압축을 푼다(`aidlc-lab/solutions/`). 처음부터 같이 두면 AI-DLC가 "이미 있는 결과물"로 보고 분석부터 시작해서 오래 걸린다.
 
-Claude Code(데스크톱 앱이나 VS Code)에서 `aidlc-lab/weekly` 폴더를 열고 아래를 붙여넣는다. 터미널은 쓰지 않는다.
+Claude Code(데스크톱 앱이나 VS Code)에서 **새 세션을 `aidlc-lab/weekly` 폴더로 열고** 아래를 붙여넣는다. 다른 폴더에서 연 세션에 붙여넣으면 설정이 엉뚱한 곳에 들어가 `/aidlc`가 동작하지 않는다. 터미널은 쓰지 않는다.
 
 ```text
 이 폴더에서 aidlc config --harness claude 명령을 실행해서 AI-DLC를 Claude용으로 설정해줘.
 끝나면 결과를 알려줘.
 ```
 
-설정이 끝나면 새 대화에서 `/aidlc --doctor`를 입력해 연결을 확인한다.
+설정이 끝나면 같은 폴더로 새 세션을 열고 `/aidlc --doctor`를 입력해 연결을 확인한다.
 
 ## 2. 요구사항 분석 (20분)
 
