@@ -33,7 +33,7 @@
               "evidence": [
                 {
                   "text": "[완료] 요구사항 정의서 작성",
-                  "source": "reports/A-2026-11-W1.md:8"
+                  "source": "PRJ-A-weekly.xlsx#1주차!B9"
                 }
               ]
             }
@@ -51,7 +51,7 @@
               "evidence": [
                 {
                   "text": "[진행 60%] 센서 데이터 수집 모듈 개발",
-                  "source": "reports/A-2026-11-W1.md:9"
+                  "source": "PRJ-A-weekly.xlsx#1주차!B10"
                 }
               ]
             },
@@ -62,11 +62,11 @@
               "evidence": [
                 {
                   "text": "[진행 90%] 센서 수집 모듈 개발",
-                  "source": "reports/A-2026-11-W2.md:8"
+                  "source": "PRJ-A-weekly.xlsx#2주차!B9"
                 },
                 {
                   "text": "(지난주 계획) 센서 데이터 수집 모듈 개발 완료",
-                  "source": "reports/A-2026-11-W1.md:12"
+                  "source": "PRJ-A-weekly.xlsx#1주차!B11"
                 }
               ]
             },
@@ -77,11 +77,11 @@
               "evidence": [
                 {
                   "text": "[완료] 센서 수집 모듈 개발",
-                  "source": "reports/A-2026-11-W3.md:8"
+                  "source": "PRJ-A-weekly.xlsx#3주차!B9"
                 },
                 {
                   "text": "(지난주 계획) 센서 수집 모듈 마무리",
-                  "source": "reports/A-2026-11-W2.md:12"
+                  "source": "PRJ-A-weekly.xlsx#2주차!B11"
                 }
               ]
             }
@@ -99,11 +99,11 @@
               "evidence": [
                 {
                   "text": "[진행 50%] 통신 규격(프로토콜) 설계",
-                  "source": "reports/A-2026-11-W2.md:9"
+                  "source": "PRJ-A-weekly.xlsx#2주차!B10"
                 },
                 {
                   "text": "(지난주 계획) 통신 프로토콜 설계",
-                  "source": "reports/A-2026-11-W1.md:13"
+                  "source": "PRJ-A-weekly.xlsx#1주차!B12"
                 }
               ]
             },
@@ -114,11 +114,11 @@
               "evidence": [
                 {
                   "text": "[지연] 통신 규격 설계 — 부품 미입고로 실측 검증 못 함",
-                  "source": "reports/A-2026-11-W3.md:9"
+                  "source": "PRJ-A-weekly.xlsx#3주차!B10"
                 },
                 {
                   "text": "(지난주 계획) 통신 규격 설계 완료",
-                  "source": "reports/A-2026-11-W2.md:13"
+                  "source": "PRJ-A-weekly.xlsx#2주차!B12"
                 }
               ]
             },
@@ -129,11 +129,11 @@
               "evidence": [
                 {
                   "text": "[진행 80%] 통신 규격 설계",
-                  "source": "reports/A-2026-11-W4.md:8"
+                  "source": "PRJ-A-weekly.xlsx#4주차!B9"
                 },
                 {
                   "text": "(지난주 계획) 통신 규격 설계 완료",
-                  "source": "reports/A-2026-11-W3.md:14"
+                  "source": "PRJ-A-weekly.xlsx#3주차!B13"
                 }
               ]
             }
@@ -141,7 +141,7 @@
           "next_plan": [
             {
               "text": "통신 규격 설계 완료",
-              "source": "reports/A-2026-11-W4.md:13"
+              "source": "PRJ-A-weekly.xlsx#4주차!B12"
             }
           ]
         },
@@ -156,11 +156,11 @@
               "evidence": [
                 {
                   "text": "시험 환경 구축은 장비 대여 문제로 다음 주로 넘김",
-                  "source": "reports/A-2026-11-W3.md:10"
+                  "source": "PRJ-A-weekly.xlsx#3주차!B11"
                 },
                 {
                   "text": "(지난주 계획) 시험 환경 구축",
-                  "source": "reports/A-2026-11-W2.md:14"
+                  "source": "PRJ-A-weekly.xlsx#2주차!B13"
                 }
               ]
             },
@@ -171,11 +171,11 @@
               "evidence": [
                 {
                   "text": "[완료] 시험 환경 구축",
-                  "source": "reports/A-2026-11-W4.md:9"
+                  "source": "PRJ-A-weekly.xlsx#4주차!B10"
                 },
                 {
                   "text": "(지난주 계획) 시험 환경 구축",
-                  "source": "reports/A-2026-11-W3.md:15"
+                  "source": "PRJ-A-weekly.xlsx#3주차!B14"
                 }
               ]
             }
@@ -195,7 +195,7 @@
               "evidence": [
                 {
                   "text": "[진행 30%] 저전력 모드 설계",
-                  "source": "reports/A-2026-11-W3.md:11"
+                  "source": "PRJ-A-weekly.xlsx#3주차!B12"
                 }
               ]
             },
@@ -206,11 +206,11 @@
               "evidence": [
                 {
                   "text": "[진행 50%] 저전력 모드 설계",
-                  "source": "reports/A-2026-11-W4.md:10"
+                  "source": "PRJ-A-weekly.xlsx#4주차!B11"
                 },
                 {
                   "text": "(지난주 계획) 저전력 모드 설계 계속",
-                  "source": "reports/A-2026-11-W3.md:16"
+                  "source": "PRJ-A-weekly.xlsx#3주차!B15"
                 }
               ]
             }
@@ -218,7 +218,7 @@
           "next_plan": [
             {
               "text": "저전력 모드 설계 완료",
-              "source": "reports/A-2026-11-W4.md:14"
+              "source": "PRJ-A-weekly.xlsx#4주차!B13"
             }
           ]
         },
@@ -229,7 +229,7 @@
           "next_plan": [
             {
               "text": "통합 시험 계획서 작성",
-              "source": "reports/A-2026-11-W4.md:15"
+              "source": "PRJ-A-weekly.xlsx#4주차!B14"
             }
           ]
         }
@@ -238,17 +238,17 @@
         {
           "week": "2026-11-W1",
           "text": "통신 모듈 부품 납기 지연 가능성 있음 (입고 예정 11/20)",
-          "source": "reports/A-2026-11-W1.md:16"
+          "source": "PRJ-A-weekly.xlsx#1주차!B13"
         },
         {
           "week": "2026-11-W3",
           "text": "통신 모듈 부품 미입고 (11/27로 연기)",
-          "source": "reports/A-2026-11-W3.md:19"
+          "source": "PRJ-A-weekly.xlsx#3주차!B16"
         },
         {
           "week": "2026-11-W4",
           "text": "통신 모듈 부품 입고 완료 (해결)",
-          "source": "reports/A-2026-11-W4.md:18"
+          "source": "PRJ-A-weekly.xlsx#4주차!B15"
         }
       ]
     },
@@ -267,7 +267,7 @@
               "evidence": [
                 {
                   "text": "[완료] DB 스키마 설계",
-                  "source": "reports/B-2026-11-W1.md:8"
+                  "source": "PRJ-B-weekly.xlsx#1주차!A10"
                 }
               ]
             }
@@ -285,7 +285,7 @@
               "evidence": [
                 {
                   "text": "[진행 40%] 데이터 수집 배치 개발",
-                  "source": "reports/B-2026-11-W1.md:9"
+                  "source": "PRJ-B-weekly.xlsx#1주차!A11"
                 }
               ]
             },
@@ -296,11 +296,11 @@
               "evidence": [
                 {
                   "text": "[진행 70%] 데이터 수집 배치 개발",
-                  "source": "reports/B-2026-11-W2.md:8"
+                  "source": "PRJ-B-weekly.xlsx#2주차!A10"
                 },
                 {
                   "text": "(지난주 계획) 데이터 수집 배치 개발",
-                  "source": "reports/B-2026-11-W1.md:12"
+                  "source": "PRJ-B-weekly.xlsx#1주차!A14"
                 }
               ]
             },
@@ -311,7 +311,7 @@
               "evidence": [
                 {
                   "text": "(지난주 계획) 데이터 수집 배치 완료",
-                  "source": "reports/B-2026-11-W2.md:12"
+                  "source": "PRJ-B-weekly.xlsx#2주차!A14"
                 }
               ]
             },
@@ -322,11 +322,11 @@
               "evidence": [
                 {
                   "text": "[완료] 데이터 수집 배치 개발",
-                  "source": "reports/B-2026-11-W4.md:8"
+                  "source": "PRJ-B-weekly.xlsx#4주차!A10"
                 },
                 {
                   "text": "(지난주 계획) 데이터 수집 배치 완료",
-                  "source": "reports/B-2026-11-W3.md:11"
+                  "source": "PRJ-B-weekly.xlsx#3주차!A13"
                 }
               ]
             }
@@ -344,11 +344,11 @@
               "evidence": [
                 {
                   "text": "[진행 20%] 조회 화면 개발",
-                  "source": "reports/B-2026-11-W2.md:9"
+                  "source": "PRJ-B-weekly.xlsx#2주차!A11"
                 },
                 {
                   "text": "(지난주 계획) 조회 화면 개발 착수",
-                  "source": "reports/B-2026-11-W1.md:13"
+                  "source": "PRJ-B-weekly.xlsx#1주차!A15"
                 }
               ]
             },
@@ -361,11 +361,11 @@
               "evidence": [
                 {
                   "text": "[진행 50%] 조회 화면 및 엑셀 다운로드 개발",
-                  "source": "reports/B-2026-11-W3.md:8"
+                  "source": "PRJ-B-weekly.xlsx#3주차!A10"
                 },
                 {
                   "text": "(지난주 계획) 조회 화면 개발",
-                  "source": "reports/B-2026-11-W2.md:13"
+                  "source": "PRJ-B-weekly.xlsx#2주차!A15"
                 }
               ]
             },
@@ -378,11 +378,11 @@
               "evidence": [
                 {
                   "text": "[진행 80%] 조회 화면 및 엑셀 다운로드 개발",
-                  "source": "reports/B-2026-11-W4.md:9"
+                  "source": "PRJ-B-weekly.xlsx#4주차!A11"
                 },
                 {
                   "text": "(지난주 계획) 조회 화면 및 엑셀 다운로드 개발",
-                  "source": "reports/B-2026-11-W3.md:12"
+                  "source": "PRJ-B-weekly.xlsx#3주차!A14"
                 }
               ]
             }
@@ -390,7 +390,7 @@
           "next_plan": [
             {
               "text": "조회 화면 및 엑셀 다운로드 개발 완료",
-              "source": "reports/B-2026-11-W4.md:12"
+              "source": "PRJ-B-weekly.xlsx#4주차!A14"
             }
           ]
         },
@@ -407,11 +407,11 @@
               "evidence": [
                 {
                   "text": "[진행 50%] 조회 화면 및 엑셀 다운로드 개발",
-                  "source": "reports/B-2026-11-W3.md:8"
+                  "source": "PRJ-B-weekly.xlsx#3주차!A10"
                 },
                 {
                   "text": "(지난주 계획) 엑셀 다운로드 기능 개발",
-                  "source": "reports/B-2026-11-W2.md:14"
+                  "source": "PRJ-B-weekly.xlsx#2주차!A16"
                 }
               ]
             },
@@ -424,11 +424,11 @@
               "evidence": [
                 {
                   "text": "[진행 80%] 조회 화면 및 엑셀 다운로드 개발",
-                  "source": "reports/B-2026-11-W4.md:9"
+                  "source": "PRJ-B-weekly.xlsx#4주차!A11"
                 },
                 {
                   "text": "(지난주 계획) 조회 화면 및 엑셀 다운로드 개발",
-                  "source": "reports/B-2026-11-W3.md:12"
+                  "source": "PRJ-B-weekly.xlsx#3주차!A14"
                 }
               ]
             }
@@ -436,7 +436,7 @@
           "next_plan": [
             {
               "text": "조회 화면 및 엑셀 다운로드 개발 완료",
-              "source": "reports/B-2026-11-W4.md:12"
+              "source": "PRJ-B-weekly.xlsx#4주차!A14"
             }
           ]
         },
@@ -447,7 +447,7 @@
           "next_plan": [
             {
               "text": "사용자 권한 관리 기능 개발",
-              "source": "reports/B-2026-11-W4.md:13"
+              "source": "PRJ-B-weekly.xlsx#4주차!A15"
             }
           ]
         }
@@ -456,12 +456,12 @@
         {
           "week": "2026-11-W2",
           "text": "현업 요청으로 조회 조건 추가 검토 중",
-          "source": "reports/B-2026-11-W2.md:17"
+          "source": "PRJ-B-weekly.xlsx#2주차!A19"
         },
         {
           "week": "2026-11-W3",
           "text": "조회 조건 추가 요청 반영 확정 (일정 1주 추가 필요)",
-          "source": "reports/B-2026-11-W3.md:15"
+          "source": "PRJ-B-weekly.xlsx#3주차!A17"
         }
       ]
     },
@@ -480,7 +480,7 @@
               "evidence": [
                 {
                   "text": "[진행 30%] 비행 로그 뷰어 개발",
-                  "source": "reports/C-2026-11-W1.md:8"
+                  "source": "PRJ-C-weekly.xlsx#1주차!B8:1"
                 }
               ]
             },
@@ -491,11 +491,11 @@
               "evidence": [
                 {
                   "text": "[진행 60%] 비행 로그 뷰어 개발",
-                  "source": "reports/C-2026-11-W2.md:8"
+                  "source": "PRJ-C-weekly.xlsx#2주차!B8:1"
                 },
                 {
                   "text": "(지난주 계획) 비행 로그 뷰어 개발",
-                  "source": "reports/C-2026-11-W1.md:11"
+                  "source": "PRJ-C-weekly.xlsx#1주차!B9:1"
                 }
               ]
             },
@@ -508,11 +508,11 @@
               "evidence": [
                 {
                   "text": "[진행 60%] 비행 로그 뷰어 개발",
-                  "source": "reports/C-2026-11-W3.md:8"
+                  "source": "PRJ-C-weekly.xlsx#3주차!B8:1"
                 },
                 {
                   "text": "(지난주 계획) 비행 로그 뷰어 개발",
-                  "source": "reports/C-2026-11-W2.md:13"
+                  "source": "PRJ-C-weekly.xlsx#2주차!B9:1"
                 }
               ]
             },
@@ -523,11 +523,11 @@
               "evidence": [
                 {
                   "text": "[지연] 비행 로그 뷰어 개발 — 로그 포맷 변경 요청으로 재작업",
-                  "source": "reports/C-2026-11-W4.md:8"
+                  "source": "PRJ-C-weekly.xlsx#4주차!B8:1"
                 },
                 {
                   "text": "(지난주 계획) 비행 로그 뷰어 개발",
-                  "source": "reports/C-2026-11-W3.md:13"
+                  "source": "PRJ-C-weekly.xlsx#3주차!B9:1"
                 }
               ]
             }
@@ -535,7 +535,7 @@
           "next_plan": [
             {
               "text": "비행 로그 뷰어 개발",
-              "source": "reports/C-2026-11-W4.md:13"
+              "source": "PRJ-C-weekly.xlsx#4주차!B9:1"
             }
           ]
         },
@@ -550,11 +550,11 @@
               "evidence": [
                 {
                   "text": "[진행 40%] PID 게인 튜닝",
-                  "source": "reports/C-2026-11-W2.md:9"
+                  "source": "PRJ-C-weekly.xlsx#2주차!B8:2"
                 },
                 {
                   "text": "(지난주 계획) 자세 제어 파라미터 튜닝",
-                  "source": "reports/C-2026-11-W1.md:12"
+                  "source": "PRJ-C-weekly.xlsx#1주차!B9:2"
                 }
               ]
             },
@@ -565,11 +565,11 @@
               "evidence": [
                 {
                   "text": "[완료] PID 게인 튜닝",
-                  "source": "reports/C-2026-11-W3.md:9"
+                  "source": "PRJ-C-weekly.xlsx#3주차!B8:2"
                 },
                 {
                   "text": "(지난주 계획) PID 게인 튜닝 마무리",
-                  "source": "reports/C-2026-11-W2.md:14"
+                  "source": "PRJ-C-weekly.xlsx#2주차!B9:2"
                 }
               ]
             }
@@ -587,11 +587,11 @@
               "evidence": [
                 {
                   "text": "[완료] 사용 설명서 초안 작성",
-                  "source": "reports/C-2026-11-W4.md:10"
+                  "source": "PRJ-C-weekly.xlsx#4주차!B8:3"
                 },
                 {
                   "text": "(지난주 계획) 사용자 매뉴얼 작성",
-                  "source": "reports/C-2026-11-W3.md:15"
+                  "source": "PRJ-C-weekly.xlsx#3주차!B9:3"
                 }
               ]
             }
@@ -611,7 +611,7 @@
               "evidence": [
                 {
                   "text": "시뮬레이터 연동 검토 시작함",
-                  "source": "reports/C-2026-11-W2.md:10"
+                  "source": "PRJ-C-weekly.xlsx#2주차!B8:3"
                 }
               ]
             },
@@ -622,11 +622,11 @@
               "evidence": [
                 {
                   "text": "[진행 20%] 시뮬레이터 연동",
-                  "source": "reports/C-2026-11-W3.md:10"
+                  "source": "PRJ-C-weekly.xlsx#3주차!B8:3"
                 },
                 {
                   "text": "(지난주 계획) 시뮬레이터 연동",
-                  "source": "reports/C-2026-11-W2.md:15"
+                  "source": "PRJ-C-weekly.xlsx#2주차!B9:3"
                 }
               ]
             },
@@ -637,11 +637,11 @@
               "evidence": [
                 {
                   "text": "[진행 40%] 시뮬레이터 연동",
-                  "source": "reports/C-2026-11-W4.md:9"
+                  "source": "PRJ-C-weekly.xlsx#4주차!B8:2"
                 },
                 {
                   "text": "(지난주 계획) 시뮬레이터 연동",
-                  "source": "reports/C-2026-11-W3.md:14"
+                  "source": "PRJ-C-weekly.xlsx#3주차!B9:2"
                 }
               ]
             }
@@ -649,7 +649,7 @@
           "next_plan": [
             {
               "text": "시뮬레이터 연동",
-              "source": "reports/C-2026-11-W4.md:14"
+              "source": "PRJ-C-weekly.xlsx#4주차!B9:2"
             }
           ]
         }
@@ -658,12 +658,12 @@
         {
           "week": "2026-11-W2",
           "text": "비행 시험장 예약 불가 (11/12) — 실내 시험으로 대체",
-          "source": "reports/C-2026-11-W2.md:18"
+          "source": "PRJ-C-weekly.xlsx#2주차!B10:1"
         },
         {
           "week": "2026-11-W4",
           "text": "로그 포맷 변경 요청 접수 (교육팀)",
-          "source": "reports/C-2026-11-W4.md:17"
+          "source": "PRJ-C-weekly.xlsx#4주차!B10:1"
         }
       ]
     }

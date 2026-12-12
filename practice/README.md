@@ -5,7 +5,7 @@
 | 시간 | 내용 | 자료 |
 | --- | --- | --- |
 | 14:00~14:10 | 오늘 할 두 실습 소개 | — |
-| 14:10~15:30 | **실습 1: 주간보고 타임라인** — 업무 자동화. AI-DLC express: 시작 5 → 요구사항 분석 25 → 코드 생성 30 → 빌드·테스트 15 → 돌아보기 5 | [weekly-timeline](weekly-timeline/README.md) |
+| 14:10~15:30 | **실습 1: 주간보고 타임라인** — 업무 자동화. 입력은 양식이 서로 다른 엑셀 3개. AI-DLC express: 시작 5 → 요구사항 분석 20 → 코드 생성(엑셀 → 표준 Markdown 변환 포함) 35 → 빌드·테스트 15 → 돌아보기 5 | [weekly-timeline](weekly-timeline/README.md) |
 | 15:30~15:40 | 휴식 | — |
 | 15:40~17:20 | **실습 2: 표준 사양표 변환기** — 다중 AI. 설명 10 → 시작 5 → AI-DLC express(요구사항 분석 20 → 코드 생성 15 → 빌드·테스트 15) → 자동 반복 실행 15 → 정답 비교 15 → 옮기는 법 5 | [datasheet-converter](datasheet-converter/README.md) |
 | 17:20~18:00 | 2일차에 할 내 업무 정하기(30) → 마무리(10) | — |
@@ -29,4 +29,4 @@
 
 - Claude Code (명령어 `claude -p` 실행 가능), Codex (로그인 완료)
 - AI-DLC: `aidlc version` 확인. 설치 때 출처 검증 서버(`tuf-repo.github.com`, `tuf-repo-cdn.sigstore.dev`)에 접속하므로 회사망에서 막히면 실패함 → 수업 전 설치 완료
-- Python 3.9 이상 — 없으면 실습 1 워크북 "준비"의 프롬프트로 설치
+- Python 3.9 이상과 openpyxl(엑셀 읽기) — 없으면 실습 1 워크북 "준비"의 프롬프트로 설치. 회사망에서 `pip install`이 되는지 미리 확인

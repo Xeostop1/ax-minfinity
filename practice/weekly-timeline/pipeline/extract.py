@@ -1,16 +1,17 @@
-"""1단계: 주간보고 Markdown → 항목 목록(output/items.json).
+"""1단계: 표준 Markdown(converted/*.md) → 항목 목록(output/items.json).
 
-각 항목에 원문 파일·줄 번호를 남겨 추적성을 확보함.
+각 항목에 엑셀 원본 위치(파일#시트!셀)를 남겨 추적성을 확보함.
 """
 import re
 
-from common import OUTPUT, REPORTS, save_json
+from common import CONVERTED, OUTPUT, save_json
 
 SECTION_ALIASES = {
     "result": ["금주 실적", "금주 진행 사항", "금주 진행", "이번 주 실적"],
     "plan": ["차주 계획", "다음 주 계획"],
     "issue": ["이슈·리스크", "이슈", "리스크"],
 }
+SOURCE_RE = re.compile(r"\s*\(원본 ([^()]+)\)$")
 TAG_RE = re.compile(r"^\[(완료|진행|지연|이월|보류)(?:\s*(\d{1,3})%)?\]\s*")
 KEYWORDS = [("완료", "완료"), ("넘김", "이월"), ("이월", "이월"), ("연기", "이월"), ("지연", "지연")]
 
@@ -59,7 +60,10 @@ def parse_report(path):
                 meta["week_label"] = line.split(":", 1)[1].strip()
         elif line.startswith("- ") and section:
             text = line[2:].strip()
-            item = {"section": section, "raw": text, "source": f"reports/{path.name}:{no}"}
+            m = SOURCE_RE.search(text)
+            source = m.group(1) if m else f"converted/{path.name}:{no}"
+            text = text[:m.start()].strip() if m else text
+            item = {"section": section, "raw": text, "source": source}
             if section == "result":
                 status, pct, body, how = parse_status(text)
                 item.update(status=status, percent=pct, status_from=how)
@@ -77,9 +81,9 @@ def parse_report(path):
 
 def main():
     reports, all_items = [], []
-    for path in sorted(REPORTS.glob("*.md")):
+    for path in sorted(CONVERTED.glob("*.md")):
         meta, items, unknown = parse_report(path)
-        reports.append({"file": f"reports/{path.name}", **meta, "unknown_sections": unknown})
+        reports.append({"file": f"converted/{path.name}", **meta, "unknown_sections": unknown})
         all_items.extend(items)
     save_json(OUTPUT / "items.json", {"reports": reports, "items": all_items})
     print(f"[extract] 보고서 {len(reports)}건 → 항목 {len(all_items)}개")

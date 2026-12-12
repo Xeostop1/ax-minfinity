@@ -1,7 +1,7 @@
 {
   "reports": [
     {
-      "file": "reports/A-2026-11-W1.md",
+      "file": "converted/A-2026-11-W1.md",
       "project_name": "물류 추적 단말 펌웨어 개발",
       "project": "PRJ-A",
       "week": "2026-11-W1",
@@ -9,7 +9,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/A-2026-11-W2.md",
+      "file": "converted/A-2026-11-W2.md",
       "project_name": "물류 추적 단말 펌웨어 개발",
       "project": "PRJ-A",
       "week": "2026-11-W2",
@@ -17,7 +17,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/A-2026-11-W3.md",
+      "file": "converted/A-2026-11-W3.md",
       "project_name": "물류 추적 단말 펌웨어 개발",
       "project": "PRJ-A",
       "week": "2026-11-W3",
@@ -25,7 +25,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/A-2026-11-W4.md",
+      "file": "converted/A-2026-11-W4.md",
       "project_name": "물류 추적 단말 펌웨어 개발",
       "project": "PRJ-A",
       "week": "2026-11-W4",
@@ -33,7 +33,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/B-2026-11-W1.md",
+      "file": "converted/B-2026-11-W1.md",
       "project_name": "품질 데이터 포털 구축",
       "project": "PRJ-B",
       "week": "2026-11-W1",
@@ -41,7 +41,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/B-2026-11-W2.md",
+      "file": "converted/B-2026-11-W2.md",
       "project_name": "품질 데이터 포털 구축",
       "project": "PRJ-B",
       "week": "2026-11-W2",
@@ -49,7 +49,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/B-2026-11-W3.md",
+      "file": "converted/B-2026-11-W3.md",
       "project_name": "품질 데이터 포털 구축",
       "project": "PRJ-B",
       "week": "2026-11-W3",
@@ -57,7 +57,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/B-2026-11-W4.md",
+      "file": "converted/B-2026-11-W4.md",
       "project_name": "품질 데이터 포털 구축",
       "project": "PRJ-B",
       "week": "2026-11-W4",
@@ -65,7 +65,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/C-2026-11-W1.md",
+      "file": "converted/C-2026-11-W1.md",
       "project_name": "교육용 드론 제어 SW 개선",
       "project": "PRJ-C",
       "week": "2026-11-W1",
@@ -73,7 +73,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/C-2026-11-W2.md",
+      "file": "converted/C-2026-11-W2.md",
       "project_name": "교육용 드론 제어 SW 개선",
       "project": "PRJ-C",
       "week": "2026-11-W2",
@@ -81,7 +81,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/C-2026-11-W3.md",
+      "file": "converted/C-2026-11-W3.md",
       "project_name": "교육용 드론 제어 SW 개선",
       "project": "PRJ-C",
       "week": "2026-11-W3",
@@ -89,7 +89,7 @@
       "unknown_sections": []
     },
     {
-      "file": "reports/C-2026-11-W4.md",
+      "file": "converted/C-2026-11-W4.md",
       "project_name": "교육용 드론 제어 SW 개선",
       "project": "PRJ-C",
       "week": "2026-11-W4",
@@ -101,7 +101,7 @@
     {
       "section": "result",
       "raw": "[완료] 요구사항 정의서 작성",
-      "source": "reports/A-2026-11-W1.md:8",
+      "source": "PRJ-A-weekly.xlsx#1주차!B9",
       "status": "완료",
       "percent": null,
       "status_from": "tag",
@@ -113,7 +113,7 @@
     {
       "section": "result",
       "raw": "[진행 60%] 센서 데이터 수집 모듈 개발",
-      "source": "reports/A-2026-11-W1.md:9",
+      "source": "PRJ-A-weekly.xlsx#1주차!B10",
       "status": "진행",
       "percent": 60,
       "status_from": "tag",
@@ -125,7 +125,7 @@
     {
       "section": "plan",
       "raw": "센서 데이터 수집 모듈 개발 완료",
-      "source": "reports/A-2026-11-W1.md:12",
+      "source": "PRJ-A-weekly.xlsx#1주차!B11",
       "title": "센서 데이터 수집 모듈 개발 완료",
       "note": "",
       "project": "PRJ-A",
@@ -134,7 +134,7 @@
     {
       "section": "plan",
       "raw": "통신 프로토콜 설계",
-      "source": "reports/A-2026-11-W1.md:13",
+      "source": "PRJ-A-weekly.xlsx#1주차!B12",
       "title": "통신 프로토콜 설계",
       "note": "",
       "project": "PRJ-A",
@@ -143,7 +143,7 @@
     {
       "section": "issue",
       "raw": "통신 모듈 부품 납기 지연 가능성 있음 (입고 예정 11/20)",
-      "source": "reports/A-2026-11-W1.md:16",
+      "source": "PRJ-A-weekly.xlsx#1주차!B13",
       "title": "통신 모듈 부품 납기 지연 가능성 있음 (입고 예정 11/20)",
       "note": "",
       "project": "PRJ-A",
@@ -152,7 +152,7 @@
     {
       "section": "result",
       "raw": "[진행 90%] 센서 수집 모듈 개발",
-      "source": "reports/A-2026-11-W2.md:8",
+      "source": "PRJ-A-weekly.xlsx#2주차!B9",
       "status": "진행",
       "percent": 90,
       "status_from": "tag",
@@ -164,7 +164,7 @@
     {
       "section": "result",
       "raw": "[진행 50%] 통신 규격(프로토콜) 설계",
-      "source": "reports/A-2026-11-W2.md:9",
+      "source": "PRJ-A-weekly.xlsx#2주차!B10",
       "status": "진행",
       "percent": 50,
       "status_from": "tag",
@@ -176,7 +176,7 @@
     {
       "section": "plan",
       "raw": "센서 수집 모듈 마무리",
-      "source": "reports/A-2026-11-W2.md:12",
+      "source": "PRJ-A-weekly.xlsx#2주차!B11",
       "title": "센서 수집 모듈 마무리",
       "note": "",
       "project": "PRJ-A",
@@ -185,7 +185,7 @@
     {
       "section": "plan",
       "raw": "통신 규격 설계 완료",
-      "source": "reports/A-2026-11-W2.md:13",
+      "source": "PRJ-A-weekly.xlsx#2주차!B12",
       "title": "통신 규격 설계 완료",
       "note": "",
       "project": "PRJ-A",
@@ -194,7 +194,7 @@
     {
       "section": "plan",
       "raw": "시험 환경 구축",
-      "source": "reports/A-2026-11-W2.md:14",
+      "source": "PRJ-A-weekly.xlsx#2주차!B13",
       "title": "시험 환경 구축",
       "note": "",
       "project": "PRJ-A",
@@ -203,7 +203,7 @@
     {
       "section": "result",
       "raw": "[완료] 센서 수집 모듈 개발",
-      "source": "reports/A-2026-11-W3.md:8",
+      "source": "PRJ-A-weekly.xlsx#3주차!B9",
       "status": "완료",
       "percent": null,
       "status_from": "tag",
@@ -215,7 +215,7 @@
     {
       "section": "result",
       "raw": "[지연] 통신 규격 설계 — 부품 미입고로 실측 검증 못 함",
-      "source": "reports/A-2026-11-W3.md:9",
+      "source": "PRJ-A-weekly.xlsx#3주차!B10",
       "status": "지연",
       "percent": null,
       "status_from": "tag",
@@ -227,7 +227,7 @@
     {
       "section": "result",
       "raw": "시험 환경 구축은 장비 대여 문제로 다음 주로 넘김",
-      "source": "reports/A-2026-11-W3.md:10",
+      "source": "PRJ-A-weekly.xlsx#3주차!B11",
       "status": "이월",
       "percent": null,
       "status_from": "keyword",
@@ -239,7 +239,7 @@
     {
       "section": "result",
       "raw": "[진행 30%] 저전력 모드 설계",
-      "source": "reports/A-2026-11-W3.md:11",
+      "source": "PRJ-A-weekly.xlsx#3주차!B12",
       "status": "진행",
       "percent": 30,
       "status_from": "tag",
@@ -251,7 +251,7 @@
     {
       "section": "plan",
       "raw": "통신 규격 설계 완료",
-      "source": "reports/A-2026-11-W3.md:14",
+      "source": "PRJ-A-weekly.xlsx#3주차!B13",
       "title": "통신 규격 설계 완료",
       "note": "",
       "project": "PRJ-A",
@@ -260,7 +260,7 @@
     {
       "section": "plan",
       "raw": "시험 환경 구축",
-      "source": "reports/A-2026-11-W3.md:15",
+      "source": "PRJ-A-weekly.xlsx#3주차!B14",
       "title": "시험 환경 구축",
       "note": "",
       "project": "PRJ-A",
@@ -269,7 +269,7 @@
     {
       "section": "plan",
       "raw": "저전력 모드 설계 계속",
-      "source": "reports/A-2026-11-W3.md:16",
+      "source": "PRJ-A-weekly.xlsx#3주차!B15",
       "title": "저전력 모드 설계 계속",
       "note": "",
       "project": "PRJ-A",
@@ -278,7 +278,7 @@
     {
       "section": "issue",
       "raw": "통신 모듈 부품 미입고 (11/27로 연기)",
-      "source": "reports/A-2026-11-W3.md:19",
+      "source": "PRJ-A-weekly.xlsx#3주차!B16",
       "title": "통신 모듈 부품 미입고 (11/27로 연기)",
       "note": "",
       "project": "PRJ-A",
@@ -287,7 +287,7 @@
     {
       "section": "result",
       "raw": "[진행 80%] 통신 규격 설계",
-      "source": "reports/A-2026-11-W4.md:8",
+      "source": "PRJ-A-weekly.xlsx#4주차!B9",
       "status": "진행",
       "percent": 80,
       "status_from": "tag",
@@ -299,7 +299,7 @@
     {
       "section": "result",
       "raw": "[완료] 시험 환경 구축",
-      "source": "reports/A-2026-11-W4.md:9",
+      "source": "PRJ-A-weekly.xlsx#4주차!B10",
       "status": "완료",
       "percent": null,
       "status_from": "tag",
@@ -311,7 +311,7 @@
     {
       "section": "result",
       "raw": "[진행 50%] 저전력 모드 설계",
-      "source": "reports/A-2026-11-W4.md:10",
+      "source": "PRJ-A-weekly.xlsx#4주차!B11",
       "status": "진행",
       "percent": 50,
       "status_from": "tag",
@@ -323,7 +323,7 @@
     {
       "section": "plan",
       "raw": "통신 규격 설계 완료",
-      "source": "reports/A-2026-11-W4.md:13",
+      "source": "PRJ-A-weekly.xlsx#4주차!B12",
       "title": "통신 규격 설계 완료",
       "note": "",
       "project": "PRJ-A",
@@ -332,7 +332,7 @@
     {
       "section": "plan",
       "raw": "저전력 모드 설계 완료",
-      "source": "reports/A-2026-11-W4.md:14",
+      "source": "PRJ-A-weekly.xlsx#4주차!B13",
       "title": "저전력 모드 설계 완료",
       "note": "",
       "project": "PRJ-A",
@@ -341,7 +341,7 @@
     {
       "section": "plan",
       "raw": "통합 시험 계획서 작성",
-      "source": "reports/A-2026-11-W4.md:15",
+      "source": "PRJ-A-weekly.xlsx#4주차!B14",
       "title": "통합 시험 계획서 작성",
       "note": "",
       "project": "PRJ-A",
@@ -350,7 +350,7 @@
     {
       "section": "issue",
       "raw": "통신 모듈 부품 입고 완료 (해결)",
-      "source": "reports/A-2026-11-W4.md:18",
+      "source": "PRJ-A-weekly.xlsx#4주차!B15",
       "title": "통신 모듈 부품 입고 완료 (해결)",
       "note": "",
       "project": "PRJ-A",
@@ -359,7 +359,7 @@
     {
       "section": "result",
       "raw": "[완료] DB 스키마 설계",
-      "source": "reports/B-2026-11-W1.md:8",
+      "source": "PRJ-B-weekly.xlsx#1주차!A10",
       "status": "완료",
       "percent": null,
       "status_from": "tag",
@@ -371,7 +371,7 @@
     {
       "section": "result",
       "raw": "[진행 40%] 데이터 수집 배치 개발",
-      "source": "reports/B-2026-11-W1.md:9",
+      "source": "PRJ-B-weekly.xlsx#1주차!A11",
       "status": "진행",
       "percent": 40,
       "status_from": "tag",
@@ -383,7 +383,7 @@
     {
       "section": "plan",
       "raw": "데이터 수집 배치 개발",
-      "source": "reports/B-2026-11-W1.md:12",
+      "source": "PRJ-B-weekly.xlsx#1주차!A14",
       "title": "데이터 수집 배치 개발",
       "note": "",
       "project": "PRJ-B",
@@ -392,7 +392,7 @@
     {
       "section": "plan",
       "raw": "조회 화면 개발 착수",
-      "source": "reports/B-2026-11-W1.md:13",
+      "source": "PRJ-B-weekly.xlsx#1주차!A15",
       "title": "조회 화면 개발 착수",
       "note": "",
       "project": "PRJ-B",
@@ -401,7 +401,7 @@
     {
       "section": "result",
       "raw": "[진행 70%] 데이터 수집 배치 개발",
-      "source": "reports/B-2026-11-W2.md:8",
+      "source": "PRJ-B-weekly.xlsx#2주차!A10",
       "status": "진행",
       "percent": 70,
       "status_from": "tag",
@@ -413,7 +413,7 @@
     {
       "section": "result",
       "raw": "[진행 20%] 조회 화면 개발",
-      "source": "reports/B-2026-11-W2.md:9",
+      "source": "PRJ-B-weekly.xlsx#2주차!A11",
       "status": "진행",
       "percent": 20,
       "status_from": "tag",
@@ -425,7 +425,7 @@
     {
       "section": "plan",
       "raw": "데이터 수집 배치 완료",
-      "source": "reports/B-2026-11-W2.md:12",
+      "source": "PRJ-B-weekly.xlsx#2주차!A14",
       "title": "데이터 수집 배치 완료",
       "note": "",
       "project": "PRJ-B",
@@ -434,7 +434,7 @@
     {
       "section": "plan",
       "raw": "조회 화면 개발",
-      "source": "reports/B-2026-11-W2.md:13",
+      "source": "PRJ-B-weekly.xlsx#2주차!A15",
       "title": "조회 화면 개발",
       "note": "",
       "project": "PRJ-B",
@@ -443,7 +443,7 @@
     {
       "section": "plan",
       "raw": "엑셀 다운로드 기능 개발",
-      "source": "reports/B-2026-11-W2.md:14",
+      "source": "PRJ-B-weekly.xlsx#2주차!A16",
       "title": "엑셀 다운로드 기능 개발",
       "note": "",
       "project": "PRJ-B",
@@ -452,7 +452,7 @@
     {
       "section": "issue",
       "raw": "현업 요청으로 조회 조건 추가 검토 중",
-      "source": "reports/B-2026-11-W2.md:17",
+      "source": "PRJ-B-weekly.xlsx#2주차!A19",
       "title": "현업 요청으로 조회 조건 추가 검토 중",
       "note": "",
       "project": "PRJ-B",
@@ -461,7 +461,7 @@
     {
       "section": "result",
       "raw": "[진행 50%] 조회 화면 및 엑셀 다운로드 개발",
-      "source": "reports/B-2026-11-W3.md:8",
+      "source": "PRJ-B-weekly.xlsx#3주차!A10",
       "status": "진행",
       "percent": 50,
       "status_from": "tag",
@@ -473,7 +473,7 @@
     {
       "section": "plan",
       "raw": "데이터 수집 배치 완료",
-      "source": "reports/B-2026-11-W3.md:11",
+      "source": "PRJ-B-weekly.xlsx#3주차!A13",
       "title": "데이터 수집 배치 완료",
       "note": "",
       "project": "PRJ-B",
@@ -482,7 +482,7 @@
     {
       "section": "plan",
       "raw": "조회 화면 및 엑셀 다운로드 개발",
-      "source": "reports/B-2026-11-W3.md:12",
+      "source": "PRJ-B-weekly.xlsx#3주차!A14",
       "title": "조회 화면 및 엑셀 다운로드 개발",
       "note": "",
       "project": "PRJ-B",
@@ -491,7 +491,7 @@
     {
       "section": "issue",
       "raw": "조회 조건 추가 요청 반영 확정 (일정 1주 추가 필요)",
-      "source": "reports/B-2026-11-W3.md:15",
+      "source": "PRJ-B-weekly.xlsx#3주차!A17",
       "title": "조회 조건 추가 요청 반영 확정 (일정 1주 추가 필요)",
       "note": "",
       "project": "PRJ-B",
@@ -500,7 +500,7 @@
     {
       "section": "result",
       "raw": "[완료] 데이터 수집 배치 개발",
-      "source": "reports/B-2026-11-W4.md:8",
+      "source": "PRJ-B-weekly.xlsx#4주차!A10",
       "status": "완료",
       "percent": null,
       "status_from": "tag",
@@ -512,7 +512,7 @@
     {
       "section": "result",
       "raw": "[진행 80%] 조회 화면 및 엑셀 다운로드 개발",
-      "source": "reports/B-2026-11-W4.md:9",
+      "source": "PRJ-B-weekly.xlsx#4주차!A11",
       "status": "진행",
       "percent": 80,
       "status_from": "tag",
@@ -524,7 +524,7 @@
     {
       "section": "plan",
       "raw": "조회 화면 및 엑셀 다운로드 개발 완료",
-      "source": "reports/B-2026-11-W4.md:12",
+      "source": "PRJ-B-weekly.xlsx#4주차!A14",
       "title": "조회 화면 및 엑셀 다운로드 개발 완료",
       "note": "",
       "project": "PRJ-B",
@@ -533,7 +533,7 @@
     {
       "section": "plan",
       "raw": "사용자 권한 관리 기능 개발",
-      "source": "reports/B-2026-11-W4.md:13",
+      "source": "PRJ-B-weekly.xlsx#4주차!A15",
       "title": "사용자 권한 관리 기능 개발",
       "note": "",
       "project": "PRJ-B",
@@ -542,7 +542,7 @@
     {
       "section": "result",
       "raw": "[진행 30%] 비행 로그 뷰어 개발",
-      "source": "reports/C-2026-11-W1.md:8",
+      "source": "PRJ-C-weekly.xlsx#1주차!B8:1",
       "status": "진행",
       "percent": 30,
       "status_from": "tag",
@@ -554,7 +554,7 @@
     {
       "section": "plan",
       "raw": "비행 로그 뷰어 개발",
-      "source": "reports/C-2026-11-W1.md:11",
+      "source": "PRJ-C-weekly.xlsx#1주차!B9:1",
       "title": "비행 로그 뷰어 개발",
       "note": "",
       "project": "PRJ-C",
@@ -563,7 +563,7 @@
     {
       "section": "plan",
       "raw": "자세 제어 파라미터 튜닝",
-      "source": "reports/C-2026-11-W1.md:12",
+      "source": "PRJ-C-weekly.xlsx#1주차!B9:2",
       "title": "자세 제어 파라미터 튜닝",
       "note": "",
       "project": "PRJ-C",
@@ -572,7 +572,7 @@
     {
       "section": "result",
       "raw": "[진행 60%] 비행 로그 뷰어 개발",
-      "source": "reports/C-2026-11-W2.md:8",
+      "source": "PRJ-C-weekly.xlsx#2주차!B8:1",
       "status": "진행",
       "percent": 60,
       "status_from": "tag",
@@ -584,7 +584,7 @@
     {
       "section": "result",
       "raw": "[진행 40%] PID 게인 튜닝",
-      "source": "reports/C-2026-11-W2.md:9",
+      "source": "PRJ-C-weekly.xlsx#2주차!B8:2",
       "status": "진행",
       "percent": 40,
       "status_from": "tag",
@@ -596,7 +596,7 @@
     {
       "section": "result",
       "raw": "시뮬레이터 연동 검토 시작함",
-      "source": "reports/C-2026-11-W2.md:10",
+      "source": "PRJ-C-weekly.xlsx#2주차!B8:3",
       "status": "확인 필요",
       "percent": null,
       "status_from": "none",
@@ -608,7 +608,7 @@
     {
       "section": "plan",
       "raw": "비행 로그 뷰어 개발",
-      "source": "reports/C-2026-11-W2.md:13",
+      "source": "PRJ-C-weekly.xlsx#2주차!B9:1",
       "title": "비행 로그 뷰어 개발",
       "note": "",
       "project": "PRJ-C",
@@ -617,7 +617,7 @@
     {
       "section": "plan",
       "raw": "PID 게인 튜닝 마무리",
-      "source": "reports/C-2026-11-W2.md:14",
+      "source": "PRJ-C-weekly.xlsx#2주차!B9:2",
       "title": "PID 게인 튜닝 마무리",
       "note": "",
       "project": "PRJ-C",
@@ -626,7 +626,7 @@
     {
       "section": "plan",
       "raw": "시뮬레이터 연동",
-      "source": "reports/C-2026-11-W2.md:15",
+      "source": "PRJ-C-weekly.xlsx#2주차!B9:3",
       "title": "시뮬레이터 연동",
       "note": "",
       "project": "PRJ-C",
@@ -635,7 +635,7 @@
     {
       "section": "issue",
       "raw": "비행 시험장 예약 불가 (11/12) — 실내 시험으로 대체",
-      "source": "reports/C-2026-11-W2.md:18",
+      "source": "PRJ-C-weekly.xlsx#2주차!B10:1",
       "title": "비행 시험장 예약 불가 (11/12)",
       "note": "실내 시험으로 대체",
       "project": "PRJ-C",
@@ -644,7 +644,7 @@
     {
       "section": "result",
       "raw": "[진행 60%] 비행 로그 뷰어 개발",
-      "source": "reports/C-2026-11-W3.md:8",
+      "source": "PRJ-C-weekly.xlsx#3주차!B8:1",
       "status": "진행",
       "percent": 60,
       "status_from": "tag",
@@ -656,7 +656,7 @@
     {
       "section": "result",
       "raw": "[완료] PID 게인 튜닝",
-      "source": "reports/C-2026-11-W3.md:9",
+      "source": "PRJ-C-weekly.xlsx#3주차!B8:2",
       "status": "완료",
       "percent": null,
       "status_from": "tag",
@@ -668,7 +668,7 @@
     {
       "section": "result",
       "raw": "[진행 20%] 시뮬레이터 연동",
-      "source": "reports/C-2026-11-W3.md:10",
+      "source": "PRJ-C-weekly.xlsx#3주차!B8:3",
       "status": "진행",
       "percent": 20,
       "status_from": "tag",
@@ -680,7 +680,7 @@
     {
       "section": "plan",
       "raw": "비행 로그 뷰어 개발",
-      "source": "reports/C-2026-11-W3.md:13",
+      "source": "PRJ-C-weekly.xlsx#3주차!B9:1",
       "title": "비행 로그 뷰어 개발",
       "note": "",
       "project": "PRJ-C",
@@ -689,7 +689,7 @@
     {
       "section": "plan",
       "raw": "시뮬레이터 연동",
-      "source": "reports/C-2026-11-W3.md:14",
+      "source": "PRJ-C-weekly.xlsx#3주차!B9:2",
       "title": "시뮬레이터 연동",
       "note": "",
       "project": "PRJ-C",
@@ -698,7 +698,7 @@
     {
       "section": "plan",
       "raw": "사용자 매뉴얼 작성",
-      "source": "reports/C-2026-11-W3.md:15",
+      "source": "PRJ-C-weekly.xlsx#3주차!B9:3",
       "title": "사용자 매뉴얼 작성",
       "note": "",
       "project": "PRJ-C",
@@ -707,7 +707,7 @@
     {
       "section": "result",
       "raw": "[지연] 비행 로그 뷰어 개발 — 로그 포맷 변경 요청으로 재작업",
-      "source": "reports/C-2026-11-W4.md:8",
+      "source": "PRJ-C-weekly.xlsx#4주차!B8:1",
       "status": "지연",
       "percent": null,
       "status_from": "tag",
@@ -719,7 +719,7 @@
     {
       "section": "result",
       "raw": "[진행 40%] 시뮬레이터 연동",
-      "source": "reports/C-2026-11-W4.md:9",
+      "source": "PRJ-C-weekly.xlsx#4주차!B8:2",
       "status": "진행",
       "percent": 40,
       "status_from": "tag",
@@ -731,7 +731,7 @@
     {
       "section": "result",
       "raw": "[완료] 사용 설명서 초안 작성",
-      "source": "reports/C-2026-11-W4.md:10",
+      "source": "PRJ-C-weekly.xlsx#4주차!B8:3",
       "status": "완료",
       "percent": null,
       "status_from": "tag",
@@ -743,7 +743,7 @@
     {
       "section": "plan",
       "raw": "비행 로그 뷰어 개발",
-      "source": "reports/C-2026-11-W4.md:13",
+      "source": "PRJ-C-weekly.xlsx#4주차!B9:1",
       "title": "비행 로그 뷰어 개발",
       "note": "",
       "project": "PRJ-C",
@@ -752,7 +752,7 @@
     {
       "section": "plan",
       "raw": "시뮬레이터 연동",
-      "source": "reports/C-2026-11-W4.md:14",
+      "source": "PRJ-C-weekly.xlsx#4주차!B9:2",
       "title": "시뮬레이터 연동",
       "note": "",
       "project": "PRJ-C",
@@ -761,7 +761,7 @@
     {
       "section": "issue",
       "raw": "로그 포맷 변경 요청 접수 (교육팀)",
-      "source": "reports/C-2026-11-W4.md:17",
+      "source": "PRJ-C-weekly.xlsx#4주차!B10:1",
       "title": "로그 포맷 변경 요청 접수 (교육팀)",
       "note": "",
       "project": "PRJ-C",

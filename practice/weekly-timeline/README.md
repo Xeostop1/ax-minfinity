@@ -9,13 +9,14 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `reports/` | 가상 주간보고 12건 (과제 3개 × 2026년 11월 4주). 실제 회사·인물 정보 없음 |
+| `reports/` | 가상 주간보고 엑셀 3개 (과제별 파일 × 주차별 시트 4개, 2026년 11월). 과제마다 양식이 다름. 실제 회사·인물 정보 없음 |
+| `converted/` | 0단계 완성본: 엑셀을 표준 Markdown으로 바꾼 결과 12건 (항목마다 엑셀 원본 위치) |
 | `prompts.md` | **수강생 워크북** — 단계별 요청문, 완료 기준, 막힐 때 복사할 파일 |
 | `instructor-notes.md` | **강사 노트** — 일부러 넣은 함정과 정답, 기대 결과, 시간 밀릴 때 대응 |
 | `answers/step1-requirements.md` | 1단계 완성본 (요구사항) |
 | `config/task_map.json` | 1단계 완성본 (업무 목록·별칭, 사람 승인본) |
-| `pipeline/` | 2·3단계 완성본 (추출 → 연결 → 대시보드 → 검증) |
-| `tests/` | 기대 결과 시험 11개 |
+| `pipeline/` | 2·3단계 완성본 (엑셀 변환 → 추출 → 연결 → 대시보드 → 검증) |
+| `tests/` | 기대 결과 시험 12개 |
 | `output/` | 완성본 실행 결과 (`dashboard.html`, `verification.md` 등) |
 
 ## 수업에서 쓰는 방법 (1일차 실습 1, 80분)
@@ -25,12 +26,29 @@ AI-DLC `express` 범위로 진행한다. 수강생 폴더에는 `reports/`만 �
 | AI-DLC 단계 | 시간 | 사람이 하는 일 | 막히면 줄 완성본 |
 | --- | --- | --- | --- |
 | 시작 (폴더·`aidlc config`) | 5분 | 연결 확인 | — |
-| 요구사항 분석 | 25분 | 질문에 답하고 승인 | `answers/step1-requirements.md`, `config/task_map.json` |
-| 코드 생성 | 30분 | 코드 계획 읽기 | `pipeline/` |
+| 요구사항 분석 | 20분 | 질문에 답하고 승인 | `answers/step1-requirements.md`, `config/task_map.json` |
+| 코드 생성 (엑셀 변환 포함) | 35분 | 코드 계획 읽기, 변환된 Markdown 확인 | `converted/`, `pipeline/` |
 | 빌드·테스트 | 15분 | 대시보드에서 함정 찾고 승인 | `output/` |
 | 돌아보기 | 5분 | 단계별 기록 확인 | — |
 
+## 엑셀 양식 3가지
+
+| 파일 | 양식 |
+| --- | --- |
+| `PRJ-A-weekly.xlsx` | 표 형식: 구분 · 업무 내용 · 상태 · 진행률(%) · 비고 |
+| `PRJ-B-weekly.xlsx` | 구역 블록 형식: `■ 금주 실적` 아래 추진내용 · 진척(`완료`, `70%`) · 비고. 기본 정보 이름도 다름(사업명, 과제번호, 보고기간) |
+| `PRJ-C-weekly.xlsx` | 구역마다 한 칸에 여러 줄로 서술 (`[진행 30%] ...`) |
+
+모든 시트 2행에 "교육용 가상 자료" 안내가 있다.
+
 ## 실행
+
+엑셀을 읽으려면 openpyxl이 필요하다.
+
+```bash
+pip install openpyxl
+```
+
 
 ```bash
 python pipeline/run_all.py

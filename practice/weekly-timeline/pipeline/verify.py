@@ -1,39 +1,61 @@
-"""3단계: 결과를 원문과 대조해 검증 보고서 생성(output/verification.md).
+"""3단계: 결과를 엑셀 원본과 대조해 검증 보고서 생성(output/verification.md).
 
+변환·추출 코드와 별개로 엑셀을 다시 읽어, 항목이 빠졌는지 확인함.
 사람이 확인해야 할 것을 모아 보여줌. 추출 누락·미연결 항목이 있으면 종료 코드 1.
 """
+import re
 import sys
 
+from openpyxl import load_workbook
+
+import convert
 from common import OUTPUT, REPORTS, load_json
 
+REF_RE = re.compile(r"^(.+)#(.+)!([A-Z]+)(\d+)(?::(\d+))?$")
 
-def raw_bullets(path):
-    """원문에서 본문(첫 ## 이후) 글머리표 줄 번호 수집. '없음'은 제외."""
-    nos, in_body = [], False
-    for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-        if line.startswith("## "):
-            in_body = True
-        elif in_body and line.startswith("- ") and line[2:].strip() != "없음":
-            nos.append(no)
-    return nos
+
+def source_units():
+    """엑셀에서 항목이 있어야 할 자리 모으기. 한 행 = 항목 하나, 여러 줄 칸은 줄마다 하나."""
+    units = {}
+    for path in sorted(REPORTS.glob("*.xlsx")):
+        for ws in load_workbook(path).worksheets:
+            for row in ws.iter_rows(min_row=convert.TABLE_START):
+                cells = [(c.coordinate, convert.text(c.value)) for c in row if convert.text(c.value)]
+                multi = [(coord, v) for coord, v in cells if "\n" in v]
+                if multi:
+                    for coord, v in multi:
+                        for i, line in enumerate(v.splitlines(), start=1):
+                            line = line.strip()
+                            if line and line != "없음" and not convert.is_label(line):
+                                units[(path.name, ws.title, row[0].row, i)] = f"{path.name}#{ws.title}!{coord}:{i} — {line}"
+                    continue
+                real = [(coord, v) for coord, v in cells if v != "없음" and not convert.is_label(v)]
+                if real:
+                    coord, v = real[0]
+                    units[(path.name, ws.title, row[0].row)] = f"{path.name}#{ws.title}!{coord} — {v}"
+    return units
+
+
+def unit_of(source, units):
+    m = REF_RE.match(source)
+    if not m:
+        return None
+    file, sheet, _col, row, idx = m.groups()
+    key = (file, sheet, int(row))
+    if key in units or idx is None:
+        return key
+    return (file, sheet, int(row), int(idx))
 
 
 def main():
     items = load_json(OUTPUT / "items.json")
     timeline = load_json(OUTPUT / "timeline.json")
-    extracted = {it["source"] for it in items["items"]}
+    units = source_units()
+    extracted = {unit_of(it["source"], units) for it in items["items"]}
     out, fail = ["# 검증 보고서", ""], False
 
-    out += ["## 1. 추출 누락 (원문에는 있는데 결과에 없음)", ""]
-    missing = []
-    for path in sorted(REPORTS.glob("*.md")):
-        for no in raw_bullets(path):
-            src = f"reports/{path.name}:{no}"
-            if src not in extracted:
-                missing.append(src)
-    for r in items["reports"]:
-        for u in r["unknown_sections"]:
-            out.append(f"- 모르는 제목 '{u['heading']}' — {r['file']}:{u['line']}")
+    out += ["## 1. 추출 누락 (엑셀 원본에는 있는데 결과에 없음)", ""]
+    missing = [label for key, label in units.items() if key not in extracted]
     out += [f"- {m}" for m in missing] or ["- 없음"]
     fail |= bool(missing)
 

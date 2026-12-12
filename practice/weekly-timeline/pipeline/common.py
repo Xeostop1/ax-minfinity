@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORTS = ROOT / "reports"
+CONVERTED = ROOT / "converted"
 OUTPUT = ROOT / "output"
 TASK_MAP = ROOT / "config" / "task_map.json"
 
