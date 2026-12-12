@@ -17,7 +17,7 @@ AI-DLC (사람이 단계마다 승인)                   자동 반복 (사람 �
 
 ## 2. 시작 폴더 (5분)
 
-실습 1 시작 때 `aidlc-lab.zip`을 풀면서 `aidlc-lab/converter` 폴더(datasheets, harness, standard)와 git 저장소가 이미 준비되어 있다.
+실습 1 시작 때 `aidlc-lab.zip`을 풀면서 `aidlc-lab/converter` 폴더(datasheets, harness, standard)가 이미 준비되어 있다.
 
 Claude Code(데스크톱 앱이나 VS Code)에서 `aidlc-lab/converter` 폴더를 열고 아래를 붙여넣는다. 터미널은 쓰지 않는다.
 

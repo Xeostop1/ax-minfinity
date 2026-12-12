@@ -27,7 +27,6 @@ Claude Code에서 보낸다.
 
 ```text
 내려받은 aidlc-lab.zip 파일을 내 홈 폴더에 압축 해제해줘.
-그다음 aidlc-lab/weekly 폴더와 aidlc-lab/converter 폴더에서 각각 git init 하고 첫 커밋을 해줘.
 끝나면 aidlc-lab 폴더 구조를 보여줘.
 ```
 
