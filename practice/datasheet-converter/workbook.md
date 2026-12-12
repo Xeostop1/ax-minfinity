@@ -19,7 +19,7 @@ AI-DLC (사람이 단계마다 승인)                   자동 반복 (사람 �
 
 실습 1 시작 때 압축을 푼 `aidlc-lab.zip`에 `aidlc-lab/converter` 폴더(datasheets, harness, standard)가 이미 들어 있다.
 
-Claude Code(데스크톱 앱이나 VS Code)에서 **새 세션을 `aidlc-lab/converter` 폴더로 열고** 아래를 붙여넣는다. 실습 1 세션(weekly 폴더)에서 이어서 하지 않는다. 터미널은 쓰지 않는다.
+Claude Code(데스크톱 앱이나 VS Code)에서 **새 세션을 바탕화면의 `aidlc-lab/converter` 폴더로 열고** 아래를 붙여넣는다. 실습 1 세션(weekly 폴더)에서 이어서 하지 않는다. 터미널은 쓰지 않는다.
 
 ```text
 이 폴더에서 aidlc config --harness claude 명령을 실행해서 AI-DLC를 Claude용으로 설정해줘.

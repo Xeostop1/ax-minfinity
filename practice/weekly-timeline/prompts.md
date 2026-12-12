@@ -37,7 +37,7 @@ Claude Code에서 보낸다.
 >
 > 완성본(`aidlc-lab-solutions.zip`)은 막혔을 때 강사가 링크를 준다. 받으면 `aidlc-lab` 폴더 안에 압축을 푼다(`aidlc-lab/solutions/`). 처음부터 같이 두면 AI-DLC가 "이미 있는 결과물"로 보고 분석부터 시작해서 오래 걸린다.
 
-Claude Code(데스크톱 앱이나 VS Code)에서 **새 세션을 `aidlc-lab/weekly` 폴더로 열고** 아래를 붙여넣는다. 다른 폴더에서 연 세션에 붙여넣으면 설정이 엉뚱한 곳에 들어가 `/aidlc`가 동작하지 않는다. 터미널은 쓰지 않는다.
+Claude Code(데스크톱 앱이나 VS Code)에서 **새 세션을 바탕화면의 `aidlc-lab/weekly` 폴더로 열고** 아래를 붙여넣는다. 다른 폴더에서 연 세션에 붙여넣으면 설정이 엉뚱한 곳에 들어가 `/aidlc`가 동작하지 않는다. 터미널은 쓰지 않는다.
 
 ```text
 이 폴더에서 aidlc config --harness claude 명령을 실행해서 AI-DLC를 Claude용으로 설정해줘.
