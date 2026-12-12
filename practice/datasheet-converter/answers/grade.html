@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>표준 사양표 채점</title>
+<style>
+  body { margin:0; padding:28px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; background:#f6f7f9; color:#1d2330; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .muted { color:#677084; font-size:13px; }
+  #drop { margin:16px 0; border:2px dashed #b9c2d0; border-radius:12px; padding:22px; text-align:center; background:#fff; color:#677084; }
+  #drop.over { border-color:#2f6fd6; background:#f0f5ff; }
+  #score { font-size:40px; font-weight:700; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; background:#fff; border:1px solid #e3e6ec; border-radius:10px; }
+  th, td { border-bottom:1px solid #e3e6ec; padding:7px 10px; text-align:left; font-size:13px; }
+  th { background:#fafbfc; color:#677084; }
+  .ok { color:#1f8a5b; font-weight:600; } .bad { color:#d23f3f; font-weight:600; }
+</style>
+</head>
+<body>
+<h1>표준 사양표 채점 (실습 2 정답표)</h1>
+<div class="muted">자동 반복이 만든 <b>output/spec.json</b>을 아래에 끌어다 놓으세요. 이 PC 안에서만 비교합니다.</div>
+<div id="drop">output/spec.json을 여기에 끌어다 놓으세요<br><input type="file" id="file" accept=".json" aria-label="spec.json 선택"></div>
+<div id="result"></div>
+<script>
+const EXPECTED = {"documents": [{"file": "datasheets/A-imu.md", "vendor": "가상 A사", "model": "ALPHA-IMU 300", "fields": {"gyro_range": {"status": "ok", "value": 400.0, "unit": "°/s", "raw_value": "±400", "raw_unit": "dps", "source": "datasheets/A-imu.md:9", "basis": "typ", "note": ""}, "gyro_bias_instability": {"status": "ok", "value": 5.0, "unit": "°/h", "raw_value": "5", "raw_unit": "°/h", "source": "datasheets/A-imu.md:10", "basis": "typ", "note": ""}, "gyro_arw": {"status": "ok", "value": 0.3, "unit": "°/√h", "raw_value": "0.3", "raw_unit": "°/√h", "source": "datasheets/A-imu.md:11", "basis": "typ", "note": ""}, "gyro_scale_factor_error": {"status": "ok", "value": 500.0, "unit": "ppm", "raw_value": "0.05", "raw_unit": "%", "source": "datasheets/A-imu.md:12", "basis": "typ", "note": ""}, "accel_range": {"status": "ok", "value": 8.0, "unit": "g", "raw_value": "±8", "raw_unit": "g", "source": "datasheets/A-imu.md:18", "basis": "typ", "note": ""}, "accel_bias_instability": {"status": "ok", "value": 0.05, "unit": "mg", "raw_value": "0.05", "raw_unit": "mg", "source": "datasheets/A-imu.md:19", "basis": "typ", "note": ""}, "accel_vrw": {"status": "ok", "value": 0.06, "unit": "m/s/√h", "raw_value": "0.06", "raw_unit": "m/s/√h", "source": "datasheets/A-imu.md:20", "basis": "typ", "note": ""}, "output_rate": {"status": "ok", "value": 1000.0, "unit": "Hz", "raw_value": "1", "raw_unit": "kHz", "source": "datasheets/A-imu.md:26", "basis": "", "note": ""}, "temp_min": {"status": "ok", "value": -40.0, "unit": "°C", "raw_value": "-40", "raw_unit": "°C", "source": "datasheets/A-imu.md:27", "basis": "", "note": ""}, "temp_max": {"status": "ok", "value": 85.0, "unit": "°C", "raw_value": "+85", "raw_unit": "°C", "source": "datasheets/A-imu.md:27", "basis": "", "note": ""}, "supply_voltage": {"status": "ok", "value": 3.3, "unit": "V", "raw_value": "3.3", "raw_unit": "V", "source": "datasheets/A-imu.md:28", "basis": "", "note": ""}}}, {"file": "datasheets/B-imu.md", "vendor": "가상 B사", "model": "BS-6", "fields": {"gyro_range": {"status": "ok", "value": 450.0, "unit": "°/s", "raw_value": "±450", "raw_unit": "°/s", "source": "datasheets/B-imu.md:9", "basis": "", "note": ""}, "gyro_bias_instability": {"status": "ok", "value": 6.48, "unit": "°/h", "raw_value": "1.8×10⁻³", "raw_unit": "°/s", "source": "datasheets/B-imu.md:10", "basis": "1σ", "note": ""}, "gyro_arw": {"status": "ok", "value": 0.24, "unit": "°/√h", "raw_value": "0.004", "raw_unit": "°/s/√Hz", "source": "datasheets/B-imu.md:11", "basis": "", "note": ""}, "gyro_scale_factor_error": {"status": "ok", "value": 1000.0, "unit": "ppm", "raw_value": "0.1", "raw_unit": "%", "source": "datasheets/B-imu.md:12", "basis": "", "note": ""}, "accel_range": {"status": "ok", "value": 16.0, "unit": "g", "raw_value": "±16", "raw_unit": "g", "source": "datasheets/B-imu.md:18", "basis": "", "note": ""}, "accel_bias_instability": {"status": "ok", "value": 0.05, "unit": "mg", "raw_value": "50", "raw_unit": "µg", "source": "datasheets/B-imu.md:19", "basis": "1σ", "note": ""}, "accel_vrw": {"status": "ok", "value": 0.08, "unit": "m/s/√h", "raw_value": "0.08", "raw_unit": "m/s/√h", "source": "datasheets/B-imu.md:20", "basis": "", "note": ""}, "output_rate": {"status": "ok", "value": 400.0, "unit": "Hz", "raw_value": "400", "raw_unit": "Hz", "source": "datasheets/B-imu.md:26", "basis": "", "note": ""}, "temp_min": {"status": "ok", "value": -40.0, "unit": "°C", "raw_value": "-40", "raw_unit": "°C", "source": "datasheets/B-imu.md:27", "basis": "", "note": ""}, "temp_max": {"status": "ok", "value": 85.0, "unit": "°C", "raw_value": "85", "raw_unit": "°C", "source": "datasheets/B-imu.md:27", "basis": "", "note": ""}, "supply_voltage": {"status": "ok", "value": 5.0, "unit": "V", "raw_value": "5", "raw_unit": "V", "source": "datasheets/B-imu.md:28", "basis": "", "note": ""}}}, {"file": "datasheets/C-imu.md", "vendor": "가상 C사", "model": "GM-2", "fields": {"gyro_range": {"status": "ok", "value": 300.0, "unit": "°/s", "raw_value": "±300", "raw_unit": "degrees per second", "source": "datasheets/C-imu.md:11", "basis": "", "note": ""}, "gyro_bias_instability": {"status": "미기재", "value": null, "unit": "°/h", "raw_value": "", "raw_unit": "", "source": "", "basis": "", "note": "원문에는 zero-rate offset(바이어스 값)만 있음. 바이어스 안정도와 다른 항목이라 옮기지 않음"}, "gyro_arw": {"status": "ok", "value": 0.25, "unit": "°/√h", "raw_value": "0.25", "raw_unit": "°/√h", "source": "datasheets/C-imu.md:13", "basis": "", "note": ""}, "gyro_scale_factor_error": {"status": "ok", "value": 300.0, "unit": "ppm", "raw_value": "300", "raw_unit": "ppm", "source": "datasheets/C-imu.md:13", "basis": "max", "note": ""}, "accel_range": {"status": "ok", "value": 4.0, "unit": "g", "raw_value": "±4", "raw_unit": "g", "source": "datasheets/C-imu.md:17", "basis": "", "note": ""}, "accel_bias_instability": {"status": "미기재", "value": null, "unit": "mg", "raw_value": "", "raw_unit": "", "source": "", "basis": "", "note": "원문에 가속도계 바이어스 관련 내용이 없음"}, "accel_vrw": {"status": "ok", "value": 0.06096, "unit": "m/s/√h", "raw_value": "0.2", "raw_unit": "ft/s/√h", "source": "datasheets/C-imu.md:18", "basis": "", "note": ""}, "output_rate": {"status": "ok", "value": 200.0, "unit": "Hz", "raw_value": "200", "raw_unit": "samples per second", "source": "datasheets/C-imu.md:22", "basis": "", "note": ""}, "temp_min": {"status": "ok", "value": -40.0, "unit": "°C", "raw_value": "-40", "raw_unit": "°F", "source": "datasheets/C-imu.md:23", "basis": "", "note": ""}, "temp_max": {"status": "ok", "value": 85.0, "unit": "°C", "raw_value": "185", "raw_unit": "°F", "source": "datasheets/C-imu.md:23", "basis": "", "note": ""}, "supply_voltage": {"status": "ok", "value": 5.0, "unit": "V", "raw_value": "5", "raw_unit": "V", "source": "datasheets/C-imu.md:23", "basis": "", "note": ""}}}]};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function grade(result) {
+  const got = Object.fromEntries((result.documents || []).map(d => [d.file, d.fields || {}]));
+  let ok = 0, total = 0; const rows = [];
+  EXPECTED.documents.forEach(d => Object.entries(d.fields).forEach(([key, want]) => {
+    total++;
+    const have = (got[d.file] || {})[key] || {};
+    let same = have.status === want.status;
+    if (same && want.status === "ok") same = typeof have.value === "number" && Math.abs(have.value - want.value) <= Math.abs(want.value) * 0.01 + 1e-9;
+    if (same) ok++;
+    rows.push({ file: d.file, key, want, have, same });
+  }));
+  return { ok, total, rows };
+}
+function show(text) {
+  let result;
+  try { result = JSON.parse(text); } catch (e) { document.getElementById("result").innerHTML = `<p class="bad">JSON 파일을 읽을 수 없습니다: ${esc(e.message)}</p>`; return; }
+  const g = grade(result);
+  const fmt = x => x.status === "ok" ? `${x.value} ${x.unit ?? ""}` : (x.status ?? "없음");
+  document.getElementById("result").innerHTML = `<div id="score">정답 ${g.ok}/${g.total}</div>
+    <p class="muted">틀린 칸이 있다면 평가 AI는 왜 놓쳤을까요? 값은 1% 오차까지 맞은 것으로 봅니다.</p>
+    <table><thead><tr><th>문서</th><th>항목</th><th>정답</th><th>결과</th><th>판정</th></tr></thead><tbody>` +
+    g.rows.map(r => `<tr><td>${esc(r.file)}</td><td>${esc(r.key)}</td><td>${esc(fmt(r.want))}</td><td>${esc(fmt(r.have))}</td>
+      <td class="${r.same ? "ok" : "bad"}">${r.same ? "맞음" : "틀림"}</td></tr>`).join("") + "</tbody></table>";
+}
+const read = f => f && f.text().then(show);
+document.getElementById("file").addEventListener("change", e => read(e.target.files[0]));
+const drop = document.getElementById("drop");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); read(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>

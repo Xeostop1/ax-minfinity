@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사업과제 주간보고 타임라인</title>
+<!--
+  완성본: 주간보고 엑셀을 끌어다 놓으면 타임라인 대시보드가 나오는 HTML 파일 하나.
+  설치할 것 없음. 서버·외부 라이브러리 없음. 엑셀은 브라우저가 직접 읽는다(크롬·엣지 최신 버전).
+  단계: ① 엑셀 읽기 → ② 표준 형식으로 변환(원본 위치 기록) → ③ 업무 연결 → ④ 타임라인 → ⑤ 빠진 항목 검사
+-->
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#677084; --line:#e3e6ec;
+    --done:#1f8a5b; --doing:#2f6fd6; --late:#d23f3f; --miss:#d9822b; --check:#8a5cd1; --carry:#8c7a3e;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+         background:var(--bg); color:var(--ink); font-size:14px; }
+  header { padding:24px 28px 12px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--muted); }
+  #drop { margin:8px 28px 16px; border:2px dashed #b9c2d0; border-radius:12px; padding:22px; text-align:center; background:var(--card); color:var(--muted); }
+  #drop.over { border-color:var(--doing); background:#f0f5ff; }
+  #drop b { color:var(--ink); }
+  #drop input { margin-top:10px; }
+  .summary { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-width:110px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .stat.alert { border-color:var(--late); }
+  .stat.alert b { color:var(--late); }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; padding:6px 28px 14px; align-items:center; }
+  .toolbar button { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; }
+  .toolbar button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .toolbar label { margin-left:auto; color:var(--muted); display:flex; gap:6px; align-items:center; cursor:pointer; }
+  main { display:flex; gap:16px; padding:0 28px 20px; align-items:flex-start; }
+  .board { flex:1; overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  table { border-collapse:collapse; width:100%; min-width:760px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  thead th { position:sticky; top:0; background:#fafbfc; font-size:12px; color:var(--muted); font-weight:600; }
+  thead th small { display:block; font-weight:400; }
+  tr.project th { background:#eef1f6; font-size:14px; }
+  tr.project th .pid { color:var(--muted); font-weight:400; margin-right:6px; }
+  td.task { width:220px; }
+  td.task .tid { color:var(--muted); font-size:12px; }
+  .cell { width:100%; text-align:left; border:1px solid transparent; background:none; border-radius:8px; padding:6px 8px; cursor:pointer; font:inherit; color:inherit; }
+  .cell:hover, .cell:focus-visible { border-color:var(--line); background:#f8f9fb; outline:none; }
+  .cell.selected { border-color:var(--ink); }
+  .pill { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; color:#fff; }
+  .s-완료 { background:var(--done); } .s-진행 { background:var(--doing); } .s-지연 { background:var(--late); }
+  .s-누락 { background:#fff; color:var(--miss); border:1.5px dashed var(--miss); }
+  .s-확인 { background:var(--check); } .s-이월, .s-보류 { background:var(--carry); }
+  .bar { height:4px; background:#e9edf3; border-radius:4px; margin-top:6px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--doing); }
+  .flags { margin-top:4px; display:flex; gap:4px; flex-wrap:wrap; }
+  .flag { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 5px; }
+  .flag.warn { color:var(--miss); border-color:#f0c9a0; }
+  .plan { font-size:12px; color:var(--muted); min-width:150px; }
+  tr.issues td { background:#fffdf6; font-size:12px; color:#6b5a1e; }
+  tr.issues ul { margin:0; padding-left:16px; }
+  aside { width:320px; flex-shrink:0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; position:sticky; top:16px; }
+  aside h2 { font-size:15px; margin:0 0 4px; }
+  .muted { color:var(--muted); font-size:12px; }
+  .ev { border-left:3px solid var(--line); padding:6px 10px; margin:10px 0; background:#fafbfc; border-radius:0 6px 6px 0; }
+  .ev code { display:block; font-size:11px; color:var(--muted); margin-top:4px; word-break:break-all; }
+  section.panel { margin:0 28px 20px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  section.panel h2 { font-size:15px; margin:0 0 8px; }
+  section.panel.alert { border-color:var(--late); }
+  section.panel li { margin:4px 0; }
+  details pre { background:#fafbfc; border:1px solid var(--line); border-radius:8px; padding:10px; white-space:pre-wrap; font-size:12px; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; padding:0 28px 28px; color:var(--muted); font-size:12px; align-items:center; }
+  .hidden { display:none; }
+  @media (max-width: 1000px) { main { flex-direction:column; } aside { width:100%; position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>사업과제 주간보고 타임라인</h1>
+  <div class="sub" id="period">주간보고 엑셀 파일을 아래에 끌어다 놓으세요.</div>
+  <div class="summary" id="summary"></div>
+</header>
+<div id="drop">
+  <b>주간보고 엑셀 파일(.xlsx)을 여기에 끌어다 놓으세요</b><br>
+  여러 파일을 한 번에 넣을 수 있습니다. 파일은 이 PC 안에서만 읽고 어디에도 보내지 않습니다.<br>
+  <input type="file" id="files" accept=".xlsx" multiple aria-label="주간보고 엑셀 파일 선택">
+</div>
+<section class="panel hidden" id="check"></section>
+<div class="toolbar hidden" id="toolbar" role="group" aria-label="과제 선택"></div>
+<main class="hidden" id="main">
+  <div class="board"><table id="grid"></table></div>
+  <aside id="detail" aria-live="polite">
+    <h2>칸을 눌러 근거 보기</h2>
+    <p class="muted">각 상태가 어느 엑셀 파일·시트·셀에서 나왔는지 보여줍니다.</p>
+  </aside>
+</main>
+<section class="panel hidden" id="standard"></section>
+<div class="legend hidden" id="legend">
+  <span class="pill s-완료">완료</span><span class="pill s-진행">진행</span><span class="pill s-지연">지연</span>
+  <span class="pill s-이월">이월</span><span class="pill s-확인">확인 필요</span><span class="pill s-누락">누락 의심</span>
+  <span>· 누락 의심 = 지난주 계획에 있었는데 이번 주 보고에 없음</span>
+</div>
+<script>
+// =====================================================================
+// 설정: 사람이 확인해 확정한 업무 목록과 별칭 (표현이 바뀌어도 같은 업무로 잇기 위함)
+// 새 업무가 생기거나 '미연결 항목'이 나오면 여기를 고친다.
+const TASK_MAP = {
+  "PRJ-A": { name: "물류 추적 단말 펌웨어 개발", tasks: {
+    "A-01": { name: "요구사항 정의서 작성", aliases: ["요구사항 정의서"] },
+    "A-02": { name: "센서 데이터 수집 모듈 개발", aliases: ["센서 데이터 수집 모듈", "센서 수집 모듈"] },
+    "A-03": { name: "통신 규격 설계", aliases: ["통신 프로토콜 설계", "통신 규격"] },
+    "A-04": { name: "시험 환경 구축", aliases: ["시험 환경 구축"] },
+    "A-05": { name: "저전력 모드 설계", aliases: ["저전력 모드"] },
+    "A-06": { name: "통합 시험 계획서 작성", aliases: ["통합 시험 계획서"] } } },
+  "PRJ-B": { name: "품질 데이터 포털 구축", tasks: {
+    "B-01": { name: "DB 스키마 설계", aliases: ["DB 스키마"] },
+    "B-02": { name: "데이터 수집 배치 개발", aliases: ["데이터 수집 배치"] },
+    "B-03": { name: "조회 화면 개발", aliases: ["조회 화면"] },
+    "B-04": { name: "엑셀 다운로드 기능", aliases: ["엑셀 다운로드"] },
+    "B-05": { name: "사용자 권한 관리", aliases: ["권한 관리"] } } },
+  "PRJ-C": { name: "교육용 드론 제어 SW 개선", tasks: {
+    "C-01": { name: "비행 로그 뷰어 개발", aliases: ["비행 로그 뷰어"] },
+    "C-02": { name: "자세 제어 파라미터 튜닝", aliases: ["자세 제어 파라미터", "PID 게인 튜닝"] },
+    "C-03": { name: "사용자 매뉴얼 작성", aliases: ["사용자 매뉴얼", "사용 설명서"] },
+    "C-04": { name: "시뮬레이터 연동", aliases: ["시뮬레이터 연동"] } } },
+};
+// 양식마다 다른 이름 → 표준 이름
+const META_KEYS = { name: ["과제명", "사업명"], code: ["과제 코드", "과제번호"], week: ["주차", "보고기간"], author: ["작성", "작성자"] };
+const SECTION_ALIASES = {
+  result: ["금주 실적", "금주 진행 사항", "금주 진행", "이번 주 실적"],
+  plan: ["차주 계획", "다음 주 계획"],
+  issue: ["이슈·리스크", "이슈", "리스크"],
+};
+const HEADER_WORDS = new Set(["구분", "업무 내용", "상태", "진행률(%)", "비고", "추진내용", "진척"]);
+const SECTION_TITLES = { result: "금주 실적", plan: "차주 계획", issue: "이슈·리스크" };
+const TABLE_START = 8; // 1~7행은 제목·안내·기본 정보
+
+// =====================================================================
+// ① 엑셀 읽기: xlsx는 XML 파일 묶음(zip)이라 브라우저 기본 기능으로 읽을 수 있다.
+async function unzip(buf) {
+  const view = new DataView(buf), bytes = new Uint8Array(buf), files = {};
+  let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= 0; i--) if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("엑셀(xlsx) 파일이 아닙니다");
+  const count = view.getUint16(eocd + 10, true);
+  let p = view.getUint32(eocd + 16, true);
+  const dec = new TextDecoder();
+  for (let n = 0; n < count; n++) {
+    const method = view.getUint16(p + 10, true), size = view.getUint32(p + 20, true);
+    const nameLen = view.getUint16(p + 28, true), extraLen = view.getUint16(p + 30, true), commentLen = view.getUint16(p + 32, true);
+    const local = view.getUint32(p + 42, true);
+    const name = dec.decode(bytes.subarray(p + 46, p + 46 + nameLen));
+    const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+    const raw = bytes.subarray(start, start + size);
+    files[name] = method === 0 ? raw
+      : new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return files;
+}
+const xml = (files, name) => new DOMParser().parseFromString(new TextDecoder().decode(files[name]), "application/xml");
+const byTag = (node, tag) => Array.from(node.getElementsByTagNameNS("*", tag));
+const colNum = letters => [...letters].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+const colLetter = n => { let s = ""; while (n) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = (n - 1 - r) / 26; } return s; };
+
+async function readWorkbook(file) {
+  const files = await unzip(await file.arrayBuffer());
+  const shared = files["xl/sharedStrings.xml"]
+    ? byTag(xml(files, "xl/sharedStrings.xml"), "si").map(si => byTag(si, "t").map(t => t.textContent).join("")) : [];
+  const rels = {};
+  byTag(xml(files, "xl/_rels/workbook.xml.rels"), "Relationship").forEach(r => rels[r.getAttribute("Id")] = r.getAttribute("Target"));
+  return byTag(xml(files, "xl/workbook.xml"), "sheet").map(sh => {
+    let target = rels[sh.getAttribute("r:id") || sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id")].replace(/^\//, "");
+    if (!target.startsWith("xl/")) target = "xl/" + target;
+    const cells = new Map(); let maxRow = 0, maxCol = 0;
+    byTag(xml(files, target), "c").forEach(c => {
+      const [, letters, row] = c.getAttribute("r").match(/([A-Z]+)(\d+)/);
+      const t = c.getAttribute("t"), v = byTag(c, "v")[0];
+      let value;
+      if (t === "s") value = shared[+v.textContent];
+      else if (t === "inlineStr") value = byTag(c, "t").map(x => x.textContent).join("");
+      else if (v) value = v.textContent;
+      else return;
+      const r = +row, col = colNum(letters);
+      cells.set(`${r},${col}`, value); maxRow = Math.max(maxRow, r); maxCol = Math.max(maxCol, col);
+    });
+    return { file: file.name, title: sh.getAttribute("name"), cells, maxRow, maxCol,
+             value: (r, c) => (cells.get(`${r},${c}`) ?? "").trim() };
+  });
+}
+
+// =====================================================================
+// ② 표준 형식으로 변환: 양식 3가지(표 / ■구역 블록 / 한 칸 여러 줄)를 알아보고 같은 모양으로 바꾼다.
+function sectionOf(label) {
+  label = label.replace(/^■/, "").trim();
+  return Object.keys(SECTION_ALIASES).find(k => SECTION_ALIASES[k].includes(label)) || null;
+}
+const isLabel = s => sectionOf(s) !== null || HEADER_WORDS.has(s.trim());
+function tag(status, pct) {
+  const m = status.match(/^(\d{1,3})\s*%?$/);
+  if (m) return `[진행 ${m[1]}%] `;          // B 양식: 진척 칸에 '70%'만 적음
+  if (!status) return "";
+  return pct ? `[${status} ${pct}%] ` : `[${status}] `;
+}
+function* rows(ws) { for (let r = TABLE_START; r <= ws.maxRow; r++) yield [r, [1, 2, 3, 4, 5].map(c => ws.value(r, c))]; }
+function readTable(ws) {      // A 양식: 구분 | 업무 내용 | 상태 | 진행률(%) | 비고
+  const out = [];
+  for (const [r, [sec, title, status, pct, note]] of rows(ws)) {
+    const key = sectionOf(sec); if (!key || !title) continue;
+    out.push({ key, text: (key === "result" ? tag(status, pct) : "") + title + (note ? ` — ${note}` : ""), ref: `B${r}` });
+  }
+  return out;
+}
+function readBlocks(ws) {     // B 양식: '■ 금주 실적' 같은 구역 제목 아래 항목
+  const out = []; let key = null;
+  for (const [r, [a, b, c]] of rows(ws)) {
+    if (a.startsWith("■")) { key = sectionOf(a); continue; }
+    if (!a || HEADER_WORDS.has(a) || !key) continue;
+    out.push({ key, text: (key === "result" ? tag(b, "") : "") + a + (c ? ` — ${c}` : ""), ref: `A${r}` });
+  }
+  return out;
+}
+function readCells(ws) {      // C 양식: A열 구역 이름, B열 한 칸에 여러 줄
+  const out = [];
+  for (const [r, [a, b]] of rows(ws)) {
+    const key = sectionOf(a); if (!key) continue;
+    b.split(/\r?\n/).forEach((line, i) => { if (line.trim()) out.push({ key, text: line.trim(), ref: `B${r}:${i + 1}` }); });
+  }
+  return out;
+}
+function convert(ws) {
+  const first = ws.value(TABLE_START, 1);
+  const reader = first === "구분" ? readTable : first.startsWith("■") ? readBlocks : readCells;
+  const meta = {};
+  for (let r = 1; r < TABLE_START; r++)
+    for (const [k, names] of Object.entries(META_KEYS)) if (names.includes(ws.value(r, 1))) meta[k] = ws.value(r, 2);
+  const m = (meta.week || "").match(/(\d{4})-(\d{2}) (\d)주차/);
+  if (!meta.code || !m) return null;
+  const items = reader(ws).map(it => ({ ...it, source: `${ws.file}#${ws.title}!${it.ref}` }));
+  return { ...meta, weekId: `${m[1]}-${m[2]}-W${m[3]}`, weekLabel: meta.week, file: ws.file, sheet: ws.title, items };
+}
+function toMarkdown(rep) {
+  const lines = [`# 주간보고 — ${rep.name}`, "", `- 과제 코드: ${rep.code}`, `- 주차: ${rep.week}`, `- 작성: ${rep.author}`,
+                 `- 원본: ${rep.file} / ${rep.sheet} 시트`, ""];
+  for (const [k, title] of Object.entries(SECTION_TITLES)) {
+    lines.push(`## ${title}`);
+    rep.items.filter(i => i.key === k).forEach(i => lines.push(`- ${i.text} (원본 ${i.source})`));
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
+// =====================================================================
+// ③ 항목 뽑기와 업무 연결
+const TAG_RE = /^\[(완료|진행|지연|이월|보류)(?:\s*(\d{1,3})%)?\]\s*/;
+const KEYWORDS = [["완료", "완료"], ["넘김", "이월"], ["이월", "이월"], ["연기", "이월"], ["지연", "지연"]];
+const norm = s => s.toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+function parseItem(rep, it) {
+  const item = { project: rep.code, week: rep.weekId, section: it.key, raw: it.text, source: it.source };
+  let body = it.text;
+  if (it.key === "result") {
+    const m = it.text.match(TAG_RE);
+    if (m) { item.status = m[1]; item.percent = m[2] ? +m[2] : null; body = it.text.slice(m[0].length); }
+    else { const kw = KEYWORDS.find(([w]) => it.text.includes(w)); item.status = kw ? kw[1] : "확인 필요"; item.percent = null; }
+  }
+  item.title = body.split(" — ")[0].trim();
+  return item;
+}
+function linkTasks(item) {
+  const pmap = TASK_MAP[item.project]; if (!pmap) return [];
+  const t = norm(item.title);
+  return Object.entries(pmap.tasks).filter(([, task]) => task.aliases.some(a => t.includes(norm(a)))).map(([id]) => id);
+}
+
+// ④ 타임라인
+const SEVERITY = { "지연": 5, "누락 의심": 4, "확인 필요": 3, "이월": 2, "보류": 2, "진행": 1, "완료": 0 };
+function buildTimeline(reports) {
+  const items = [];
+  reports.forEach(rep => rep.items.forEach(it => {
+    const x = parseItem(rep, it);
+    if (x.section === "issue" && x.title === "없음") return;
+    x.tasks = x.section === "issue" ? [] : linkTasks(x);
+    items.push(x);
+  }));
+  const weeks = [...new Set(reports.map(r => r.weekId))].sort();
+  const weekLabel = Object.fromEntries(reports.map(r => [r.weekId, r.weekLabel]));
+  const unlinked = items.filter(x => x.section !== "issue" && !x.tasks.length);
+  const projects = Object.entries(TASK_MAP).filter(([pid]) => reports.some(r => r.code === pid)).map(([pid, pmap]) => {
+    const pItems = items.filter(x => x.project === pid);
+    const tasks = Object.entries(pmap.tasks).map(([tid, task]) => {
+      const cells = {}; let seen = false, prevPct = null;
+      weeks.forEach((wk, i) => {
+        const results = pItems.filter(x => x.week === wk && x.section === "result" && x.tasks.includes(tid));
+        const prevPlans = i > 0 ? pItems.filter(x => x.week === weeks[i - 1] && x.section === "plan" && x.tasks.includes(tid)) : [];
+        const planEv = prevPlans.map(p => ({ text: "(지난주 계획) " + p.raw, source: p.source }));
+        if (results.length) {
+          const worst = results.reduce((a, b) => (SEVERITY[b.status] ?? 3) > (SEVERITY[a.status] ?? 3) ? b : a);
+          const flags = [];
+          if (i > 0 && !seen && !prevPlans.length) flags.push("신규");
+          if (worst.status === "진행" && worst.percent != null && worst.percent === prevPct) flags.push("진척 없음");
+          if (results[0].tasks.length > 1) flags.push("병합 항목");
+          cells[wk] = { status: worst.status, percent: worst.percent, flags,
+                        evidence: results.map(r => ({ text: r.raw, source: r.source })).concat(planEv) };
+          seen = true; prevPct = worst.status === "진행" ? worst.percent : null;
+        } else if (prevPlans.length) {
+          cells[wk] = { status: "누락 의심", percent: null, flags: [], evidence: planEv }; prevPct = null;
+        }
+      });
+      const nextPlan = pItems.filter(x => x.week === weeks[weeks.length - 1] && x.section === "plan" && x.tasks.includes(tid));
+      return { id: tid, name: task.name, cells, nextPlan };
+    });
+    const issues = pItems.filter(x => x.section === "issue").map(x => ({ week: x.week, text: x.raw, source: x.source }));
+    return { id: pid, name: pmap.name, tasks, issues };
+  });
+  return { weeks: weeks.map(w => ({ id: w, label: weekLabel[w] })), projects, unlinked, items };
+}
+
+// ⑤ 빠진 항목 검사: 변환과 별개로 엑셀을 처음부터 다시 훑어, 항목이 있을 자리가 모두 결과에 들어왔는지 본다.
+function missingItems(sheets, items) {
+  const units = new Map();
+  sheets.forEach(ws => {
+    for (let r = TABLE_START; r <= ws.maxRow; r++) {
+      const cells = [];
+      for (let c = 1; c <= ws.maxCol; c++) { const v = ws.value(r, c); if (v) cells.push([`${colLetter(c)}${r}`, v]); }
+      const multi = cells.filter(([, v]) => v.includes("\n"));
+      if (multi.length) {
+        multi.forEach(([coord, v]) => v.split(/\r?\n/).forEach((line, i) => {
+          line = line.trim();
+          if (line && line !== "없음" && !isLabel(line)) units.set(`${ws.file}#${ws.title}#${r}#${i + 1}`, `${ws.file}#${ws.title}!${coord}:${i + 1} — ${line}`);
+        }));
+        continue;
+      }
+      const real = cells.filter(([, v]) => v !== "없음" && !isLabel(v));
+      if (real.length) units.set(`${ws.file}#${ws.title}#${r}`, `${ws.file}#${ws.title}!${real[0][0]} — ${real[0][1]}`);
+    }
+  });
+  const found = new Set();
+  items.forEach(x => {
+    const m = x.source.match(/^(.+)#(.+)![A-Z]+(\d+)(?::(\d+))?$/); if (!m) return;
+    const rowKey = `${m[1]}#${m[2]}#${m[3]}`;
+    found.add(units.has(rowKey) || !m[4] ? rowKey : `${rowKey}#${m[4]}`);
+  });
+  // '없음' 이슈처럼 결과에서 뺀 항목은 검사 대상이 아니므로, 결과에 없는 자리만 남긴다
+  return [...units].filter(([k]) => !found.has(k)).map(([, label]) => label);
+}
+
+// =====================================================================
+// 화면
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cls = s => "s-" + s.split(" ")[0];
+const WARN = new Set(["누락 의심", "확인 필요", "지연"]);
+const WARN_FLAGS = new Set(["진척 없음"]);
+let DATA = null, filter = "ALL", onlyWarn = false, selected = null;
+
+async function load(fileList) {
+  const files = [...fileList].filter(f => f.name.toLowerCase().endsWith(".xlsx"));
+  if (!files.length) return;
+  const sheets = (await Promise.all(files.map(readWorkbook))).flat();
+  const reports = sheets.map(convert).filter(Boolean);
+  DATA = buildTimeline(reports);
+  DATA.reports = reports;
+  DATA.missing = missingItems(sheets, DATA.items);
+  document.getElementById("period").textContent =
+    `${DATA.weeks[0].label} ~ ${DATA.weeks[DATA.weeks.length - 1].label} · 엑셀 ${files.length}개, 시트 ${sheets.length}개 · 원본 기준 자동 생성`;
+  ["toolbar", "main", "legend", "check", "standard"].forEach(id => document.getElementById(id).classList.remove("hidden"));
+  renderSummary(); renderCheck(); renderStandard(); render();
+}
+
+function renderSummary() {
+  const c = { "지연": 0, "누락 의심": 0, "확인 필요": 0, "진척 없음": 0 };
+  DATA.projects.forEach(p => p.tasks.forEach(t => Object.values(t.cells).forEach(x => {
+    if (x.status in c) c[x.status]++; x.flags.forEach(f => { if (f in c) c[f]++; });
+  })));
+  document.getElementById("summary").innerHTML =
+    `<div class="stat"><b>${DATA.projects.reduce((n, p) => n + p.tasks.length, 0)}</b><span>추적 중인 업무</span></div>` +
+    Object.entries(c).map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("") +
+    `<div class="stat ${DATA.unlinked.length ? "alert" : ""}"><b>${DATA.unlinked.length}</b><span>미연결 항목</span></div>` +
+    `<div class="stat ${DATA.missing.length ? "alert" : ""}"><b>${DATA.missing.length}</b><span>엑셀에서 빠진 항목</span></div>`;
+}
+function renderCheck() {
+  const el = document.getElementById("check");
+  const bad = DATA.missing.length || DATA.unlinked.length;
+  el.classList.toggle("alert", !!bad);
+  el.innerHTML = `<h2>${bad ? "⚠ 사람이 확인해야 할 것이 있습니다" : "✓ 엑셀의 모든 항목이 대시보드에 들어왔습니다"}</h2>` +
+    (DATA.missing.length ? `<p class="muted">엑셀 원본에는 있는데 대시보드에 없는 자리</p><ul>${DATA.missing.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : "") +
+    (DATA.unlinked.length ? `<p class="muted">업무 목록(TASK_MAP)에 연결되지 않은 항목</p><ul>${DATA.unlinked.map(u => `<li>${esc(u.raw)} <code>${esc(u.source)}</code></li>`).join("")}</ul>` : "") +
+    (!bad ? `<p class="muted">검사 방법: 변환과 별개로 엑셀을 처음부터 다시 훑어, 항목이 있어야 할 자리가 모두 결과에 있는지 확인했습니다.</p>` : "");
+}
+function renderStandard() {
+  document.getElementById("standard").innerHTML = `<h2>표준 형식으로 바꾼 결과 (시트 ${DATA.reports.length}개)</h2>
+    <p class="muted">양식이 다른 엑셀을 모두 같은 모양으로 바꾼 결과입니다. 항목마다 원본 위치가 붙어 있습니다.</p>` +
+    DATA.reports.slice().sort((a, b) => (a.code + a.weekId).localeCompare(b.code + b.weekId))
+      .map(r => `<details><summary>${esc(r.code)} ${esc(r.weekId)} — ${esc(r.file)} / ${esc(r.sheet)}</summary><pre>${esc(toMarkdown(r))}</pre></details>`).join("");
+}
+
+const tb = document.getElementById("toolbar");
+function renderToolbar() {
+  tb.innerHTML = [["ALL", "전체"], ...DATA.projects.map(p => [p.id, p.name])]
+    .map(([id, name]) => `<button data-p="${id}" aria-pressed="${filter === id}">${esc(name)}</button>`).join("") +
+    `<label><input type="checkbox" id="warn" ${onlyWarn ? "checked" : ""}> 확인할 것만 보기</label>`;
+}
+tb.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filter = b.dataset.p; render(); } });
+tb.addEventListener("change", e => { if (e.target.id === "warn") { onlyWarn = e.target.checked; render(); } });
+const needsCheck = t => Object.values(t.cells).some(x => WARN.has(x.status) || x.flags.some(f => WARN_FLAGS.has(f)));
+function cellHtml(t, w) {
+  const x = t.cells[w.id]; if (!x) return "<td></td>";
+  const key = `${t.id}|${w.id}`, pct = x.percent != null ? ` ${x.percent}%` : "";
+  const bar = x.status === "진행" && x.percent != null ? `<div class="bar"><i style="width:${x.percent}%"></i></div>` : "";
+  const flags = x.flags.length ? `<div class="flags">${x.flags.map(f => `<span class="flag ${WARN_FLAGS.has(f) ? "warn" : ""}">${esc(f)}</span>`).join("")}</div>` : "";
+  return `<td><button class="cell ${selected === key ? "selected" : ""}" data-key="${key}" aria-label="${esc(t.name)} ${esc(w.label)} ${esc(x.status)}">
+    <span class="pill ${cls(x.status)}">${esc(x.status)}${pct}</span>${bar}${flags}</button></td>`;
+}
+function render() {
+  renderToolbar();
+  let h = "<thead><tr><th>업무</th>" + DATA.weeks.map(w => {
+    const [, wk, range] = w.label.match(/(\d주차)\s*\((.*)\)/) || [null, w.label, ""];
+    return `<th>${esc(wk)}<small>${esc(range)}</small></th>`;
+  }).join("") + "<th>다음 주 계획</th></tr></thead><tbody>";
+  DATA.projects.filter(p => filter === "ALL" || p.id === filter).forEach(p => {
+    h += `<tr class="project"><th colspan="${DATA.weeks.length + 2}"><span class="pid">${esc(p.id)}</span>${esc(p.name)}</th></tr>`;
+    p.tasks.filter(t => !onlyWarn || needsCheck(t)).forEach(t => {
+      h += `<tr><td class="task"><div class="tid">${esc(t.id)}</div>${esc(t.name)}</td>` + DATA.weeks.map(w => cellHtml(t, w)).join("") +
+        `<td class="plan">${t.nextPlan.map(n => esc(n.raw)).join("<br>")}</td></tr>`;
+    });
+    if (!onlyWarn) h += `<tr class="issues"><td>이슈·리스크</td>` + DATA.weeks.map(w => {
+      const is = p.issues.filter(i => i.week === w.id);
+      return `<td>${is.length ? "<ul>" + is.map(i => `<li>${esc(i.text)}</li>`).join("") + "</ul>" : ""}</td>`;
+    }).join("") + "<td></td></tr>";
+  });
+  document.getElementById("grid").innerHTML = h + "</tbody>";
+}
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest(".cell"); if (!b) return;
+  selected = b.dataset.key;
+  const [tid, wid] = selected.split("|");
+  const p = DATA.projects.find(p => p.tasks.some(t => t.id === tid));
+  const t = p.tasks.find(t => t.id === tid), x = t.cells[wid], w = DATA.weeks.find(w => w.id === wid);
+  document.getElementById("detail").innerHTML =
+    `<h2>${esc(t.id)} ${esc(t.name)}</h2><div class="muted">${esc(p.name)} · ${esc(w.label)}</div>
+     <p><span class="pill ${cls(x.status)}">${esc(x.status)}${x.percent != null ? " " + x.percent + "%" : ""}</span>
+     ${x.flags.map(f => `<span class="flag">${esc(f)}</span>`).join(" ")}</p><div class="muted">원문 근거 (엑셀 파일#시트!셀)</div>` +
+    x.evidence.map(ev => `<div class="ev">${esc(ev.text)}<code>${esc(ev.source)}</code></div>`).join("");
+  render();
+});
+
+const drop = document.getElementById("drop");
+document.getElementById("files").addEventListener("change", e => load(e.target.files).catch(err => alert(err.message)));
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); load(e.dataTransfer.files).catch(err => alert(err.message)); });
+</script>
+</body>
+</html>

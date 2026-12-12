@@ -75,7 +75,7 @@ function cmdBox(slide, lines, x, y, w, opts = {}) {
   chip(slide, opts.label || "터미널 · 한 줄씩 실행", x, y, C.accent5, opts.labelW || 2.6);
   slide.addText(lines.map((t, i) => ({ text: t, options: { breakLine: i < lines.length - 1 } })), {
     x, y: y + 0.4, w, h: h - 0.4, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06,
-    fill: { color: C.text1 }, color: C.background1, fontFace: MONO, fontSize: 15, valign: "top", margin: 0.18,
+    fill: { color: C.text1 }, color: C.background1, fontFace: MONO, fontSize: opts.fontSize || 15, valign: "top", margin: 0.18,
     paraSpaceAfter: 6, isTextBox: true, objectName: id("cmd"),
   });
   return y + h;
@@ -190,14 +190,14 @@ s.addNotes("express는 AI-DLC에서 가장 가벼운 범위. 질문이 많아 �
 
 // 시작 전 확인
 s = slideContent("도입", "시작 전 확인");
-promptBox(s, "내 PC에 Python 3.9 이상과 AI-DLC(aidlc 명령)가 설치되어 있는지 확인해줘.\n없으면 내 운영체제에 맞는 설치 방법을 단계별로 알려주고, 설치 후 다시 확인해줘.", 0.6, 1.35, 12.1, 1.75);
+promptBox(s, "내 PC에 AI-DLC(aidlc 명령)와 Codex(codex 명령)가 설치되어 있는지 확인해줘.\n없으면 내 운영체제에 맞는 설치 방법을 단계별로 알려주고, 설치 후 다시 확인해줘.", 0.6, 1.35, 12.1, 1.75);
 s.addText("Claude Code에 붙여넣는다. 아래 두 줄은 Claude와 Codex가 터미널에서 동작하는지 확인한다.", { x: 0.6, y: 3.3, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4, margin: 0, isTextBox: true, objectName: "pre-note" });
 cmdBox(s, [
   "claude -p \"준비됐으면 '준비됨'이라고만 답해줘\"",
   "codex exec --skip-git-repo-check \"준비됐으면 '준비됨'이라고만 답해줘\"",
 ], 0.6, 3.85, 12.1);
-s.addText("둘 다 '준비됨'이 나오면 통과. Windows에서 python 명령이 없으면 py로 바꿔 실행한다.", { x: 0.6, y: 5.85, w: 12.1, h: 0.4, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "pre-note2" });
-s.addNotes("수업 전 단톡방 공지로 미리 하게 한다. 추가 Python 패키지는 필요 없다. AI-DLC 설치(출처 검증 서버 tuf-repo.github.com, tuf-repo-cdn.sigstore.dev)가 막히면 설치가 실패한다. Python이 끝내 설치되지 않으면 강사 화면을 보며 진행한다.");
+s.addText("둘 다 '준비됨'이 나오면 통과. 필요한 것은 Claude Code, Codex, AI-DLC 세 가지뿐이다.", { x: 0.6, y: 5.85, w: 12.1, h: 0.4, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "pre-note2" });
+s.addNotes("수업 전 단톡방 공지로 미리 하게 한다. Python은 필요 없다. AI-DLC 설치(출처 검증 서버 tuf-repo.github.com, tuf-repo-cdn.sigstore.dev)가 막히면 설치가 실패한다. 끝내 설치되지 않으면 강사 화면을 보며 진행한다.");
 
 // 실습 파일 받기
 s = slideContent("도입", "실습 파일 받기");
@@ -213,10 +213,10 @@ s.addText([
   { text: "└─ converter/     실습 2", options: { breakLine: true } },
   { text: "    ├─ datasheets/ 데이터시트 3종", options: { breakLine: true } },
   { text: "    ├─ standard/   표준 양식", options: { breakLine: true } },
-  { text: "    └─ harness/    자동 반복 도구" },
+  { text: "    └─ harness/    자동 반복 절차" },
 ], { x: 8.0, y: 1.4, w: 4.7, h: 3.2, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, fill: { color: C.background2 }, fontFace: MONO, fontSize: 13, color: C.text1, valign: "middle", margin: 0.2, isTextBox: true, objectName: "tree" });
 s.addText("모든 자료는 교육용 가상 자료입니다. 완성본(aidlc-lab-solutions.zip)은 막혔을 때와 정답 비교 때 링크를 드립니다. 받으면 aidlc-lab 폴더 안에 압축을 풉니다.", { x: 8.0, y: 4.8, w: 4.7, h: 1.4, fontSize: 13, color: C.accent4, margin: 0, valign: "top", isTextBox: true, objectName: "dl-note" });
-s.addNotes("완성본을 처음부터 같이 주면 AI-DLC가 '이미 있는 코드'로 보고 분석부터 시작해 오래 걸린다. 수강생용과 완성본을 꼭 나눠 배포한다.");
+s.addNotes("완성본을 처음부터 같이 주면 AI-DLC가 '이미 있는 결과물'로 보고 분석부터 시작해 오래 걸린다. 수강생용과 완성본을 꼭 나눠 배포한다.");
 
 // =====================================================================
 // 실습 1
@@ -226,7 +226,7 @@ s.addText("실습 1  주간보고 타임라인", { placeholder: "title" });
 s.addText("업무 자동화 · 80분 · AI 하나로 AI-DLC 순서 따라가기", { placeholder: "body" });
 
 s = slideContent("실습 1", "실습 1 목표: 양식이 다른 엑셀 → 타임라인 대시보드");
-flow(s, ["엑셀 3개\n(양식이 다 다름)", "표준 Markdown\n으로 변환", "업무 뽑기", "주차 연결", "대시보드"], 0.6, 1.4, 2.0, 0.53, { h: 1.0, size: 14, fills: [HEX.accent4, HEX.accent1, HEX.accent1, HEX.accent1, HEX.text2] });
+flow(s, ["엑셀 3개\n(양식이 다 다름)", "표준 형식\n으로 변환", "업무 뽑기", "주차 연결", "대시보드"], 0.6, 1.4, 2.0, 0.53, { h: 1.0, size: 14, fills: [HEX.accent4, HEX.accent1, HEX.accent1, HEX.accent1, HEX.text2] });
 card(s, "A과제", "표 형식\n상태와 진행률이 다른 칸", 0.6, 2.8, 3.85, 1.45, { size: 14 });
 card(s, "B과제", "■ 구역 블록 형식\n진척 칸에 '완료', '70%'", 4.73, 2.8, 3.85, 1.45, { size: 14 });
 card(s, "C과제", "칸 하나에 여러 줄로 서술", 8.85, 2.8, 3.85, 1.45, { size: 14 });
@@ -234,7 +234,7 @@ table(s, [
   ["단계", "시작", "요구사항 분석", "코드 생성", "빌드·테스트", "돌아보기"],
   ["시간", "5분", "20분", "35분", "15분", "5분"],
 ], 0.6, 4.55, 12.1, [1.6, 1.6, 2.4, 2.4, 2.4, 1.7], { fontSize: 15, rowH: 0.5, boldFirst: true });
-s.addText("대시보드 칸을 누르면 엑셀 원본 위치(파일 · 시트 · 셀)와 문장이 보이게 만든다.", { x: 0.6, y: 5.85, w: 12.1, h: 0.5, fontSize: 16, color: C.accent1, bold: true, margin: 0, isTextBox: true, objectName: "p1-goal" });
+s.addText("결과물은 HTML 파일 하나. 엑셀을 끌어다 놓으면 대시보드가 나오고, 칸을 누르면 엑셀 원본 위치가 보인다.", { x: 0.6, y: 5.85, w: 12.1, h: 0.5, fontSize: 16, color: C.accent1, bold: true, margin: 0, isTextBox: true, objectName: "p1-goal" });
 s.addNotes("고객 문제 [1] '같은 문서, 다른 양식'을 실습 1에서 먼저 겪게 한다. 사람 눈에는 같은 주간보고지만 프로그램에는 전혀 다른 문서다.");
 
 // 1단계 시작
@@ -252,25 +252,26 @@ sos(s, "aidlc config나 /aidlc --doctor가 실패하면 강사 화면을 보며 
 s = slideContent("실습 1", "2단계  요구사항 분석 (20분)");
 promptBox(s,
   "/aidlc --scope express reports 폴더의 가상 주간보고 엑셀 3개(과제별 파일, 주차별 시트 4개)로 과제별 타임라인 대시보드를 만든다.\n" +
-  "먼저 엑셀을 시트별 표준 Markdown 파일로 바꾼다. 과제마다 엑셀 양식이 다르지만 결과 형식은 하나로 같게 하고, 항목마다 원본 위치(파일·시트·셀)를 남긴다.\n" +
+  "결과물은 dashboard.html 파일 하나다. 브라우저로 열고 엑셀 파일을 끌어다 놓으면 대시보드가 나온다. 서버나 추가 설치는 쓰지 않는다.\n" +
+  "먼저 엑셀을 표준 형식으로 바꾼다. 과제마다 엑셀 양식이 다르지만 결과 형식은 하나로 같게 하고, 항목마다 원본 위치(파일·시트·셀)를 남긴다. 바꾼 결과도 화면에서 볼 수 있게 한다.\n" +
   "매주 업무가 어떻게 이어지는지 추적한다. 표현이 바뀐 업무도 같은 업무로 잇는다.\n" +
   "지난주 계획에 있었는데 이번 주 실적에 없는 업무는 '누락 의심'으로 표시한다.\n" +
   "대시보드 칸을 누르면 원문 근거(엑셀 원본 위치와 문장)가 보인다.\n" +
-  "추가 설치 없이 Python 표준 라이브러리만 쓴다. 엑셀도 표준 라이브러리로 읽는다. 결과 화면은 HTML 파일 하나로 만들고, 서버는 쓰지 않는다.",
-  0.6, 1.3, 12.1, 4.6, { fontSize: 16 });
+  "엑셀에 있는데 대시보드에 안 들어간 항목이 있으면 화면 맨 위에 경고로 보여준다.",
+  0.6, 1.3, 12.1, 4.6, { fontSize: 15 });
 s.addText("AI-DLC가 질문을 하면 다음 장의 추천 답을 쓴다.", { x: 0.6, y: 6.15, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4, margin: 0, isTextBox: true, objectName: "p1-req-note" });
 s.addNotes("질문이 많아 20분을 넘기면 '나머지는 추천값으로 진행해줘'라고 답하게 한다.");
 
 s = slideContent("실습 1", "2단계  AI-DLC 질문에 답하기");
 table(s, [
   ["질문이 이런 내용이면", "이렇게 답한다"],
-  ["엑셀 양식이 서로 다름", "양식마다 읽는 방법을 따로 두고, 결과는 같은 Markdown 형식(금주 실적·차주 계획·이슈·리스크)으로 통일한다"],
+  ["엑셀 양식이 서로 다름", "양식마다 읽는 방법을 따로 두고, 결과는 같은 형식(금주 실적·차주 계획·이슈·리스크)으로 통일한다"],
   ["진척 칸의 '70%' 같은 값", "진행 70%로 본다"],
   ["추적할 항목", "과제, 업무, 상태(완료·진행·지연·이월), 진행률, 다음 주 계획, 이슈"],
-  ["같은 업무 판단", "업무 목록(별칭 포함)을 파일로 두고, 애매하면 '확인 필요'로 표시해 사람이 본다"],
+  ["같은 업무 판단", "업무 목록(별칭 포함)을 HTML 안에 두고, 애매하면 '확인 필요'로 표시해 사람이 본다"],
   ["상태 표시가 없는 문장", "\"넘김·연기\"는 이월, 판단이 안 되면 '확인 필요'"],
-  ["구조", "엑셀 변환 → 뽑기 → 주차 연결 → 화면, 네 단계로 나눈다"],
-  ["테스트", "최소로. 누락 의심이 제대로 잡히는지만"],
+  ["엑셀 읽는 방법", "외부 라이브러리 없이 브라우저 기능만으로 읽는다"],
+  ["테스트", "사람이 브라우저에서 확인할 체크리스트로 한다"],
 ], 0.6, 1.3, 12.1, [3.4, 8.7], { fontSize: 14, rowH: 0.52, boldFirst: true });
 s.addText([
   { text: "승인 전에 사람이 확인  ", options: { bold: true, color: C.accent3 } },
@@ -280,10 +281,10 @@ s.addText([
 // 3단계 코드 생성
 s = slideContent("실습 1", "3단계  코드 생성 (35분)");
 body(s, [
-  "승인하면 AI-DLC가 코드 계획을 쓰고 바로 만든다",
+  "승인하면 AI-DLC가 코드 계획을 쓰고 dashboard.html을 만든다",
   "기다리는 동안 코드 계획 파일을 읽어 본다",
-  { text: "엑셀 변환이 끝나면 바뀐 Markdown 파일을 하나 열어 본다", options: { bold: true } },
-  "양식이 달랐던 세 과제가 같은 모양이 되었나?",
+  { text: "만들어지면 브라우저로 열고 엑셀 3개를 끌어다 놓는다", options: { bold: true } },
+  "'표준 형식으로 바꾼 결과'를 펼쳐 세 과제가 같은 모양인가?",
   "항목마다 엑셀 원본 위치가 붙었나?",
 ], 0.6, 1.4, 6.0, 3.6, { fontSize: 17 });
 s.addText([
@@ -292,28 +293,28 @@ s.addText([
   { text: "- [진행 60%] 센서 데이터 수집 모듈 개발", options: { breakLine: true } },
   { text: "  (원본 PRJ-A-weekly.xlsx#1주차!B10)", options: { color: C.accent1 } },
 ], { x: 6.9, y: 1.4, w: 5.8, h: 2.3, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, fill: { color: C.background2 }, fontFace: MONO, fontSize: 13, color: C.text1, valign: "middle", margin: 0.2, paraSpaceAfter: 4, isTextBox: true, objectName: "conv-ex" });
-s.addText("엑셀 변환에서 막히면 완성본을 받아 aidlc-lab에 압축을 풀고 아래를 붙여넣는다.", { x: 0.6, y: 4.6, w: 12.1, h: 0.4, fontSize: 15, bold: true, color: C.accent3, margin: 0, isTextBox: true, objectName: "p1-sos-note" });
-promptBox(s, "aidlc-lab/solutions/weekly/converted 폴더를 지금 폴더에 복사해줘.\n엑셀 변환은 이 converted 폴더의 Markdown으로 대신하고, 다음 단계부터 이어서 만들어줘.", 0.6, 5.05, 12.1, 1.6, { label: "막혔을 때 프롬프트", labelW: 2.2, fontSize: 15 });
-s.addNotes("15:00까지 변환이 안 되면 converted로 넘어가게 한다. AI가 엑셀 읽기용 패키지 설치를 시도하면 '표준 라이브러리로만 읽어줘'라고 답하게 한다.");
+sos(s, "완성본을 받아 aidlc-lab 안에 압축을 풀고 aidlc-lab/solutions/weekly/dashboard.html을 브라우저로 열어 4단계 체크리스트를 진행한다.", 0.6, 5.2, 12.1, 0.9);
+s.addNotes("AI가 Python이나 엑셀 라이브러리 설치를 시도하면 '추가 설치 없이 HTML 파일 하나로, 브라우저 기능만으로 엑셀을 읽어줘'라고 답하게 한다. 15:20까지 대시보드가 안 나오면 완성본으로 넘어간다.");
 
 // 4단계 빌드·테스트
 s = slideContent("실습 1", "4단계  빌드·테스트 (15분)");
-s.addText("AI-DLC가 테스트를 돌리는 동안, 브라우저로 대시보드 HTML을 열고 직접 찾아본다.", { x: 0.6, y: 1.3, w: 12.1, h: 0.45, fontSize: 17, margin: 0, isTextBox: true, objectName: "p1-test-sub" });
+s.addText("브라우저에서 대시보드를 보며 직접 찾아본다.", { x: 0.6, y: 1.3, w: 12.1, h: 0.45, fontSize: 17, margin: 0, isTextBox: true, objectName: "p1-test-sub" });
 const checks = [
   "칸을 눌렀을 때 나온 원본 위치를 엑셀에서 열어 같은 문장인지",
   "표현이 바뀌었는데 같은 줄로 이어진 업무",
   "'누락 의심' 칸: 계획에 있었는데 다음 주에 말없이 사라진 업무",
   "진행률이 그대로인 업무",
   "B과제 4주차 실적이 제대로 들어왔는지 (4주차 시트의 구역 제목이 다르다)",
+  "화면 맨 위 경고: 엑셀에서 빠진 항목이 없는지",
 ];
 checks.forEach((t, i) => {
-  const y = 1.95 + i * 0.68;
+  const y = 1.9 + i * 0.6;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: y + 0.08, w: 0.38, h: 0.38, rectRadius: 0.05, fill: { color: C.background1 }, line: { color: C.accent1, width: 2 }, objectName: id("box") });
   s.addText(t, { x: 1.15, y, w: 11.5, h: 0.55, fontSize: 17, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: id("chk") });
 });
-s.addText("문제가 없으면 승인. 문제가 있으면 \"변경 요청\"으로 무엇이 틀렸는지 말한다.", { x: 0.6, y: 5.45, w: 12.1, h: 0.4, fontSize: 16, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "p1-approve2" });
-sos(s, "완성본의 solutions/weekly/output/dashboard.html을 브라우저로 열어 위 체크리스트를 진행한다.", 0.6, 6.0, 12.1, 0.65);
-s.addNotes("정답: 표현 변경(A-03 통신 규격, C-02, C-03), 누락 의심 B-02 3주차, 진척 없음 C-01 3주차, 신규 A-05·C-04, 병합 항목 B-03·B-04, 확인 필요 C-04 2주차, B 4주차 구역 제목 '■ 금주 진행 사항'.");
+s.addText("문제가 없으면 승인. 문제가 있으면 \"변경 요청\"으로 무엇이 틀렸는지 말한다.", { x: 0.6, y: 5.55, w: 12.1, h: 0.4, fontSize: 16, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "p1-approve2" });
+sos(s, "완성본의 solutions/weekly/dashboard.html을 브라우저로 열어 위 체크리스트를 진행한다.", 0.6, 6.05, 12.1, 0.6);
+s.addNotes("정답: 표현 변경(A-03 통신 규격, C-02, C-03), 누락 의심 B-02 3주차, 진척 없음 C-01 3주차, 신규 A-05·C-04, 병합 항목 B-03·B-04, 확인 필요 C-04 2주차, B 4주차 구역 제목 '■ 금주 진행 사항'. 완성본은 이 경우에도 빠진 항목 0이 나온다.");
 
 // 5단계 돌아보기
 s = slideContent("실습 1", "5단계  돌아보기 (5분)");
@@ -323,7 +324,7 @@ body(s, [
   "나중에 누가 봐도 왜 이렇게 만들었는지 추적할 수 있다",
 ], 0.6, 1.4, 12.1, 2.0, { fontSize: 18 });
 s.addText([
-  { text: "B과제 4주차를 놓쳤다면?", options: { breakLine: true, fontSize: 18, color: C.accent5 } },
+  { text: "B과제 4주차나 빠진 항목 경고를 놓쳤다면?", options: { breakLine: true, fontSize: 18, color: C.accent5 } },
   { text: "만든 AI는 자기 실수를 잘 못 찾는다", options: { fontSize: 32, bold: true, color: C.background1, breakLine: true } },
   { text: "→ 실습 2에서는 평가하는 AI를 따로 둔다", options: { fontSize: 18, color: C.accent2 } },
 ], { x: 0.6, y: 3.6, w: 12.1, h: 2.7, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, fill: { color: C.text2 }, valign: "middle", margin: 0.4, paraSpaceAfter: 8, isTextBox: true, objectName: "bridge" });
@@ -339,7 +340,7 @@ s = slideContent("실습 2", "왜 AI를 둘로 나누나");
 s.addText("자기가 만든 것을 자기가 평가하면 믿기 어렵다", { x: 0.6, y: 1.3, w: 12.1, h: 0.55, fontSize: 22, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "why-sub" });
 [["1", "따로 실행", "평가 AI는 작성 AI가 어떻게 생각했는지 모른다. 결과물과 원문만 받는다."],
  ["2", "고칠 권한 없음", "평가 AI는 지적만 한다. 고치는 건 작성 AI의 일이다."],
- ["3", "코드 검사와 같이", "숫자·위치처럼 코드로 확인할 수 있는 건 코드가 확인한다. AI가 AI를 믿기만 하는 구조를 피한다."],
+ ["3", "근거를 붙인다", "지적할 때는 원문 위치(파일:줄번호)를 꼭 붙인다. 근거 없는 지적은 하지 않는다."],
 ].forEach(([num, t, d], i) => {
   const x = 0.6 + i * 4.13;
   card(s, "", "", x, 2.2, 3.85, 3.6);
@@ -361,7 +362,7 @@ makeSteps.forEach((t, i) => {
   const y = 2.05 + i * 0.95;
   s.addText(t, { x: 1.4, y, w: 4.0, h: 0.7, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, fill: { color: C.accent1 }, color: C.background1, fontSize: 16, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id("mk") });
 });
-const loopSteps = [["작성 AI (Claude)", HEX.accent2], ["코드 검사", HEX.accent5], ["평가 AI (Codex)", HEX.accent2]];
+const loopSteps = [["작성 AI (Claude)", HEX.accent2], ["평가 AI (Codex)", HEX.accent2], ["지적 → 다시 작성", HEX.accent5]];
 loopSteps.forEach(([t, col], i) => {
   const y = 2.05 + i * 0.95;
   s.addText(t, { x: 7.75, y, w: 4.1, h: 0.7, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, fill: { color: col }, color: C.text1, fontSize: 16, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: id("lp") });
@@ -401,17 +402,18 @@ s.addText([
   { text: "/aidlc --doctor", options: { fontFace: MONO, color: C.accent1, bold: true, breakLine: true } },
   { text: "연결이 정상인지 확인한다" },
 ], { x: 8.2, y: 1.75, w: 4.5, h: 1.6, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, fill: { color: C.background2 }, fontSize: 16, color: C.text1, valign: "middle", margin: 0.2, paraSpaceAfter: 6, isTextBox: true, objectName: "doctor2" });
-card(s, "폴더 안에 있는 것", "datasheets/  가상 데이터시트 3종 (A사 영문 표, B사 국문 표, C사 영문 문장)\nstandard/schema.json  표준 사양표 양식 (11개 항목과 단위)\nharness/  자동 반복 도구. 수정하지 않는다", 0.6, 4.0, 12.1, 2.2, { size: 15 });
+card(s, "폴더 안에 있는 것", "datasheets/  가상 데이터시트 3종 (A사 영문 표, B사 국문 표, C사 영문 문장)\nstandard/schema.json  표준 사양표 양식 (11개 항목과 단위)\nharness/  자동 반복 절차(LOOP.md)와 task 폴더 형식(CONTRACT.md). 수정하지 않는다", 0.6, 4.0, 12.1, 2.2, { size: 15 });
 
 // 요구사항 분석
 s = slideContent("실습 2", "2단계  요구사항 분석 (20분)");
 promptBox(s,
-  "/aidlc --scope express harness/loop.py(수정 금지)를 이용해 datasheets 폴더의 가상 IMU 데이터시트 3종을\n" +
-  "standard/schema.json 표준 양식으로 바꾸는 task 폴더를 만든다. task 폴더 형식은 harness/CONTRACT.md를 따른다.\n" +
-  "작성 AI와 평가 AI가 사람 없이 최대 5회 자동 반복한다. 평가 AI는 고치지 않고 지적만 한다.\n" +
-  "코드 검사(task/checks.py)는 빠진 항목, 원문에 없는 값, 단위 변환 계산을 확인한다.\n" +
-  "원문에 없는 항목은 지어내지 않고 '미기재'로 둔다.",
-  0.6, 1.3, 12.1, 3.9, { fontSize: 16 });
+  "/aidlc --scope express harness/LOOP.md(수정 금지)로 자동 반복할 task 폴더를 만든다. task 폴더 형식은 harness/CONTRACT.md를 따른다.\n" +
+  "업무: datasheets 폴더의 가상 IMU 데이터시트 3종을 standard/schema.json 표준 양식으로 바꾼다.\n" +
+  "task 폴더에는 task.md, author.md(작성 AI 역할), reviewer.md(평가 AI 역할) 세 파일만 둔다. 코드는 만들지 않는다.\n" +
+  "작성 AI는 원문에 없는 값을 지어내지 않고 '미기재'로 둔다. 값마다 원문 근거(파일경로:줄번호)를 남긴다.\n" +
+  "평가 AI는 고치지 않고 지적만 한다. 빠진 항목, 근거 줄에 값이 실제로 있는지, 단위 변환 계산, 비슷하지만 다른 용어, 1σ·typ·max 같은 기준 누락을 본다.\n" +
+  "작성 AI 모델은 haiku, 평가 AI는 codex, 최대 회차는 5로 한다.",
+  0.6, 1.3, 12.1, 3.9, { fontSize: 15 });
 s.addText("AI-DLC가 질문을 하면 다음 장의 추천 답을 쓴다.", { x: 0.6, y: 5.45, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4, margin: 0, isTextBox: true, objectName: "p2-req-note" });
 
 s = slideContent("실습 2", "2단계  AI-DLC 질문에 답하기");
@@ -420,55 +422,53 @@ table(s, [
   ["표준 항목·단위", "standard/schema.json 그대로. 바꾸지 않는다"],
   ["단위 변환 규칙", "데이터시트에 나온 단위를 모두 표준 단위로 바꿀 수 있게 한다"],
   ["애매한 항목", "같은 뜻인지 확실하지 않으면 '확인 필요' + 이유"],
-  ["평가 AI 기준", "비슷하지만 다른 용어, 지어낸 값, 1σ·typ·max 같은 기준 누락을 본다"],
-  ["테스트", "checks.py가 틀린 값을 잡는지 확인하는 테스트만 최소로"],
+  ["코드나 테스트", "만들지 않는다. task 폴더는 글로만 만든다"],
+  ["그 밖의 질문", "추천값으로 진행해줘"],
 ], 0.6, 1.3, 12.1, [3.4, 8.7], { fontSize: 15, rowH: 0.6, boldFirst: true });
 s.addText([
   { text: "승인 전에 사람이 확인  ", options: { bold: true, color: C.accent3 } },
-  { text: "요구사항 문서에 '코드 검사로 못 잡는 실수'가 적혀 있는지 본다. 그게 평가 AI가 잡아야 할 것이다." },
+  { text: "요구사항 문서에 '평가 AI가 특히 볼 것'이 적혀 있는지 본다." },
 ], { x: 0.6, y: 5.3, w: 12.1, h: 0.8, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, fill: { color: C.background2 }, fontSize: 15, color: C.text1, valign: "middle", margin: 0.15, isTextBox: true, objectName: "p2-approve" });
 
 // 코드 생성·빌드·테스트
 s = slideContent("실습 2", "3·4단계  코드 생성 (15분) · 빌드·테스트 (15분)");
-card(s, "코드 생성", "AI-DLC가 task 폴더를 만든다\n\ntask.json  업무 설정\nauthor.md  작성 AI 역할\nreviewer.md  평가 AI 역할\nchecks.py  코드 검사", 0.6, 1.35, 5.9, 3.3, { size: 15 });
-card(s, "빌드·테스트", "AI-DLC가 테스트를 돌리고 결과를 보여준다\n\n통과하면 승인한다", 6.8, 1.35, 5.9, 3.3, { size: 15 });
-promptBox(s, "aidlc-lab/solutions/converter/task 폴더를 지금 폴더에 복사해줘.", 0.6, 4.9, 12.1, 1.2, { label: "막혔을 때 프롬프트 · 완성본 task로 넘어가기", labelW: 4.0, fontSize: 15 });
+card(s, "코드 생성", "AI-DLC가 task 폴더를 만든다 (코드 없이 글 3개)\n\ntask.md  업무 설정 (모델, 최대 회차)\nauthor.md  작성 AI 역할\nreviewer.md  평가 AI 역할", 0.6, 1.35, 5.9, 3.3, { size: 15 });
+card(s, "빌드·테스트", "CONTRACT.md 형식에 맞는지 확인하고 승인\n\n· task.md: haiku, codex, 최대 5회\n· author.md: 지어내지 않기, 근거 줄번호\n· reviewer.md: 지적만, 근거 붙이기", 6.8, 1.35, 5.9, 3.3, { size: 15 });
+promptBox(s, "aidlc-lab/solutions/converter/answers/task 폴더를 지금 폴더에 task라는 이름으로 복사해줘.", 0.6, 4.9, 12.1, 1.2, { label: "막혔을 때 프롬프트 · 완성본 task로 넘어가기", labelW: 4.0, fontSize: 15 });
 s.addText("완성본을 aidlc-lab 폴더 안에 압축 해제한 뒤 붙여넣는다. 그다음 자동 반복 단계로 넘어간다.", { x: 0.6, y: 6.2, w: 12.1, h: 0.4, fontSize: 14, color: C.accent4, margin: 0, isTextBox: true, objectName: "p2-sos" });
 
 // 자동 반복
 s = slideContent("실습 2", "5단계  자동 반복 돌리기 (15분)");
-s.addText("새 터미널을 열어 실행한다. 실행 중에는 아무것도 하지 않는다.", { x: 0.6, y: 1.3, w: 12.1, h: 0.45, fontSize: 17, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "loop-sub" });
-cmdBox(s, ["cd ~/aidlc-lab/converter", "python harness/loop.py task --author-model haiku"], 0.6, 1.9, 7.4);
+s.addText("Claude를 끄고(/exit) 새 터미널에서 실행한다. 실행 중에는 아무것도 하지 않는다.", { x: 0.6, y: 1.3, w: 12.1, h: 0.45, fontSize: 17, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "loop-sub" });
+cmdBox(s, ["cd ~/aidlc-lab/converter", "claude \"harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘.\" --permission-mode acceptEdits --allowedTools \"Bash(codex exec *)\""], 0.6, 1.9, 12.1, { fontSize: 12 });
 s.addText([
-  { text: "끝나면 runs/<시각>/report.md를 열어 찾는다", options: { bold: true, breakLine: true } },
-  { text: "코드 검사가 잡은 실수", options: { bullet: true, breakLine: true } },
-  { text: "코드 검사는 통과했는데 평가 AI가 잡은 실수", options: { bullet: true, breakLine: true } },
-  { text: "몇 회차에 승인됐는지, '사람 확인 필요'로 멈췄는지", options: { bullet: true } },
-], { x: 8.3, y: 1.9, w: 4.4, h: 2.6, fontSize: 15, color: C.text1, valign: "top", margin: 0, paraSpaceAfter: 8, isTextBox: true, objectName: "loop-find" });
-s.addText("작성 AI는 일부러 작은 모델(haiku)로 둔다. 실수가 나와야 평가 AI의 역할이 보인다.", { x: 0.6, y: 3.95, w: 7.4, h: 0.6, fontSize: 14, color: C.accent4, margin: 0, isTextBox: true, objectName: "loop-why" });
-cmdBox(s, [
-  "python harness/loop.py task --author-model haiku --reviewer claude",
-  "python harness/loop.py task --author demo --reviewer demo",
-], 0.6, 4.75, 12.1, { label: "막혔을 때 · 위: Codex가 안 될 때 / 아래: AI 호출이 모두 안 될 때", labelW: 6.2 });
-s.addNotes("실제 실행 예: 1회차에 코드 검사는 통과했는데 평가 AI가 'C사 zero-rate offset은 바이어스 안정도가 아니다', '300 ppm은 max 기준'을 잡고 2회차에 승인됐다. 결과는 매번 달라서 1회차에 바로 승인될 수도 있다. 그때는 완성본 answers/sample-runs의 기록이나 demo 모드(3회차 승인)를 화면에 띄운다.");
+  { text: "끝나면 runs/run-1/report.md를 열어 찾는다", options: { bold: true, breakLine: true } },
+  { text: "평가 AI가 지적한 것 (파일, 항목, 근거 줄)", options: { bullet: true, breakLine: true } },
+  { text: "몇 회차에 승인됐는지, '사람 확인 필요'로 멈췄는지", options: { bullet: true, breakLine: true } },
+  { text: "round-1-review-input.md: 평가 AI가 받은 지시에 작성 AI의 설명이 없는지", options: { bullet: true } },
+], { x: 0.6, y: 3.7, w: 7.4, h: 1.8, fontSize: 15, color: C.text1, valign: "top", margin: 0, paraSpaceAfter: 6, isTextBox: true, objectName: "loop-find" });
+s.addText("작성 AI는 일부러 작은 모델(haiku)로 둔다. 실수가 나와야 평가 AI의 역할이 보인다.", { x: 8.3, y: 3.7, w: 4.4, h: 1.4, fontSize: 14, color: C.accent4, margin: 0, valign: "top", isTextBox: true, objectName: "loop-why" });
+sos(s, "Codex가 안 되면 task/task.md의 평가 AI를 claude로 바꾸고 다시 실행한다.", 0.6, 5.75, 12.1, 0.7);
+s.addNotes("진행자(Claude Code)는 판단하지 않고 LOOP.md 규칙만 적용한다. 실제 실행 예: 1회차에 평가 AI가 'C사 within 300 ppm은 max 기준인데 기준이 비었다'를 잡고 2회차에 승인됐다. 결과는 매번 달라서 1회차에 바로 승인될 수도 있다. 그때는 완성본 answers/sample-run/report.md를 화면에 띄운다.");
 
 // 정답 비교
 s = slideContent("실습 2", "6단계  정답표와 비교 (15분)");
-s.addText("완성본을 aidlc-lab 폴더 안에 압축 해제한 뒤, aidlc-lab/converter 폴더에서 실행한다.", { x: 0.6, y: 1.3, w: 12.1, h: 0.45, fontSize: 17, margin: 0, isTextBox: true, objectName: "grade-sub" });
-cmdBox(s, ["python ../solutions/converter/answers/grade.py output/spec.json"], 0.6, 1.9, 12.1);
-card(s, "확인할 질문 1", "33칸 중 몇 칸이 맞았나?\n틀린 칸이 있다면 평가 AI는 왜 놓쳤을까?", 0.6, 3.5, 5.9, 2.3, { size: 16 });
-card(s, "확인할 질문 2", "C사 '자이로 바이어스 안정도'는 무엇으로 되어 있나?\n(정답: 미기재. zero-rate offset은 다른 항목)", 6.8, 3.5, 5.9, 2.3, { size: 16 });
-s.addNotes("함정 10개 정답은 완성본 instructor-notes.md 참고. 9번(C사 offset)은 코드 검사로는 못 잡고 평가 AI만 잡는다.");
+s.addText("완성본의 grade.html을 브라우저로 열고, output/spec.json을 끌어다 놓는다.", { x: 0.6, y: 1.3, w: 12.1, h: 0.45, fontSize: 17, margin: 0, isTextBox: true, objectName: "grade-sub" });
+cmdBox(s, ["aidlc-lab/solutions/converter/answers/grade.html"], 0.6, 1.9, 12.1, { label: "브라우저로 열 파일", labelW: 2.4 });
+card(s, "확인할 질문 1", "33칸 중 몇 칸이 맞았나?\n틀린 칸은 작성 AI와 평가 AI가 둘 다 놓친 것. 마지막은 누가 확인해야 할까?", 0.6, 3.5, 5.9, 2.3, { size: 16 });
+card(s, "확인할 질문 2", "C사 '자이로 바이어스 안정도'는 무엇으로 되어 있나?\n정답은 미기재. '확인 필요'와 무엇이 다른가?", 6.8, 3.5, 5.9, 2.3, { size: 16 });
+s.addNotes("함정 10개 정답은 강사 노트 참고. 사전 실행 두 번 모두 32/33: C사 바이어스 안정도를 작성 AI가 확인 필요로 두고 평가 AI도 통과시켰다. AI 둘이 서로 검사해도 둘 다 놓칠 수 있고, 마지막은 사람이 본다는 메시지로 마무리한다.");
 
 // 옮기는 법
 s = slideContent("실습 2", "7단계  내 업무로 옮기려면 (5분)");
-card(s, "그대로 둔다", "harness/\n자동 반복 도구는 어떤 업무에도 그대로 쓴다", 0.6, 1.4, 5.9, 2.2, { size: 16 });
+card(s, "그대로 둔다", "harness/\n자동 반복 절차는 어떤 업무에도 그대로 쓴다", 0.6, 1.4, 5.9, 2.2, { size: 16 });
 card(s, "새로 만든다", "/aidlc로 내 업무용 task 폴더\n오늘과 같은 순서로 만든다", 6.8, 1.4, 5.9, 2.2, { size: 16 });
 table(s, [
   ["오늘 요청문의 이 부분을", "이렇게 바꾼다"],
   ["datasheets", "내 문서 폴더"],
   ["standard/schema.json", "내 결과 양식"],
-], 0.6, 4.0, 12.1, [6.05, 6.05], { fontSize: 16, rowH: 0.55 });
+  ["평가 AI가 볼 것", "내 업무에서 자주 틀리는 것"],
+], 0.6, 3.85, 12.1, [6.05, 6.05], { fontSize: 16, rowH: 0.5 });
 s.addText("2일차 하네스 강의에서 이 부분을 자세히 다룹니다.", { x: 0.6, y: 6.0, w: 12.1, h: 0.4, fontSize: 15, color: C.accent1, bold: true, margin: 0, isTextBox: true, objectName: "move-note" });
 
 // =====================================================================

@@ -29,7 +29,7 @@
 
 - Claude Code (명령어 `claude -p` 실행 가능), Codex (로그인 완료)
 - AI-DLC: `aidlc version` 확인. 설치 때 출처 검증 서버(`tuf-repo.github.com`, `tuf-repo-cdn.sigstore.dev`)에 접속하므로 회사망에서 막히면 실패함 → 수업 전 설치 완료
-- Python 3.9 이상 — 없으면 실습 1 워크북 "준비"의 프롬프트로 설치. 추가 Python 패키지는 필요 없음
+- Python 등 다른 설치는 필요 없음. 실습 1 결과물은 브라우저로 여는 HTML 파일, 실습 2 자동 반복은 Claude Code가 `harness/LOOP.md` 절차대로 진행함
 
 ## 배포 파일과 슬라이드
 

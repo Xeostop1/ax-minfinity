@@ -1,26 +1,23 @@
 # 수강생 워크북 — 실습 2: 표준 사양표 자동 변환기 (100분)
 
-실습 1에서 **AI-DLC로 만드는 법**을 익혔다. 이번에는 같은 AI-DLC 순서로 만들되,
-만든 결과를 **작성 AI ↔ 평가 AI 자동 반복**으로 돌린다. 사람은 AI-DLC 단계마다 승인하고, 자동 반복 중에는 손대지 않는다.
+실습 1에서 **AI-DLC로 만드는 법**을 익혔다. 이번에는 같은 AI-DLC 순서로 **자동 반복에 넣을 업무 설정(task 폴더)** 을 만들고,
+그 설정으로 **작성 AI ↔ 평가 AI 자동 반복**을 돌린다. 사람은 AI-DLC 단계마다 승인하고, 자동 반복 중에는 손대지 않는다.
+설치할 것은 Claude Code, Codex, AI-DLC뿐이다. 코드는 없다. task 폴더는 모두 글(Markdown)이다.
 
 ```text
-AI-DLC (사람이 단계마다 승인)                  자동 반복 (사람 없음)
-요구사항 분석 → 코드 생성 → 빌드·테스트   →   작성 AI → 코드 검사 → 평가 AI → … 최대 5회
+AI-DLC (사람이 단계마다 승인)                   자동 반복 (사람 없음)
+요구사항 분석 → 코드 생성 → 빌드·테스트   →    작성 AI(Claude) → 평가 AI(Codex) → 다시 작성 … 최대 5회
 ```
 
 ## 1. 왜 AI를 둘로 나누나 (10분, 강사 설명)
 
 1. **따로 실행:** 평가 AI는 작성 AI가 어떻게 생각했는지 모른다. 결과물과 원문만 받는다.
-2. **고칠 권한 없음:** 평가 AI는 지적만 한다.
-3. **코드 검사를 같이 쓴다:** 숫자·위치처럼 코드로 확인할 수 있는 건 코드가 확인한다.
+2. **고칠 권한 없음:** 평가 AI는 지적만 한다. 고치는 건 작성 AI다.
+3. **근거를 붙인다:** 지적할 때는 원문 위치(파일:줄번호)를 꼭 붙인다. 근거 없는 지적은 하지 않는다.
 
-## 2. 시작 폴더 만들기 (5분)
-
-Claude Code에서 보낸다.
+## 2. 시작 폴더 (5분)
 
 실습 1 시작 때 `aidlc-lab.zip`을 풀면서 `aidlc-lab/converter` 폴더(datasheets, harness, standard)와 git 저장소가 이미 준비되어 있다.
-
-터미널에서 그 폴더로 이동해 AI-DLC를 연결하고 Claude Code를 연다.
 
 ```bash
 cd ~/aidlc-lab/converter
@@ -39,11 +36,12 @@ Claude 안에서 `/aidlc --doctor`로 연결을 확인한다.
 ## 3. AI-DLC 요구사항 분석 (20분)
 
 ```text
-/aidlc --scope express harness/loop.py(수정 금지)를 이용해 datasheets 폴더의 가상 IMU 데이터시트 3종을
-standard/schema.json 표준 양식으로 바꾸는 task 폴더를 만든다. task 폴더 형식은 harness/CONTRACT.md를 따른다.
-작성 AI와 평가 AI가 사람 없이 최대 5회 자동 반복한다. 평가 AI는 고치지 않고 지적만 한다.
-코드 검사(task/checks.py)는 빠진 항목, 원문에 없는 값, 단위 변환 계산을 확인한다.
-원문에 없는 항목은 지어내지 않고 '미기재'로 둔다.
+/aidlc --scope express harness/LOOP.md(수정 금지)로 자동 반복할 task 폴더를 만든다. task 폴더 형식은 harness/CONTRACT.md를 따른다.
+업무: datasheets 폴더의 가상 IMU 데이터시트 3종을 standard/schema.json 표준 양식으로 바꾼다.
+task 폴더에는 task.md, author.md(작성 AI 역할), reviewer.md(평가 AI 역할) 세 파일만 둔다. 코드는 만들지 않는다.
+작성 AI는 원문에 없는 값을 지어내지 않고 '미기재'로 둔다. 값마다 원문 근거(파일경로:줄번호)를 남긴다.
+평가 AI는 고치지 않고 지적만 한다. 빠진 항목, 근거 줄에 값이 실제로 있는지, 단위 변환 계산, 비슷하지만 다른 용어, 1σ·typ·max 같은 기준 누락을 본다.
+작성 AI 모델은 haiku, 평가 AI는 codex, 최대 회차는 5로 한다.
 ```
 
 AI-DLC가 질문하면 이렇게 답한다.
@@ -53,53 +51,54 @@ AI-DLC가 질문하면 이렇게 답한다.
 | 표준 항목·단위 | standard/schema.json 그대로. 바꾸지 않는다 |
 | 단위 변환 규칙 | 데이터시트에 나온 단위를 모두 표준 단위로 바꿀 수 있게 한다 |
 | 애매한 항목 | 같은 뜻인지 확실하지 않으면 '확인 필요' + 이유 |
-| 평가 AI 기준 | 비슷하지만 다른 용어, 지어낸 값, 1σ·typ·max 같은 기준 누락을 본다 |
-| 테스트 | checks.py가 틀린 값을 잡는지 확인하는 테스트만 최소로 |
+| 코드나 테스트 | 만들지 않는다. task 폴더는 글로만 만든다 |
+| 그 밖의 질문 | 추천값으로 진행해줘 |
 
-**승인 전에 사람이 확인:** 요구사항 문서를 열어 **"코드 검사로 못 잡는 실수"** 가 무엇인지 적혀 있는지 본다. 그게 평가 AI가 잡아야 할 것이다.
+**승인 전에 사람이 확인:** 요구사항 문서에 **"평가 AI가 특히 볼 것"** 이 적혀 있는지 본다.
 
 ## 4. 코드 생성 (15분)
 
-승인하면 AI-DLC가 `task/` 폴더(task.json, author.md, reviewer.md, checks.py)를 만든다.
+승인하면 AI-DLC가 `task/` 폴더(task.md, author.md, reviewer.md)를 만든다. 이름은 코드 생성이지만 이번 결과물은 글이다.
 
 ## 5. 빌드·테스트 (15분)
 
-AI-DLC가 테스트를 돌리고 결과를 보여준다. 통과하면 승인한다.
+AI-DLC가 task 폴더가 `harness/CONTRACT.md` 형식에 맞는지 확인한다. 사람도 세 파일을 열어 아래를 확인하고 승인한다.
 
-🆘 3~5단계가 막히면: 완성본을 받아 `aidlc-lab` 안에 압축을 풀고 붙여넣은 뒤 6단계로 넘어간다.
+- [ ] task.md에 작성 AI 모델 haiku, 평가 AI codex, 최대 회차 5가 있다
+- [ ] author.md에 "지어내지 않는다", "근거 줄번호"가 있다
+- [ ] reviewer.md에 "고치지 않고 지적만", "근거를 붙인다"가 있다
+
+🆘 3~5단계가 막히면: 완성본을 받아 `aidlc-lab` 안에 압축을 풀고 아래를 보낸 뒤 6단계로 넘어간다.
 
 ```text
-aidlc-lab/solutions/converter/task 폴더를 지금 폴더에 복사해줘.
+aidlc-lab/solutions/converter/answers/task 폴더를 지금 폴더에 task라는 이름으로 복사해줘.
 ```
 
 ## 6. 자동 반복 돌리기 (15분)
 
-**새 터미널**에서 aidlc-lab/converter 폴더로 이동해 실행한다. 실행 중에는 아무것도 하지 않는다.
+Claude를 끄고(`/exit`) **새 터미널**에서 `aidlc-lab/converter` 폴더로 이동해 실행한다. 실행 중에는 아무것도 하지 않는다.
 
 ```bash
-python harness/loop.py task --author-model haiku
+claude "harness/LOOP.md의 절차대로 task 폴더를 끝까지 실행해줘." --permission-mode acceptEdits --allowedTools "Bash(codex exec *)"
 ```
 
-끝나면 `runs/<시각>/report.md`를 열어 찾는다.
+끝나면 `runs/run-1/report.md`를 열어 찾는다.
 
-- [ ] 코드 검사가 잡은 실수
-- [ ] 코드 검사는 **통과했는데** 평가 AI가 잡은 실수
+- [ ] 평가 AI가 지적한 것 (파일, 항목, 근거 줄)
 - [ ] 몇 회차에 승인됐는지, 혹은 "사람 확인 필요"로 멈췄는지
+- [ ] `round-1-review-input.md`: 평가 AI가 받은 지시에 작성 AI의 설명이 없는지
 
-🆘 Codex가 안 되면 `--reviewer claude`, AI 호출이 다 안 되면 `--author demo --reviewer demo`
+🆘 Codex가 안 되면 `task/task.md`의 평가 AI를 `claude`로 바꾸고 다시 실행한다.
 
 ## 7. 정답표와 비교 (15분)
 
-완성본을 `aidlc-lab` 안에 압축 해제한 뒤, `aidlc-lab/converter` 폴더에서 실행한다.
+완성본 폴더의 `aidlc-lab/solutions/converter/answers/grade.html`을 브라우저로 열고, `output/spec.json`을 끌어다 놓는다.
 
-```bash
-python ../solutions/converter/answers/grade.py output/spec.json
-```
-
-- 33칸 중 몇 칸이 맞았나? 틀린 칸이 있다면 평가 AI는 왜 놓쳤을까?
-- C사 "자이로 바이어스 안정도"는 무엇으로 되어 있나? (정답: 미기재)
+- 33칸 중 몇 칸이 맞았나?
+- 틀린 칸이 있다면, 작성 AI와 평가 AI가 **둘 다** 놓친 것이다. 누가 최종 확인해야 할까?
+- C사 "자이로 바이어스 안정도"는 무엇으로 되어 있나? 정답표는 "미기재"다. "확인 필요"와 무엇이 다른가?
 
 ## 8. 내 업무로 옮기려면 (5분)
 
 `harness/`는 그대로 두고, 2일차에 `/aidlc`로 **내 업무용 task 폴더**를 새로 만든다.
-오늘 쓴 요청문에서 "datasheets", "standard/schema.json"만 내 문서와 내 양식으로 바꾸면 된다.
+오늘 쓴 요청문에서 "datasheets", "standard/schema.json", "평가 AI가 볼 것"만 내 문서와 내 양식에 맞게 바꾸면 된다.

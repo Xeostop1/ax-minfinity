@@ -1,0 +1,11 @@
+{
+  "verdict": "revise",
+  "issues": [
+    {
+      "file": "datasheets/C-imu.md",
+      "field": "gyro_scale_factor_error",
+      "problem": "원문은 'within 300 ppm'이라고 쓴다. 'within'은 상한, 즉 최대값을 뜻하는 표현인데 basis가 빈 문자열로 남아 있다. note에서도 '기준은 명시되지 않음'이라고 해서 원문과 맞지 않는다. 기준은 'max'로 적어야 한다.",
+      "evidence": "datasheets/C-imu.md:13"
+    }
+  ]
+}
