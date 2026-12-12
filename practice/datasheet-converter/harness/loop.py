@@ -51,7 +51,11 @@ def find_cli(name):
 
 
 def call_ai(engine, role, prompt, rnd, demo_dir, model=None):
-    """AI를 한 번 부른다. 매번 새로 실행하므로 이전 대화를 기억하지 못한다."""
+    """AI를 한 번 부른다. 매번 새로 실행하므로 이전 대화를 기억하지 못한다.
+
+    빈 임시 폴더에서 실행해서, 프로젝트 폴더의 AI-DLC 설정·훅이 끼어들지 않게 한다.
+    필요한 내용은 전부 프롬프트에 넣어 보내므로 파일 접근이 필요 없다.
+    """
     if engine == "demo":
         files = sorted(demo_dir.glob(f"{role}-round*.json"))
         pick = demo_dir / f"{role}-round{rnd}.json"
@@ -59,8 +63,9 @@ def call_ai(engine, role, prompt, rnd, demo_dir, model=None):
     if engine == "claude":
         cmd = [find_cli("claude"), "-p", "--tools", "", "--no-session-persistence",
                "--output-format", "text"] + (["--model", model] if model else [])
-        done = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
-                              encoding="utf-8", timeout=900)
+        with tempfile.TemporaryDirectory() as tmp:
+            done = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
+                                  encoding="utf-8", timeout=900, cwd=tmp)
         if done.returncode != 0:
             raise RuntimeError(f"claude 실행 실패: {done.stderr.strip()[:500]}")
         return done.stdout
@@ -70,7 +75,7 @@ def call_ai(engine, role, prompt, rnd, demo_dir, model=None):
             cmd = [find_cli("codex"), "exec", "--skip-git-repo-check", "--ephemeral",
                    "-s", "read-only", "-o", str(out)] + (["-m", model] if model else []) + ["-"]
             done = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
-                                  encoding="utf-8", timeout=900)
+                                  encoding="utf-8", timeout=900, cwd=tmp)
             if done.returncode != 0 or not out.exists():
                 raise RuntimeError(f"codex 실행 실패: {done.stderr.strip()[:500]}")
             return out.read_text(encoding="utf-8")

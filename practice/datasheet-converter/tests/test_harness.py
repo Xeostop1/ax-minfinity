@@ -13,7 +13,7 @@ import checks  # noqa: E402
 import grade  # noqa: E402
 import loop  # noqa: E402
 
-SCHEMA = json.loads((ROOT / "task/schema.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "standard/schema.json").read_text(encoding="utf-8"))
 INPUTS = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("datasheets/*.md"))
 EXPECTED = json.loads((ROOT / "answers/expected.json").read_text(encoding="utf-8"))
 

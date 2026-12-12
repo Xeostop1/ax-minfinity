@@ -35,14 +35,17 @@ python -m unittest discover -s tests -v
 
 Python 3.9 이상, 표준 라이브러리만 사용함. Windows에서는 `python` 대신 `py`일 수 있음.
 
-## 시간이 밀릴 때 (80분 기준)
+## 시간이 밀릴 때 (80분, AI-DLC express 기준)
 
 | 상황 | 대응 |
 | --- | --- |
-| 1단계가 25분을 넘김 | `answers/step1-requirements.md`, `config/task_map.json` 배포하고 2단계로 |
-| 뽑기(①)에서 막힘 | `extract.py`, `common.py` 배포. 연결·화면은 직접 진행 |
-| 15:20까지 화면이 안 나옴 | 완성본 `pipeline/` 배포 후 `python pipeline/run_all.py`로 대시보드만 보고 3단계로 |
-| 실습 1 전체가 늦어짐 | 3단계는 강사 화면으로 대신함. **실습 2 시간은 줄이지 않음** (다중 AI가 투표 공동 1위) |
+| `aidlc config`·`/aidlc --doctor` 실패 | 강사 화면으로 AI-DLC 진행을 보여주고, 그 수강생은 같은 요청문을 일반 대화로 진행 |
+| 요구사항 분석 질문이 많아 25분을 넘김 | "나머지는 추천값으로 진행해줘"라고 답하게 함 |
+| 15:20까지 대시보드가 안 나옴 | 완성본 `pipeline/`, `config/` 복사 후 `python pipeline/run_all.py`로 대시보드만 보고 체크리스트 진행 |
+| 실습 1 전체가 늦어짐 | 돌아보기는 강사 화면으로 대신. **실습 2 시간은 줄이지 않음** |
+
+- AI-DLC가 만드는 코드는 이 폴더의 완성본과 구조·파일명이 다르다. 결과 비교는 대시보드 화면과 체크리스트로만 한다.
+- 수강생 폴더에 완성본을 같이 두면 AI-DLC가 기존 코드 분석(Reverse Engineering)부터 해서 오래 걸린다. 반드시 `reports/`만 복사하게 한다.
 
 ## 2일차 연결
 

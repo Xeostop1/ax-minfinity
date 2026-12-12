@@ -20,13 +20,15 @@
 
 ## 수업에서 쓰는 방법 (1일차 실습 1, 80분)
 
-AI 하나로 AI-DLC 순서를 따라간다. 다중 AI는 [실습 2: 표준 사양표 변환기](../datasheet-converter/README.md)에서 한다.
+AI-DLC `express` 범위로 진행한다. 수강생 폴더에는 `reports/`만 복사하고, 이 폴더의 나머지는 막혔을 때 나눠주는 완성본이다.
 
-| 단계 | 시간 | 산출물 | 단계별 완성본 |
+| AI-DLC 단계 | 시간 | 사람이 하는 일 | 막히면 줄 완성본 |
 | --- | --- | --- | --- |
-| 1. 요구사항 정리 | 20분 | requirements.md, task_map.json | `answers/`, `config/` |
-| 2. 만들기 (뽑기 → 주차 연결 → 화면) | 50분 | extract.py, link.py, build_dashboard.py | `pipeline/` |
-| 3. 결과 확인 | 10분 | 대시보드에서 함정 찾기 | `output/verification.md` |
+| 시작 (폴더·`aidlc config`) | 5분 | 연결 확인 | — |
+| 요구사항 분석 | 25분 | 질문에 답하고 승인 | `answers/step1-requirements.md`, `config/task_map.json` |
+| 코드 생성 | 30분 | 코드 계획 읽기 | `pipeline/` |
+| 빌드·테스트 | 15분 | 대시보드에서 함정 찾고 승인 | `output/` |
+| 돌아보기 | 5분 | 단계별 기록 확인 | — |
 
 ## 실행
 
