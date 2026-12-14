@@ -4,9 +4,10 @@
 
 ## 4번 슬라이드 · 실습 파일 받기
 
-- 순서가 달라도 폴더 5개가 다 있으면 정상이에요.
-  - 실제 압축 해제 결과는 알파벳 순서라 converter가 먼저 나오고 파일 이름까지 보인다. 슬라이드는 실습 순서대로 weekly를 먼저 쓰고 폴더만 보여준다.
-  - 확인할 폴더 5개: weekly/reports, converter/datasheets, converter/standard, converter/harness, check (실습 2 채점 화면 grade.html)
+- 순서가 달라도 맨 위 폴더 4개(check, converter, mini, weekly)가 다 있으면 정상이에요.
+  - 실제 압축 해제 결과는 알파벳 순서라 check가 먼저 나오고 파일 이름까지 보인다. 슬라이드는 실습 순서대로 weekly를 먼저 쓰고 폴더만 보여준다.
+  - 전체 파일은 15개: weekly/reports 엑셀 3, weekly/change 엑셀 1(심화용), converter/datasheets 3, converter/standard 1, converter/harness 2, check/grade.html 1, mini/input 회의록 3, mini/standard 1
+  - mini는 4회차 하네스 만들기용이라 3회차에는 쓰지 않는다. 지우지 않게만 안내한다.
 
 ## 7번·17번 슬라이드 · 실습 시작 (새 세션과 폴더)
 
